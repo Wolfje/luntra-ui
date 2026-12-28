@@ -73,7 +73,7 @@ export interface SidebarProviderProps extends ComponentProps<'div'> {
   onOpenChange?: (open: boolean) => void
 }
 
-/** Holds the sidebar and the page beside it. Control or Command with B toggles the sidebar. */
+/** Holds the sidebar and the page beside it. */
 export function SidebarProvider({
   defaultOpen = true,
   open: controlledOpen,
@@ -100,18 +100,6 @@ export function SidebarProvider({
     else setOpen(!open)
   }, [isMobile, open, openMobile, setOpen])
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key.toLowerCase() !== 'b' || !(event.ctrlKey || event.metaKey)) return
-      // Text editors use the same keys for bold.
-      if (event.target instanceof HTMLElement && event.target.isContentEditable) return
-      event.preventDefault()
-      toggleSidebar()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [toggleSidebar])
-
   const state = useMemo(
     () => ({ open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar, sidebarId }),
     [open, setOpen, isMobile, openMobile, toggleSidebar, sidebarId],
@@ -130,7 +118,10 @@ export interface SidebarProps extends ComponentProps<'nav'> {
   collapsible?: 'icon' | 'none'
 }
 
-/** The app's navigation: beside the page, or a drawer on small screens. */
+/**
+ * The app's navigation: beside the page, or a drawer on small screens.
+ * Control or Command with B toggles it.
+ */
 export function Sidebar({
   collapsible = 'icon',
   'aria-label': label = 'Main',
@@ -138,7 +129,23 @@ export function Sidebar({
   children,
   ...props
 }: SidebarProps) {
-  const { open, isMobile, openMobile, setOpenMobile, sidebarId } = useSidebar()
+  const { open, isMobile, openMobile, setOpenMobile, toggleSidebar, sidebarId } = useSidebar()
+
+  // Not when there is nothing to toggle, because browsers use these keys too.
+  const canToggle = isMobile || collapsible === 'icon'
+  useEffect(() => {
+    if (!canToggle) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key.toLowerCase() !== 'b' || !(event.ctrlKey || event.metaKey)) return
+      if (event.shiftKey || event.altKey || event.defaultPrevented) return
+      // Text editors use the same keys for bold.
+      if (event.target instanceof HTMLElement && event.target.isContentEditable) return
+      event.preventDefault()
+      toggleSidebar()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [canToggle, toggleSidebar])
 
   if (isMobile) {
     return (

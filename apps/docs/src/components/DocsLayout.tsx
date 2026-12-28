@@ -44,7 +44,7 @@ export function DocsLayout({
                   <SidebarMenuItem key={page.url}>
                     <SidebarMenuButton
                       isActive={page.url === path}
-                      render={<Link to={page.url} activeProps={{ 'aria-current': undefined }} />}
+                      render={<Link to={page.url} activeOptions={{ exact: true }} />}
                     >
                       {page.title}
                     </SidebarMenuButton>

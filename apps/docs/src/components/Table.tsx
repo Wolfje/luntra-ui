@@ -20,8 +20,12 @@ export function Cell(props: ComponentProps<'td'>) {
   return <td {...props} className="border-line border-t px-4 py-2.5 align-top font-normal" />
 }
 
-/** A table from data. Each row has its cells by the name of their column. */
-export function DataTable({ rows }: { rows: { key: string; cells: Record<string, ReactNode> }[] }) {
+/** A table of tokens. Each row has its cells by the name of their column. */
+export function TokenTable({
+  rows,
+}: {
+  rows: { key: string; cells: Record<string, ReactNode> }[]
+}) {
   const columns = Object.keys(rows[0]?.cells ?? {})
   return (
     <Table>

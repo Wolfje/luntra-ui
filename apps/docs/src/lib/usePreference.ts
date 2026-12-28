@@ -2,6 +2,9 @@ import { useCallback, useSyncExternalStore } from 'react'
 
 const changed = 'luntra-preference'
 
+/** Choices made while storage is turned off. They last until the page closes. */
+const unsaved = new Map<string, string>()
+
 function subscribe(onChange: () => void) {
   window.addEventListener(changed, onChange)
   window.addEventListener('storage', onChange)
@@ -22,7 +25,7 @@ export function usePreference<Choice extends string>(
     subscribe,
     () => {
       try {
-        return localStorage.getItem(key)
+        return unsaved.get(key) ?? localStorage.getItem(key)
       } catch {
         return null
       }
@@ -34,7 +37,7 @@ export function usePreference<Choice extends string>(
       try {
         localStorage.setItem(key, choice)
       } catch {
-        // Storage can be turned off. The choice is then not remembered.
+        unsaved.set(key, choice)
       }
       window.dispatchEvent(new Event(changed))
     },

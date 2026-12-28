@@ -31,6 +31,8 @@ export {
   type FieldLabelProps,
   FieldLegend,
   type FieldLegendProps,
+  FieldOptional,
+  type FieldOptionalProps,
   type FieldProps,
   FieldSeparator,
   type FieldSeparatorProps,

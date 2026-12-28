@@ -23,6 +23,8 @@ The examples use buttons so that you stay on this page. In an app, pass your rou
 </SidebarMenuItem>
 ```
 
+Some routers mark their own links. TanStack Router also marks a link when a page below it is open, so give those links `activeOptions={{ exact: true }}`.
+
 ### Pages below an item
 
 `SidebarMenuSub` holds its own pages. Set `isActive` on it when one of them is the current page, so that it stays marked while its pages are hidden.
@@ -79,7 +81,7 @@ Every part also takes the props of the element it renders.
 
 | Key | What it does |
 | --- | --- |
-| Control+B, or Command+B | Collapses or opens the sidebar, or the drawer on small screens |
+| Control+B, or Command+B | Collapses or opens the sidebar, or the drawer on small screens. Does nothing with `collapsible="none"` on a large screen |
 | Tab and Shift+Tab | Move between the items |
 | Enter or Space | Opens a page, or shows the pages below an item |
 | Escape | Closes the drawer, or the popup beside the icons, and returns focus |

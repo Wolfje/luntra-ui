@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, expect, test } from 'vitest'
+import { beforeEach, expect, test, vi } from 'vitest'
 import { axe } from '../../test/axe'
 import { CodeBlock } from './CodeBlock'
 import { Install } from './Install'
@@ -56,4 +56,14 @@ test('copies the command by keyboard and announces it', async () => {
   expect(await navigator.clipboard.readText()).toBe(
     'pnpm dlx shadcn@latest add https://example.com/r/button.json',
   )
+})
+
+test('the options work when the browser blocks storage', async () => {
+  const user = userEvent.setup()
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new Error('blocked')
+  })
+  render(button)
+  await user.click(screen.getByRole('tab', { name: 'Package' }))
+  expect(screen.getByRole('tab', { name: 'Package', selected: true })).toBeDefined()
 })

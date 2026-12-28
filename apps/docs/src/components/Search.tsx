@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import {
   Button,
   Dialog,
+  DialogClose,
   DialogContent,
   DialogTitle,
   DialogTrigger,
@@ -10,7 +11,7 @@ import {
   Input,
 } from '@wolfje/luntra-ui'
 import { type SearchResultRecord, useStaticSearch } from 'fumadocs-core/search/client'
-import { SearchIcon } from 'lucide-react'
+import { SearchIcon, X } from 'lucide-react'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 
 type Node =
@@ -28,6 +29,7 @@ export function Search() {
   useEffect(() => {
     function onKeyDown(event: globalThis.KeyboardEvent) {
       if (event.key.toLowerCase() !== 'k' || !(event.ctrlKey || event.metaKey)) return
+      if (event.shiftKey || event.altKey) return
       event.preventDefault()
       setOpen(true)
     }
@@ -49,9 +51,15 @@ export function Search() {
         <SearchIcon aria-hidden="true" />
         <span className="max-md:sr-only">Search docs</span>
       </DialogTrigger>
-      <DialogContent className="flex max-w-xl flex-col overflow-hidden md:h-120">
+      <DialogContent className="relative flex max-w-xl flex-col overflow-hidden md:h-120">
         <DialogTitle>Search docs</DialogTitle>
         <SearchPanel onPick={() => setOpen(false)} />
+        <DialogClose
+          aria-label="Close search"
+          render={<Button variant="ghost" size="icon" className="absolute top-4 right-4" />}
+        >
+          <X aria-hidden="true" />
+        </DialogClose>
       </DialogContent>
     </Dialog>
   )

@@ -21,6 +21,7 @@ export interface FieldProps
   extends ComponentProps<typeof BaseField.Root>,
     VariantProps<typeof fieldVariants> {}
 export type FieldLabelProps = ComponentProps<typeof BaseField.Label>
+export type FieldOptionalProps = ComponentProps<'span'>
 export type FieldDescriptionProps = ComponentProps<typeof BaseField.Description>
 export type FieldErrorProps = ComponentProps<typeof BaseField.Error>
 export type FieldContentProps = ComponentProps<'div'>
@@ -52,6 +53,11 @@ export function FieldLabel({ className, ...props }: FieldLabelProps) {
   )
 }
 
+/** Marks a field that can stay empty. Put it in the label, so that it is read with the name. */
+export function FieldOptional({ className, ...props }: FieldOptionalProps) {
+  return <span {...props} className={cn('font-normal text-caption text-ink-muted', className)} />
+}
+
 /** Help text, read out after the label. */
 export function FieldDescription({ className, ...props }: FieldDescriptionProps) {
   return (
@@ -67,18 +73,12 @@ export function FieldDescription({ className, ...props }: FieldDescriptionProps)
  * when the browser finds that problem. Left empty, it shows the messages of Base UI's Form.
  */
 export function FieldError({ className, children, match, ...props }: FieldErrorProps) {
+  const classes = withClassName('flex items-start gap-1.5 text-caption text-danger', className)
+  if (!children) return <BaseField.Error {...props} match={match} className={classes} />
   return (
-    <BaseField.Error
-      {...props}
-      match={match ?? (children ? true : undefined)}
-      className={withClassName('flex items-start gap-1.5 text-caption text-danger', className)}
-    >
-      {children ? (
-        <>
-          <CircleAlert aria-hidden="true" className="mt-px size-4 shrink-0" />
-          <span>{children}</span>
-        </>
-      ) : undefined}
+    <BaseField.Error {...props} match={match ?? true} className={classes}>
+      <CircleAlert aria-hidden="true" className="mt-px size-4 shrink-0" />
+      <span>{children}</span>
     </BaseField.Error>
   )
 }

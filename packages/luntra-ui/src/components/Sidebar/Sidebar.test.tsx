@@ -144,6 +144,20 @@ test('Control or Command with B collapses it and opens it again', async () => {
   expect(toggle().getAttribute('aria-expanded')).toBe('true')
 })
 
+test('leaves Control with B to the browser when it can not collapse', async () => {
+  const user = userEvent.setup()
+  render(
+    <SidebarProvider>
+      <Sidebar collapsible="none" />
+    </SidebarProvider>,
+  )
+  const seen = vi.fn((event: KeyboardEvent) => event.defaultPrevented)
+  window.addEventListener('keydown', seen)
+  await user.keyboard('{Control>}b{/Control}')
+  window.removeEventListener('keydown', seen)
+  expect(seen).toHaveLastReturnedWith(false)
+})
+
 test('shows the pages below an icon in a popup, and Escape returns to the icon', async () => {
   const user = userEvent.setup()
   render(<App defaultOpen={false} />)

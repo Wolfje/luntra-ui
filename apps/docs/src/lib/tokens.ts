@@ -16,19 +16,20 @@ function declarations(selector: string): Token[] {
   }))
 }
 
-const scales = declarations('@theme')
+/** The tokens that are the same in light and dark. */
+const shared = declarations('@theme')
 const light = declarations(':root')
 const dark = new Map(declarations('.dark').map(({ name, value }) => [name, value]))
 
-/** The scale tokens whose name starts with `prefix`, with the prefix taken off. */
-const scale = (prefix: string) =>
-  scales
+/** The tokens whose name starts with `prefix`, with the prefix taken off. */
+const startingWith = (prefix: string) =>
+  shared
     .filter(({ name }) => name.startsWith(prefix) && !name.slice(prefix.length).includes('--'))
     .map(({ name, value }) => ({ name: name.slice(prefix.length), value }))
 
 /** A detail of one text size, such as its line height. */
 const textDetail = (name: string, detail: string) =>
-  scales.find((token) => token.name === `text-${name}--${detail}`)?.value ?? 'normal'
+  shared.find((token) => token.name === `text-${name}--${detail}`)?.value ?? 'normal'
 
 export const tokens = {
   roles: light
@@ -37,19 +38,19 @@ export const tokens = {
   shadows: light
     .filter(({ name }) => name.startsWith('elevation-'))
     .map(({ name }) => name.replace('elevation-', '')),
-  colours: scale('color-'),
-  text: scale('text-').map(({ name, value }) => ({
+  colours: startingWith('color-'),
+  text: startingWith('text-').map(({ name, value }) => ({
     name,
     value,
     lineHeight: textDetail(name, 'line-height'),
     weight: textDetail(name, 'font-weight'),
     letterSpacing: textDetail(name, 'letter-spacing'),
   })),
-  fonts: scale('font-'),
-  radius: scale('radius-'),
+  fonts: startingWith('font-'),
+  radius: startingWith('radius-'),
   sizes: [
-    ...scale('spacing-'),
-    ...scales.filter(({ name }) => name.startsWith('ease-')),
-    ...scale('blur-').map(({ name, value }) => ({ name: `backdrop-blur-${name}`, value })),
+    ...startingWith('spacing-'),
+    ...shared.filter(({ name }) => name.startsWith('ease-')),
+    ...startingWith('blur-').map(({ name, value }) => ({ name: `backdrop-blur-${name}`, value })),
   ],
 }

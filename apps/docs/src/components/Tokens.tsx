@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { tokens } from '@/lib/tokens'
-import { DataTable } from './Table'
+import { TokenTable } from './Table'
 
 function Swatch({ color }: { color: string }) {
   return (
@@ -27,7 +27,7 @@ function ColourValue({ value }: { value: string }) {
 
 const groups = {
   roles: () => (
-    <DataTable
+    <TokenTable
       rows={tokens.roles.map(({ name, light, dark }) => ({
         key: name,
         cells: {
@@ -39,7 +39,7 @@ const groups = {
     />
   ),
   colours: () => (
-    <DataTable
+    <TokenTable
       rows={tokens.colours.map(({ name, value }) => ({
         key: name,
         cells: { Step: <Value>{name}</Value>, Value: <ColourValue value={value} /> },
@@ -47,7 +47,7 @@ const groups = {
     />
   ),
   text: () => (
-    <DataTable
+    <TokenTable
       rows={tokens.text.map(({ name, value, lineHeight, weight, letterSpacing }) => ({
         key: name,
         cells: {
@@ -65,7 +65,7 @@ const groups = {
     />
   ),
   fonts: () => (
-    <DataTable
+    <TokenTable
       rows={tokens.fonts.map(({ name, value }) => ({
         key: name,
         cells: { Class: <span style={{ fontFamily: value }}>font-{name}</span>, Fonts: value },
@@ -73,7 +73,7 @@ const groups = {
     />
   ),
   radius: () => (
-    <DataTable
+    <TokenTable
       rows={tokens.radius.map(({ name, value }) => ({
         key: name,
         cells: {
@@ -91,7 +91,7 @@ const groups = {
     />
   ),
   shadows: () => (
-    <DataTable
+    <TokenTable
       rows={tokens.shadows.map((name) => ({
         key: name,
         cells: {
@@ -108,7 +108,7 @@ const groups = {
     />
   ),
   sizes: () => (
-    <DataTable
+    <TokenTable
       rows={tokens.sizes.map(({ name, value }) => ({
         key: name,
         cells: { Name: <Value>{name}</Value>, Value: value },

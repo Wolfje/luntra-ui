@@ -5,6 +5,7 @@ import {
   FieldGroup,
   FieldLabel,
   FieldLegend,
+  FieldOptional,
   FieldSeparator,
   FieldSet,
   Input,
@@ -17,7 +18,9 @@ export default function FieldLayouts() {
       <FieldGroup>
         <Field orientation="responsive">
           <FieldContent>
-            <FieldLabel>Client</FieldLabel>
+            <FieldLabel>
+              Client <FieldOptional>Optional</FieldOptional>
+            </FieldLabel>
             <FieldDescription>Used on invoices.</FieldDescription>
           </FieldContent>
           <Input />

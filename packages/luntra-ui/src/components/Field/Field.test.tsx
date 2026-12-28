@@ -1,3 +1,4 @@
+import { Form } from '@base-ui/react/form'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
@@ -99,4 +100,17 @@ test('names a group of fields by its legend', async () => {
     'Used in menus and emails.',
   )
   expect(await axe(container)).toHaveNoViolations()
+})
+
+test('an empty error shows the message of the form around it', () => {
+  render(
+    <Form errors={{ address: 'This address is taken.' }}>
+      <Field name="address">
+        <FieldLabel>Web address</FieldLabel>
+        <Input />
+        <FieldError />
+      </Field>
+    </Form>,
+  )
+  expect(screen.getByText('This address is taken.')).toBeTruthy()
 })

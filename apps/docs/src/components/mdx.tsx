@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { MDXComponents } from 'mdx/types'
 import { Children, type ReactNode } from 'react'
+import { linkClasses } from '@/lib/linkClasses'
 import { themeScript } from '@/lib/theme'
 import { CodeBlock } from './CodeBlock'
 import { Command } from './Command'
@@ -28,12 +29,10 @@ export const mdxComponents: MDXComponents = {
   ul: (props) => <ul {...props} className="mt-4 grid list-disc gap-2 pl-5 text-body" />,
   ol: (props) => <ol {...props} className="mt-4 grid list-decimal gap-2 pl-5 text-body" />,
   a: ({ href = '', ...props }) => {
-    const className =
-      'rounded-tag text-primary-ink underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
     return href.startsWith('/') ? (
-      <Link {...props} to={href} className={className} />
+      <Link {...props} to={href} className={linkClasses} />
     ) : (
-      <a {...props} href={href} className={className} />
+      <a {...props} href={href} className={linkClasses} />
     )
   },
   code: (props) => (
