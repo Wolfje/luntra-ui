@@ -1,3 +1,4 @@
+import { Calendar, ChevronDown, Save } from 'lucide-react'
 import {
   Button,
   ButtonGroup,
@@ -6,8 +7,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@wolfje/luntra-ui'
-import { Calendar, ChevronDown, Save } from 'lucide-react'
+} from 'luntra-ui'
 
 const ButtonGroupSplit = () => (
   <ButtonGroup aria-label="Publish">

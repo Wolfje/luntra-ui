@@ -8,7 +8,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const members = [
   { name: 'Jonas Kerr', email: 'jonas@example.com', role: 'Admin' },

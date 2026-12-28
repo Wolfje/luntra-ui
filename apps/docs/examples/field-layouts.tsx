@@ -9,7 +9,7 @@ import {
   FieldSeparator,
   FieldSet,
   Input,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const FieldLayouts = () => (
   <FieldSet className="w-full max-w-lg">

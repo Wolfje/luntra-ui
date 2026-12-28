@@ -1,4 +1,4 @@
-import { ScrollArea } from '@wolfje/luntra-ui'
+import { ScrollArea } from 'luntra-ui'
 
 const activity = [
   ['Ada Moss', 'published version 12'],

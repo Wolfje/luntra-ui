@@ -6,7 +6,7 @@ import {
   NumberFieldGroup,
   NumberFieldIncrement,
   NumberFieldInput,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const NumberFieldFormatExample = () => (
   <Field className="w-full max-w-60">

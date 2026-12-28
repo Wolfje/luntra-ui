@@ -7,7 +7,7 @@ import {
   ComboboxList,
   Field,
   FieldLabel,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const people = ['Ada Moss', 'Jonas Kerr', 'Lena Voss', 'Rosa Tan']
 

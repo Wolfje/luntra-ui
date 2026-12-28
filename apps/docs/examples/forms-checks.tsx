@@ -1,4 +1,4 @@
-import { Button, Field, FieldError, FieldLabel, Form, Input } from '@wolfje/luntra-ui'
+import { Button, Field, FieldError, FieldLabel, Form, Input } from 'luntra-ui'
 
 const FormsChecksExample = () => (
   <Form className="w-full max-w-sm gap-5" validationMode="onBlur">

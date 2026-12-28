@@ -5,7 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const BreadcrumbBasic = () => (
   <Breadcrumb aria-label="Path to the project">

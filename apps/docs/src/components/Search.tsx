@@ -1,4 +1,6 @@
 import { Link } from '@tanstack/react-router'
+import { type SearchResultRecord, useStaticSearch } from 'fumadocs-core/search/client'
+import { SearchIcon, X } from 'lucide-react'
 import {
   Button,
   Dialog,
@@ -11,9 +13,7 @@ import {
   Input,
   Kbd,
   KbdGroup,
-} from '@wolfje/luntra-ui'
-import { type SearchResultRecord, useStaticSearch } from 'fumadocs-core/search/client'
-import { SearchIcon, X } from 'lucide-react'
+} from 'luntra-ui'
 import { type KeyboardEvent, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 type Node =

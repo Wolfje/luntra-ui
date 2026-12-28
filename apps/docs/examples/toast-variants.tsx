@@ -1,4 +1,4 @@
-import { Button, type ToastOptions, toast } from '@wolfje/luntra-ui'
+import { Button, type ToastOptions, toast } from 'luntra-ui'
 
 const messages: ToastOptions[] = [
   { title: 'Link copied' },

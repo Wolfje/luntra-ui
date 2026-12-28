@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@wolfje/luntra-ui'
-import { DatePicker } from '@wolfje/luntra-ui/date-picker'
+import { Field, FieldDescription, FieldLabel } from 'luntra-ui'
+import { DatePicker } from 'luntra-ui/date-picker'
 
 const DatePickerTimeExample = () => (
   <Field className="w-full max-w-xs">

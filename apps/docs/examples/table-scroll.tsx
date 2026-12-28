@@ -7,7 +7,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const quarters = ['Jan to Mar', 'Apr to Jun', 'Jul to Sep', 'Oct to Dec']
 const teams = [

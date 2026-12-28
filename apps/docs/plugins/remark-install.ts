@@ -15,7 +15,7 @@ function importPath(component: string) {
     const entry = new URL(`src/${name.slice(2)}.ts`, libraryRoot)
     return existsSync(entry) && readFileSync(entry, 'utf8').includes(`/${component}.js'`)
   })
-  return path ? `@wolfje/luntra-ui/${path.slice(2)}` : '@wolfje/luntra-ui'
+  return path ? `luntra-ui/${path.slice(2)}` : 'luntra-ui'
 }
 
 interface RegistryItem {

@@ -7,7 +7,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const ItemBasicExample = () => (
   <Item variant="outline" className="max-w-md">

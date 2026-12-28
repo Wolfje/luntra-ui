@@ -1,4 +1,4 @@
-import { buttonVariants } from '@wolfje/luntra-ui'
+import { buttonVariants } from 'luntra-ui'
 
 const ButtonLink = () => (
   <a href="https://base-ui.com" className={buttonVariants({ variant: 'outline' })}>

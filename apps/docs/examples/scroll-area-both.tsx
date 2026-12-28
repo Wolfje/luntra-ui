@@ -1,4 +1,4 @@
-import { ScrollArea } from '@wolfje/luntra-ui'
+import { ScrollArea } from 'luntra-ui'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const projects = [

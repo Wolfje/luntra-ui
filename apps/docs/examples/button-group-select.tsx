@@ -1,4 +1,4 @@
-import { ButtonGroup, Input, NativeSelect, NativeSelectOption } from '@wolfje/luntra-ui'
+import { ButtonGroup, Input, NativeSelect, NativeSelectOption } from 'luntra-ui'
 
 const ButtonGroupSelectExample = () => (
   <ButtonGroup aria-label="Phone number">

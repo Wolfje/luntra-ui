@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react'
 import {
   Combobox,
   ComboboxCollection,
@@ -11,8 +12,7 @@ import {
   Field,
   FieldLabel,
   InputGroupAddon,
-} from '@wolfje/luntra-ui'
-import { Search } from 'lucide-react'
+} from 'luntra-ui'
 
 const zones = [
   {

@@ -1,5 +1,5 @@
-import { Button, ButtonGroup, ButtonGroupText, CopyButton, Input } from '@wolfje/luntra-ui'
 import { Search } from 'lucide-react'
+import { Button, ButtonGroup, ButtonGroupText, CopyButton, Input } from 'luntra-ui'
 
 const ButtonGroupInput = () => (
   <div className="grid w-full max-w-md grid-cols-1 gap-5">

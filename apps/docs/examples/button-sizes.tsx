@@ -1,4 +1,4 @@
-import { Button } from '@wolfje/luntra-ui'
+import { Button } from 'luntra-ui'
 
 const ButtonSizes = () => (
   <>

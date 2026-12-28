@@ -1,12 +1,5 @@
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from '@wolfje/luntra-ui'
 import { ChevronRight, FileText } from 'lucide-react'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from 'luntra-ui'
 
 const ItemLinkExample = () => (
   <Item variant="muted" className="max-w-md" render={<a href="#release-notes" />}>

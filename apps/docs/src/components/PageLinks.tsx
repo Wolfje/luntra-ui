@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { buttonVariants } from '@wolfje/luntra-ui'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { buttonVariants } from 'luntra-ui'
 import type { NavigationGroup } from '@/lib/navigation'
 
 /** Links to the pages before and after this one, in the order of the navigation. */

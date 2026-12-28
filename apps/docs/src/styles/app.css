@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@wolfje/luntra-ui/theme.css";
+@import "luntra-ui/theme.css";
 @import "@fontsource-variable/instrument-sans";
 @import "@fontsource-variable/jetbrains-mono";
 

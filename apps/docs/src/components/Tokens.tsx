@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@wolfje/luntra-ui'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'luntra-ui'
 import { Children, isValidElement, type ReactNode } from 'react'
 import { stepOf, tokens } from '@/lib/tokens'
 import { contrast, pairs } from '../../../../packages/luntra-ui/test/contrast'

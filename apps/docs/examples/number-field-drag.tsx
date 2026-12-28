@@ -8,7 +8,7 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
   NumberFieldScrubArea,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const NumberFieldDragExample = () => (
   <Field className="w-full max-w-60">

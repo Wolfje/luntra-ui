@@ -1,4 +1,4 @@
-import { Field, FieldContent, FieldDescription, FieldLabel, Switch } from '@wolfje/luntra-ui'
+import { Field, FieldContent, FieldDescription, FieldLabel, Switch } from 'luntra-ui'
 
 const SwitchBasicExample = () => (
   <Field orientation="horizontal" className="w-full max-w-sm">

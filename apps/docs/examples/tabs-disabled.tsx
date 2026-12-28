@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@wolfje/luntra-ui'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'luntra-ui'
 
 const TabsDisabled = () => (
   <Tabs defaultValue="members" className="w-full max-w-md">

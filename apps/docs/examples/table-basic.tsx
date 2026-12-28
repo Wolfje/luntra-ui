@@ -7,7 +7,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 interface Project {
   name: string

@@ -1,16 +1,4 @@
 import {
-  ContextMenu,
-  ContextMenuCheckboxItem,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuShortcut,
-  ContextMenuSub,
-  ContextMenuSubContent,
-  ContextMenuSubTrigger,
-  ContextMenuTrigger,
-} from '@wolfje/luntra-ui'
-import {
   Copy,
   FileText,
   Folder,
@@ -21,6 +9,18 @@ import {
   Table2,
   Trash2,
 } from 'lucide-react'
+import {
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuTrigger,
+} from 'luntra-ui'
 
 const files = [
   { name: 'Launch plan', icon: FileText, date: 'Today' },

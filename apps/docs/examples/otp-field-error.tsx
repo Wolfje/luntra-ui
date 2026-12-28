@@ -1,4 +1,4 @@
-import { Field, FieldError, FieldLabel, OTPField, OTPFieldInput } from '@wolfje/luntra-ui'
+import { Field, FieldError, FieldLabel, OTPField, OTPFieldInput } from 'luntra-ui'
 
 const OtpFieldErrorExample = () => (
   <div className="grid gap-6">

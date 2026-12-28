@@ -5,7 +5,7 @@ import {
   ListboxItem,
   ListboxLabel,
   ListboxList,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const ListboxBasicExample = () => (
   <Listbox defaultValue="published">

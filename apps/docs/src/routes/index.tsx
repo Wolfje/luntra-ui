@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { buttonVariants, Link as TextLink } from '@wolfje/luntra-ui'
+import { buttonVariants, Link as TextLink } from 'luntra-ui'
 import { Brand } from '@/components/Brand'
 import { Command } from '@/components/Command'
 import { LightAndDark } from '@/components/LightAndDark'

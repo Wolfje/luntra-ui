@@ -1,4 +1,4 @@
-import { Input, Label } from '@wolfje/luntra-ui'
+import { Input, Label } from 'luntra-ui'
 
 const LabelBasic = () => (
   <div className="grid w-full max-w-sm gap-1.5">

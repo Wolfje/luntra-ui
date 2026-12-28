@@ -1,4 +1,4 @@
-import { Calendar } from '@wolfje/luntra-ui/date-picker'
+import { Calendar } from 'luntra-ui/date-picker'
 
 /** Saturday and Sunday. */
 const isWeekend = (day: string) => [0, 6].includes(new Date(day).getUTCDay())

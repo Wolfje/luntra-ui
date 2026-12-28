@@ -1,5 +1,5 @@
-import { SegmentedControl, SegmentedControlItem } from '@wolfje/luntra-ui'
-import { Chart, type ChartType } from '@wolfje/luntra-ui/chart'
+import { SegmentedControl, SegmentedControlItem } from 'luntra-ui'
+import { Chart, type ChartType } from 'luntra-ui/chart'
 import { useState } from 'react'
 
 const visitors = [

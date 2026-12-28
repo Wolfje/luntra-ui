@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const DialogBasic = () => (
   <Dialog>

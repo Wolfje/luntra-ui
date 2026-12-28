@@ -1,3 +1,4 @@
+import { Copy, Download, Plus, Redo2, Undo2, Upload } from 'lucide-react'
 import {
   Menubar,
   MenubarCheckboxItem,
@@ -14,8 +15,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from '@wolfje/luntra-ui'
-import { Copy, Download, Plus, Redo2, Undo2, Upload } from 'lucide-react'
+} from 'luntra-ui'
 
 const MenubarBasic = () => (
   <Menubar aria-label="Project" className="max-md:w-full">

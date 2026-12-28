@@ -1,5 +1,5 @@
-import { ToggleGroup, ToggleGroupItem } from '@wolfje/luntra-ui'
 import { TextAlignCenter, TextAlignEnd, TextAlignStart } from 'lucide-react'
+import { ToggleGroup, ToggleGroupItem } from 'luntra-ui'
 
 const ToggleGroupSingle = () => (
   <ToggleGroup variant="outline" defaultValue={['left']} aria-label="Text alignment">

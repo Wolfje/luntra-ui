@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@wolfje/luntra-ui'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'luntra-ui'
 import { usePreference } from '@/lib/usePreference'
 import { CodeBlock } from './CodeBlock'
 

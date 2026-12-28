@@ -1,4 +1,4 @@
-import { OrgChart, OrgChartCheck } from '@wolfje/luntra-ui'
+import { OrgChart, OrgChartCheck } from 'luntra-ui'
 import { useState } from 'react'
 
 interface Part {

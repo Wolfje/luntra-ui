@@ -1,4 +1,4 @@
-import { Button, toast } from '@wolfje/luntra-ui'
+import { Button, toast } from 'luntra-ui'
 
 /** Stands in for work that takes a while. */
 const upload = () => new Promise<string>((resolve) => setTimeout(() => resolve('Report.pdf'), 2000))

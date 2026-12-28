@@ -15,8 +15,8 @@ import {
   NativeSelect,
   NativeSelectOption,
   StatTile,
-} from '@wolfje/luntra-ui'
-import { Chart } from '@wolfje/luntra-ui/chart'
+} from 'luntra-ui'
+import { Chart } from 'luntra-ui/chart'
 import { useState } from 'react'
 
 const visitors = [

@@ -9,7 +9,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 import { useState } from 'react'
 
 const DropdownMenuChoices = () => {

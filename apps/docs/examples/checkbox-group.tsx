@@ -6,7 +6,7 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const CheckboxGroupExample = () => (
   <Field name="show">

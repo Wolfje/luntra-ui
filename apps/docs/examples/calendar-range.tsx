@@ -1,4 +1,4 @@
-import { Calendar } from '@wolfje/luntra-ui/date-picker'
+import { Calendar } from 'luntra-ui/date-picker'
 
 const CalendarRangeExample = () => (
   <Calendar

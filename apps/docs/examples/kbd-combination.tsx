@@ -1,4 +1,4 @@
-import { Kbd, KbdGroup } from '@wolfje/luntra-ui'
+import { Kbd, KbdGroup } from 'luntra-ui'
 
 const KbdCombination = () => (
   <div className="grid gap-4 font-normal text-ink-muted text-ui">

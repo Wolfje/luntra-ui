@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from '@wolfje/luntra-ui'
+import { ToggleGroup, ToggleGroupItem } from 'luntra-ui'
 
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 

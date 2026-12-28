@@ -11,7 +11,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 import type { ReactNode } from 'react'
 import type { NavigationGroup } from '@/lib/navigation'
 import { Brand } from './Brand'

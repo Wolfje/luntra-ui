@@ -1,4 +1,4 @@
-import { Listbox, ListboxItem, ListboxLabel, ListboxList } from '@wolfje/luntra-ui'
+import { Listbox, ListboxItem, ListboxLabel, ListboxList } from 'luntra-ui'
 import { useState } from 'react'
 
 const labels = ['Design', 'Mobile', 'Research', 'Accessibility', 'Billing', 'Security']

@@ -1,5 +1,5 @@
-import { Badge } from '@wolfje/luntra-ui'
-import { DataTable, type DataTableColumn } from '@wolfje/luntra-ui/data-table'
+import { Badge } from 'luntra-ui'
+import { DataTable, type DataTableColumn } from 'luntra-ui/data-table'
 
 interface Project {
   id: string

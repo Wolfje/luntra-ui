@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from '@wolfje/luntra-ui'
-import { MarkdownEditor } from '@wolfje/luntra-ui/markdown'
+import { Field, FieldDescription, FieldLabel } from 'luntra-ui'
+import { MarkdownEditor } from 'luntra-ui/markdown'
 import { useState } from 'react'
 
 const brief = `# Checkout redesign

@@ -1,5 +1,5 @@
 import { Link as RouterLink } from '@tanstack/react-router'
-import { Link } from '@wolfje/luntra-ui'
+import { Link } from 'luntra-ui'
 
 export const NotFound = () => (
   <main id="content" tabIndex={-1} className="grid gap-3 p-8 outline-none">

@@ -1,5 +1,5 @@
-import { Toggle } from '@wolfje/luntra-ui'
 import { Bookmark } from 'lucide-react'
+import { Toggle } from 'luntra-ui'
 
 const ToggleSizes = () => (
   <>

@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback } from '@wolfje/luntra-ui'
 import { Users } from 'lucide-react'
+import { Avatar, AvatarFallback } from 'luntra-ui'
 
 const AvatarIconExample = () => (
   <Avatar name="Design team">

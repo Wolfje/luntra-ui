@@ -1,4 +1,4 @@
-import { Label } from '@wolfje/luntra-ui'
+import { Label } from 'luntra-ui'
 
 const LabelWrapping = () => (
   <Label className="cursor-pointer gap-2.5 max-md:min-h-12">

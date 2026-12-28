@@ -1,4 +1,4 @@
-import { Spinner } from '@wolfje/luntra-ui'
+import { Spinner } from 'luntra-ui'
 
 const SpinnerContent = () => (
   <div

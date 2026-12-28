@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const BreadcrumbLong = () => (
   <Breadcrumb aria-label="Path to the card">

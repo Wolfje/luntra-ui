@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle, Button } from '@wolfje/luntra-ui'
+import { Alert, AlertDescription, AlertTitle, Button } from 'luntra-ui'
 import { useState } from 'react'
 
 const AlertLater = () => {

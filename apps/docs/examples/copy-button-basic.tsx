@@ -1,4 +1,4 @@
-import { CopyButton } from '@wolfje/luntra-ui'
+import { CopyButton } from 'luntra-ui'
 
 const CopyButtonBasic = () => (
   <>

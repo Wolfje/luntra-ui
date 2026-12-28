@@ -7,7 +7,7 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const titles = ['Designer', 'Design lead', 'Developer', 'Product manager', 'Researcher', 'Writer']
 

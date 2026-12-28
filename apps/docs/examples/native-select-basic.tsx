@@ -1,10 +1,4 @@
-import {
-  Field,
-  FieldDescription,
-  FieldLabel,
-  NativeSelect,
-  NativeSelectOption,
-} from '@wolfje/luntra-ui'
+import { Field, FieldDescription, FieldLabel, NativeSelect, NativeSelectOption } from 'luntra-ui'
 
 const NativeSelectBasicExample = () => (
   <Field className="w-full max-w-sm">

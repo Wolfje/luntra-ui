@@ -1,4 +1,4 @@
-import { Progress, ProgressLabel, ProgressValue } from '@wolfje/luntra-ui'
+import { Progress, ProgressLabel, ProgressValue } from 'luntra-ui'
 
 const ProgressWordsExample = () => (
   <Progress value={9} max={14} valueText="9 of 14 files" className="max-w-md">

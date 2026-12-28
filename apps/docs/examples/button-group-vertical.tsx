@@ -1,5 +1,5 @@
-import { Button, ButtonGroup } from '@wolfje/luntra-ui'
 import { Minus, Plus } from 'lucide-react'
+import { Button, ButtonGroup } from 'luntra-ui'
 
 const ButtonGroupVertical = () => (
   <ButtonGroup orientation="vertical" aria-label="Zoom">

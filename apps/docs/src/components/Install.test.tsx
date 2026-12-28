@@ -41,7 +41,7 @@ test('remembers the install option and package manager on the next page', async 
   expect(screen.getByRole('tab', { name: 'Manual', selected: true })).toBeDefined()
   await user.click(screen.getByRole('tab', { name: 'Package' }))
 
-  expect(screen.getByText('npm install @wolfje/luntra-ui')).toBeDefined()
+  expect(screen.getByText('npm install luntra-ui')).toBeDefined()
   expect(screen.getByText('the import line')).toBeDefined()
 })
 

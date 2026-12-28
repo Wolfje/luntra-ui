@@ -8,7 +8,7 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const CheckboxHelpExample = () => (
   <Field name="messages">

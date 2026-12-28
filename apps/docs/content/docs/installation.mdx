@@ -113,13 +113,13 @@ The files import each other with `@/`, so set up [that path](#1-set-up-the--impo
 
 ### 1. Install it
 
-<Command action="add">@wolfje/luntra-ui</Command>
+<Command action="add">luntra-ui</Command>
 
 ### 2. Import the theme after Tailwind
 
 ```css title="src/index.css"
 @import "tailwindcss";
-@import "@wolfje/luntra-ui/theme.css";
+@import "luntra-ui/theme.css";
 ```
 
 Then [set up the page](#set-up-the-page).
@@ -130,10 +130,10 @@ A few components are built on a larger library. They have an import path of thei
 
 | Import | Components | Also install |
 | --- | --- | --- |
-| `@wolfje/luntra-ui/chart` | [Chart](/docs/components/chart) | `recharts` |
-| `@wolfje/luntra-ui/data-table` | [DataTable](/docs/components/data-table) | `@tanstack/react-table` |
-| `@wolfje/luntra-ui/date-picker` | [Calendar](/docs/components/calendar) and [DatePicker](/docs/components/date-picker) | `react-day-picker` |
-| `@wolfje/luntra-ui/markdown` | [Markdown](/docs/components/markdown) and [MarkdownEditor](/docs/components/markdown-editor) | `react-markdown` and `remark-gfm` |
+| `luntra-ui/chart` | [Chart](/docs/components/chart) | `recharts` |
+| `luntra-ui/data-table` | [DataTable](/docs/components/data-table) | `@tanstack/react-table` |
+| `luntra-ui/date-picker` | [Calendar](/docs/components/calendar) and [DatePicker](/docs/components/date-picker) | `react-day-picker` |
+| `luntra-ui/markdown` | [Markdown](/docs/components/markdown) and [MarkdownEditor](/docs/components/markdown-editor) | `react-markdown` and `remark-gfm` |
 
 The page of each component has the command for it. The shadcn command installs the library by itself.
 
@@ -175,7 +175,7 @@ export default function App() {
 With Package, only the import is different.
 
 ```tsx
-import { Button } from '@wolfje/luntra-ui'
+import { Button } from 'luntra-ui'
 ```
 
 Next, see [Dark mode](/docs/dark-mode) or go to a component's page.

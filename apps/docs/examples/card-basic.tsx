@@ -7,7 +7,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const CardBasic = () => (
   <Card className="w-full max-w-md">

@@ -1,6 +1,6 @@
-import { CopyButton } from '@wolfje/luntra-ui'
+import { CopyButton } from 'luntra-ui'
 
-const command = 'pnpm add @wolfje/luntra-ui'
+const command = 'pnpm add luntra-ui'
 
 const CopyButtonCode = () => (
   <div className="relative w-full max-w-md rounded-control border border-line bg-sunken">

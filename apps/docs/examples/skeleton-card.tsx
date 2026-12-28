@@ -1,4 +1,4 @@
-import { Card, Skeleton } from '@wolfje/luntra-ui'
+import { Card, Skeleton } from 'luntra-ui'
 
 const SkeletonCardExample = () => (
   <Card className="grid w-full max-w-md gap-3">

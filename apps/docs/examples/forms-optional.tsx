@@ -1,11 +1,4 @@
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldOptional,
-  Input,
-} from '@wolfje/luntra-ui'
+import { Field, FieldDescription, FieldGroup, FieldLabel, FieldOptional, Input } from 'luntra-ui'
 
 const FormsOptionalExample = () => (
   <FieldGroup className="w-full max-w-sm">

@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react'
 import {
   Button,
   Kbd,
@@ -6,8 +7,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from '@wolfje/luntra-ui'
-import { Search } from 'lucide-react'
+} from 'luntra-ui'
 
 const TooltipShortcut = () => (
   <TooltipProvider>

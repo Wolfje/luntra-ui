@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "pnpm build:library && pnpm --filter docs dev",
     "build": "pnpm -r run build",
-    "build:library": "pnpm --filter @wolfje/luntra-ui build",
+    "build:library": "pnpm --filter luntra-ui build",
     "test": "pnpm build:library && pnpm -r run test",
     "typecheck": "pnpm build:library && pnpm -r run typecheck",
     "check": "biome check .",

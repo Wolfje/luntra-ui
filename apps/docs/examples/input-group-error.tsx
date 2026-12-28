@@ -1,3 +1,4 @@
+import { CircleAlert, Mail } from 'lucide-react'
 import {
   Field,
   FieldError,
@@ -5,8 +6,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from '@wolfje/luntra-ui'
-import { CircleAlert, Mail } from 'lucide-react'
+} from 'luntra-ui'
 
 const InputGroupErrorExample = () => (
   <Field invalid className="w-full max-w-sm">

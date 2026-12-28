@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup, AvatarGroupCount } from '@wolfje/luntra-ui'
+import { Avatar, AvatarGroup, AvatarGroupCount } from 'luntra-ui'
 
 const AvatarGroupExample = () => (
   <AvatarGroup aria-label="Members">

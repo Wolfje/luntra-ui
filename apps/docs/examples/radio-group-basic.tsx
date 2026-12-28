@@ -6,7 +6,7 @@ import {
   FieldSet,
   RadioGroup,
   RadioGroupItem,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const RadioGroupBasicExample = () => (
   <Field name="access">

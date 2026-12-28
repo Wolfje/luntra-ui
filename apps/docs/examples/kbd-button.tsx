@@ -1,4 +1,4 @@
-import { Button, Kbd, KbdGroup } from '@wolfje/luntra-ui'
+import { Button, Kbd, KbdGroup } from 'luntra-ui'
 
 const KbdButton = () => (
   <>

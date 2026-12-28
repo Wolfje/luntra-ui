@@ -1,4 +1,4 @@
-import { Button, Toaster, toast } from '@wolfje/luntra-ui'
+import { Button, Toaster, toast } from 'luntra-ui'
 
 const ToastBasicExample = () => (
   <>

@@ -1,4 +1,4 @@
-import { Kbd } from '@wolfje/luntra-ui'
+import { Kbd } from 'luntra-ui'
 
 const KbdBasic = () => (
   <>

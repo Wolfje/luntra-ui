@@ -9,7 +9,7 @@ import {
   Field,
   FieldLabel,
   Input,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const CardForm = () => (
   <Card className="w-full max-w-sm">

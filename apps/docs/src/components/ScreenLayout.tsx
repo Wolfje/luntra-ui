@@ -1,4 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router'
+import { ArrowLeft, ChartColumn, Folder, Orbit, Settings } from 'lucide-react'
 import {
   Sidebar,
   SidebarContent,
@@ -11,8 +12,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from '@wolfje/luntra-ui'
-import { ArrowLeft, ChartColumn, Folder, Orbit, Settings } from 'lucide-react'
+} from 'luntra-ui'
 import type { ReactNode } from 'react'
 import { SkipLink } from './SkipLink'
 import { ThemeSwitch } from './ThemeSwitch'

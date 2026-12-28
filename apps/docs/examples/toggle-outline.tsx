@@ -1,5 +1,5 @@
-import { Toggle } from '@wolfje/luntra-ui'
 import { Grid3x3, Pin } from 'lucide-react'
+import { Toggle } from 'luntra-ui'
 
 const ToggleOutline = () => (
   <>

@@ -1,4 +1,16 @@
 import {
+  ChartColumn,
+  ChevronLeft,
+  ChevronRight,
+  Folder,
+  House,
+  Inbox,
+  Orbit,
+  Plus,
+  Settings,
+  Users,
+} from 'lucide-react'
+import {
   Badge,
   type BadgeProps,
   Button,
@@ -22,19 +34,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@wolfje/luntra-ui'
-import {
-  ChartColumn,
-  ChevronLeft,
-  ChevronRight,
-  Folder,
-  House,
-  Inbox,
-  Orbit,
-  Plus,
-  Settings,
-  Users,
-} from 'lucide-react'
+} from 'luntra-ui'
 import { useState } from 'react'
 import { lightTheme } from '@/lib/tokens'
 

@@ -1,4 +1,4 @@
-import { Avatar } from '@wolfje/luntra-ui'
+import { Avatar } from 'luntra-ui'
 
 const AvatarBasicExample = () => (
   <div className="flex items-center gap-3">

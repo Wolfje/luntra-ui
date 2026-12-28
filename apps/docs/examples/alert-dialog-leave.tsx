@@ -9,7 +9,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const AlertDialogLeave = () => (
   <AlertDialog>

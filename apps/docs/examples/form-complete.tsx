@@ -1,3 +1,4 @@
+import { Mail } from 'lucide-react'
 import {
   Button,
   Card,
@@ -25,8 +26,7 @@ import {
   RadioGroupItem,
   Switch,
   Textarea,
-} from '@wolfje/luntra-ui'
-import { Mail } from 'lucide-react'
+} from 'luntra-ui'
 import { useState } from 'react'
 
 const people = ['Ada Moss', 'Jonas Kerr', 'Lena Voss', 'Rosa Tan']

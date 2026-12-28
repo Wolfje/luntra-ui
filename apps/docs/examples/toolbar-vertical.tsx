@@ -1,5 +1,5 @@
-import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from '@wolfje/luntra-ui'
 import { Hand, Minus, MousePointer2, Pencil, Plus } from 'lucide-react'
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from 'luntra-ui'
 
 const ToolbarVertical = () => (
   <Toolbar orientation="vertical" aria-label="Drawing">

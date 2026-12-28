@@ -1,4 +1,4 @@
-import { Chart } from '@wolfje/luntra-ui/chart'
+import { Chart } from 'luntra-ui/chart'
 
 const pages = [
   { path: '/pricing', visits: 3980 },

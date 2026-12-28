@@ -1,3 +1,4 @@
+import { Bold, Image, Italic, Link, Redo2, Underline, Undo2 } from 'lucide-react'
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -6,8 +7,7 @@ import {
   ToolbarGroup,
   ToolbarItem,
   ToolbarSeparator,
-} from '@wolfje/luntra-ui'
-import { Bold, Image, Italic, Link, Redo2, Underline, Undo2 } from 'lucide-react'
+} from 'luntra-ui'
 
 const styles = [
   { name: 'Bold', icon: Bold },

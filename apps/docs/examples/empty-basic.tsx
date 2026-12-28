@@ -1,3 +1,4 @@
+import { Inbox, Plus } from 'lucide-react'
 import {
   Button,
   Empty,
@@ -6,8 +7,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from '@wolfje/luntra-ui'
-import { Inbox, Plus } from 'lucide-react'
+} from 'luntra-ui'
 
 const EmptyBasicExample = () => (
   <Empty className="w-full">

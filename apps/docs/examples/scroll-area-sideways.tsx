@@ -1,4 +1,4 @@
-import { Badge, ScrollArea } from '@wolfje/luntra-ui'
+import { Badge, ScrollArea } from 'luntra-ui'
 
 const tags = [
   'Design',

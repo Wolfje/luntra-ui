@@ -1,3 +1,4 @@
+import { Search, X } from 'lucide-react'
 import {
   Field,
   FieldLabel,
@@ -6,8 +7,7 @@ import {
   InputGroupButton,
   InputGroupInput,
   InputGroupText,
-} from '@wolfje/luntra-ui'
-import { Search, X } from 'lucide-react'
+} from 'luntra-ui'
 import { useState } from 'react'
 
 const InputGroupBasicExample = () => {

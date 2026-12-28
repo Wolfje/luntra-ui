@@ -1,4 +1,4 @@
-import { Input } from '@wolfje/luntra-ui'
+import { Input } from 'luntra-ui'
 
 const InputDisabled = () => (
   <Input aria-label="Plan" defaultValue="Team, yearly" disabled className="max-w-sm" />
