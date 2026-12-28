@@ -5,7 +5,9 @@ import type { NavigationGroup } from '@/lib/navigation'
 
 /** Links to the pages before and after this one, in the order of the navigation. */
 export const PageLinks = ({ navigation, url }: { navigation: NavigationGroup[]; url: string }) => {
-  const pages = navigation.flatMap((group) => group.pages)
+  const pages = navigation
+    .flatMap((group) => group.pages)
+    .flatMap((page) => [page, ...(page.pages ?? [])])
   const index = pages.findIndex((page) => page.url === url)
   const previous = pages[index - 1]
   const next = pages[index + 1]
