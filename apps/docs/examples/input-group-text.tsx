@@ -7,7 +7,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const InputGroupTextExample = () => (
   <div className="grid w-full max-w-sm gap-5">

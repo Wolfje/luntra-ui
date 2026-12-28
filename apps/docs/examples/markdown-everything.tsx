@@ -1,4 +1,4 @@
-import { Markdown } from '@wolfje/luntra-ui/markdown'
+import { Markdown } from 'luntra-ui/markdown'
 
 const brief = `# Checkout redesign
 

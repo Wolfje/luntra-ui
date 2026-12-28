@@ -9,7 +9,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const sides = ['left', 'right', 'top', 'bottom'] as const
 

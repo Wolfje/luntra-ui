@@ -1,4 +1,4 @@
-import { Field, FieldLabel, Textarea } from '@wolfje/luntra-ui'
+import { Field, FieldLabel, Textarea } from 'luntra-ui'
 
 const TextareaGrowExample = () => (
   <Field className="w-full max-w-sm">

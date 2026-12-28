@@ -1,5 +1,5 @@
-import { Toggle } from '@wolfje/luntra-ui'
 import { Moon, Sun } from 'lucide-react'
+import { Toggle } from 'luntra-ui'
 import { useTheme } from '@/lib/theme'
 
 export const ThemeSwitch = () => {

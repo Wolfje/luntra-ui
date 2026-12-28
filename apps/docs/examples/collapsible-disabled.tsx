@@ -1,4 +1,4 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@wolfje/luntra-ui'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'luntra-ui'
 
 const CollapsibleDisabled = () => (
   <Collapsible

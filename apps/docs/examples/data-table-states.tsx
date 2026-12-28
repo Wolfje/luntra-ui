@@ -7,8 +7,8 @@ import {
   EmptyTitle,
   SegmentedControl,
   SegmentedControlItem,
-} from '@wolfje/luntra-ui'
-import { DataTable, type DataTableColumn } from '@wolfje/luntra-ui/data-table'
+} from 'luntra-ui'
+import { DataTable, type DataTableColumn } from 'luntra-ui/data-table'
 import { useState } from 'react'
 
 interface Project {

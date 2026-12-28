@@ -1,4 +1,4 @@
-import { Chart } from '@wolfje/luntra-ui/chart'
+import { Chart } from 'luntra-ui/chart'
 
 const visitors = [
   { month: 'Jan', desktop: 4200, mobile: 2900, tablet: 900 },

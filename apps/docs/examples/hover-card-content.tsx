@@ -1,4 +1,4 @@
-import { Badge, HoverCard, HoverCardContent, HoverCardTrigger, Progress } from '@wolfje/luntra-ui'
+import { Badge, HoverCard, HoverCardContent, HoverCardTrigger, Progress } from 'luntra-ui'
 
 const HoverCardContentExample = () => (
   <p>

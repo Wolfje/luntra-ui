@@ -1,5 +1,5 @@
-import { ToggleGroup, ToggleGroupItem } from '@wolfje/luntra-ui'
 import { Hand, MousePointer2, Pencil, Type } from 'lucide-react'
+import { ToggleGroup, ToggleGroupItem } from 'luntra-ui'
 
 const ToggleGroupVertical = () => (
   <ToggleGroup

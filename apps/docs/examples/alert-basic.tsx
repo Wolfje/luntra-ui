@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from '@wolfje/luntra-ui'
+import { Alert, AlertDescription, AlertTitle } from 'luntra-ui'
 
 const AlertBasic = () => (
   <div className="grid w-full gap-3">

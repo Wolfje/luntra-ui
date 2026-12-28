@@ -1,3 +1,4 @@
+import { Archive } from 'lucide-react'
 import {
   Button,
   Toolbar,
@@ -5,8 +6,7 @@ import {
   ToolbarInput,
   ToolbarItem,
   ToolbarSeparator,
-} from '@wolfje/luntra-ui'
-import { Archive } from 'lucide-react'
+} from 'luntra-ui'
 
 const ToolbarControls = () => (
   <Toolbar aria-label="Projects">

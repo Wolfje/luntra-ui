@@ -1,4 +1,4 @@
-import { Separator } from '@wolfje/luntra-ui'
+import { Separator } from 'luntra-ui'
 
 const SeparatorBasic = () => (
   <div className="w-full max-w-sm">

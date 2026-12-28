@@ -1,4 +1,4 @@
-import { Button, ButtonGroup } from '@wolfje/luntra-ui'
+import { Button, ButtonGroup } from 'luntra-ui'
 
 const ButtonGroupBasic = () => (
   <ButtonGroup aria-label="Move or copy">

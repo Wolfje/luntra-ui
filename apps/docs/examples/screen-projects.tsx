@@ -1,3 +1,4 @@
+import { Archive, Plus } from 'lucide-react'
 import {
   Badge,
   Button,
@@ -22,10 +23,9 @@ import {
   NativeSelectOption,
   Toaster,
   toast,
-} from '@wolfje/luntra-ui'
-import { DataTable, type DataTableColumn } from '@wolfje/luntra-ui/data-table'
-import { today } from '@wolfje/luntra-ui/date-picker'
-import { Archive, Plus } from 'lucide-react'
+} from 'luntra-ui'
+import { DataTable, type DataTableColumn } from 'luntra-ui/data-table'
+import { today } from 'luntra-ui/date-picker'
 import { useState } from 'react'
 
 type Status = 'Live' | 'In review' | 'Draft' | 'Delayed' | 'Failed'

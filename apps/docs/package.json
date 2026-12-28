@@ -16,7 +16,7 @@
     "@tanstack/react-start": "^1.170.3",
     "@tanstack/react-table": "^9.3.8",
     "@tanstack/start-static-server-functions": "^1.167.47",
-    "@wolfje/luntra-ui": "workspace:*",
+    "luntra-ui": "workspace:*",
     "fumadocs-core": "^17.0.7",
     "fumadocs-mdx": "^16.1.7",
     "lucide-react": "1.96.0",

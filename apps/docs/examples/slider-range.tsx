@@ -1,4 +1,4 @@
-import { Slider, SliderLabel, SliderValue } from '@wolfje/luntra-ui'
+import { Slider, SliderLabel, SliderValue } from 'luntra-ui'
 
 const SliderRangeExample = () => (
   <Slider

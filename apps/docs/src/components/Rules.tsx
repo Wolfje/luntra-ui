@@ -1,5 +1,5 @@
-import { Card, CardContent } from '@wolfje/luntra-ui'
 import { Check, X } from 'lucide-react'
+import { Card, CardContent } from 'luntra-ui'
 import type { ReactNode } from 'react'
 
 interface PartProps {

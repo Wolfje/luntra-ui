@@ -8,7 +8,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 import type { MDXComponents } from 'mdx/types'
 import { themeScript } from '@/lib/theme'
 import { CodeBlock } from './CodeBlock'

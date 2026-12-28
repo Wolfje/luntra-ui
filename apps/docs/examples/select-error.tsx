@@ -7,7 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const plans = ['Free', 'Team', 'Company']
 

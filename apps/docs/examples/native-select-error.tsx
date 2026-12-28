@@ -1,4 +1,4 @@
-import { Field, FieldError, FieldLabel, NativeSelect, NativeSelectOption } from '@wolfje/luntra-ui'
+import { Field, FieldError, FieldLabel, NativeSelect, NativeSelectOption } from 'luntra-ui'
 
 const NativeSelectErrorExample = () => (
   <div className="grid w-full max-w-sm gap-5">

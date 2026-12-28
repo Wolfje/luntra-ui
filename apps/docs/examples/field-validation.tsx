@@ -1,4 +1,4 @@
-import { Button, Field, FieldError, FieldLabel, Input } from '@wolfje/luntra-ui'
+import { Button, Field, FieldError, FieldLabel, Input } from 'luntra-ui'
 
 const FieldValidation = () => (
   <form className="grid w-full max-w-sm gap-5" onSubmit={(event) => event.preventDefault()}>

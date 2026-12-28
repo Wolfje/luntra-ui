@@ -1,12 +1,4 @@
 import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from '@wolfje/luntra-ui'
-import {
   BookOpen,
   ChartLine,
   Code,
@@ -17,6 +9,14 @@ import {
   Users,
   Workflow,
 } from 'lucide-react'
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from 'luntra-ui'
 
 const groups = [
   {

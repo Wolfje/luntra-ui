@@ -1,5 +1,5 @@
-import { ToggleGroup, ToggleGroupItem } from '@wolfje/luntra-ui'
 import { Bold, Italic, Strikethrough, Underline } from 'lucide-react'
+import { ToggleGroup, ToggleGroupItem } from 'luntra-ui'
 
 const ToggleGroupBasic = () => (
   <ToggleGroup multiple variant="outline" defaultValue={['bold', 'italic']} aria-label="Text style">

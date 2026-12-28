@@ -1,5 +1,5 @@
-import { Button, Field, FieldError, FieldLabel, Form, Toaster, toast } from '@wolfje/luntra-ui'
-import { DatePicker } from '@wolfje/luntra-ui/date-picker'
+import { Button, Field, FieldError, FieldLabel, Form, Toaster, toast } from 'luntra-ui'
+import { DatePicker } from 'luntra-ui/date-picker'
 
 const DatePickerFormExample = () => (
   <Form onFormSubmit={(values) => toast(`Sent ${values.start}`)} className="w-full max-w-xs">

@@ -1,4 +1,4 @@
-import { buttonVariants } from '@wolfje/luntra-ui'
+import { buttonVariants } from 'luntra-ui'
 
 /** The first stop for the keyboard. It jumps past the navigation to `<main id="content">`. */
 export const SkipLink = () => (

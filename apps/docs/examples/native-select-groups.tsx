@@ -4,7 +4,7 @@ import {
   NativeSelect,
   NativeSelectOptGroup,
   NativeSelectOption,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const NativeSelectGroupsExample = () => (
   <Field className="w-full max-w-sm">

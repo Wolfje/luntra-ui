@@ -1,4 +1,4 @@
-import { Button, Field, FieldError, FieldLabel, Form, Input } from '@wolfje/luntra-ui'
+import { Button, Field, FieldError, FieldLabel, Form, Input } from 'luntra-ui'
 import { useState } from 'react'
 
 /** Stands in for your server. It knows one project already. */

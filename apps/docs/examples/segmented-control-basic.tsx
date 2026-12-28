@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem } from '@wolfje/luntra-ui'
+import { SegmentedControl, SegmentedControlItem } from 'luntra-ui'
 
 const SegmentedControlBasic = () => (
   <SegmentedControl defaultValue="week" aria-label="Range" className="max-md:w-full">

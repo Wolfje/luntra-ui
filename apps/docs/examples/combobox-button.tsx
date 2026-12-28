@@ -1,3 +1,4 @@
+import { ChevronDown, ListFilter } from 'lucide-react'
 import {
   Badge,
   Button,
@@ -10,8 +11,7 @@ import {
   ComboboxSearch,
   ComboboxTrigger,
   ComboboxValue,
-} from '@wolfje/luntra-ui'
-import { ChevronDown, ListFilter } from 'lucide-react'
+} from 'luntra-ui'
 
 const statuses = ['Draft', 'In review', 'Live', 'Delayed', 'Failed']
 

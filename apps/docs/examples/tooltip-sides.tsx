@@ -1,5 +1,5 @@
-import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@wolfje/luntra-ui'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react'
+import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from 'luntra-ui'
 
 const TooltipSides = () => (
   <TooltipProvider>

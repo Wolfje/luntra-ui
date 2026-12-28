@@ -1,5 +1,5 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
-import { Item, ItemContent, ItemTitle } from '@wolfje/luntra-ui'
+import { Item, ItemContent, ItemTitle } from 'luntra-ui'
 
 const docsRoute = getRouteApi('/_docs')
 

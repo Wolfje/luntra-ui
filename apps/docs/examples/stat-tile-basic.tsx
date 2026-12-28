@@ -1,4 +1,4 @@
-import { StatTile } from '@wolfje/luntra-ui'
+import { StatTile } from 'luntra-ui'
 
 const StatTileBasicExample = () => (
   <div className="grid w-full gap-5 md:grid-cols-2">

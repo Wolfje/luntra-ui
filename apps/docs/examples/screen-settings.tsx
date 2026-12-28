@@ -38,8 +38,8 @@ import {
   Textarea,
   Toaster,
   toast,
-} from '@wolfje/luntra-ui'
-import { DatePicker } from '@wolfje/luntra-ui/date-picker'
+} from 'luntra-ui'
+import { DatePicker } from 'luntra-ui/date-picker'
 import { useState } from 'react'
 
 const languages = [

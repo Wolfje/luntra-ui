@@ -1,4 +1,4 @@
-import { Field, FieldError, FieldLabel, Textarea } from '@wolfje/luntra-ui'
+import { Field, FieldError, FieldLabel, Textarea } from 'luntra-ui'
 
 const TextareaErrorExample = () => (
   <div className="grid w-full max-w-sm gap-5">

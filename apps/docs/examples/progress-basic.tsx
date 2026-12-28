@@ -1,4 +1,4 @@
-import { Progress, ProgressLabel, ProgressValue } from '@wolfje/luntra-ui'
+import { Progress, ProgressLabel, ProgressValue } from 'luntra-ui'
 
 const ProgressBasicExample = () => (
   <div className="grid w-full max-w-md gap-6">

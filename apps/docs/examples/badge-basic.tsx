@@ -1,5 +1,5 @@
-import { Badge } from '@wolfje/luntra-ui'
 import { Check } from 'lucide-react'
+import { Badge } from 'luntra-ui'
 
 const BadgeBasic = () => (
   <>

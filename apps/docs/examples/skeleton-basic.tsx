@@ -1,4 +1,4 @@
-import { Skeleton } from '@wolfje/luntra-ui'
+import { Skeleton } from 'luntra-ui'
 
 const SkeletonBasicExample = () => (
   <div className="flex w-full max-w-md items-center gap-4">

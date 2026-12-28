@@ -1,4 +1,4 @@
-import { Field, FieldLabel, Switch } from '@wolfje/luntra-ui'
+import { Field, FieldLabel, Switch } from 'luntra-ui'
 
 const SwitchDisabledExample = () => (
   <div className="grid w-full max-w-sm gap-4">

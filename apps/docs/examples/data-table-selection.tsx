@@ -1,3 +1,4 @@
+import { Archive, FolderOpen } from 'lucide-react'
 import {
   Button,
   DropdownMenuItem,
@@ -7,9 +8,8 @@ import {
   EmptyTitle,
   Toaster,
   toast,
-} from '@wolfje/luntra-ui'
-import { DataTable, type DataTableColumn } from '@wolfje/luntra-ui/data-table'
-import { Archive, FolderOpen } from 'lucide-react'
+} from 'luntra-ui'
+import { DataTable, type DataTableColumn } from 'luntra-ui/data-table'
 import { useState } from 'react'
 
 interface Project {

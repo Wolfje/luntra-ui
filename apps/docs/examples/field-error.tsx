@@ -1,4 +1,4 @@
-import { Field, FieldDescription, FieldError, FieldLabel, Input } from '@wolfje/luntra-ui'
+import { Field, FieldDescription, FieldError, FieldLabel, Input } from 'luntra-ui'
 import { useState } from 'react'
 
 const FieldWithError = () => {

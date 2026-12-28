@@ -1,4 +1,4 @@
-import { Avatar } from '@wolfje/luntra-ui'
+import { Avatar } from 'luntra-ui'
 
 // A small drawing in place of a photo.
 const photo =

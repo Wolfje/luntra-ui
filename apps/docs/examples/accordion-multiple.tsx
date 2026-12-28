@@ -1,4 +1,4 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@wolfje/luntra-ui'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'luntra-ui'
 
 const AccordionMultipleExample = () => (
   <Accordion multiple defaultValue={['delivery', 'returns']} className="w-full max-w-lg">

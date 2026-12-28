@@ -5,7 +5,7 @@ import {
   PasswordFieldGroup,
   PasswordFieldInput,
   PasswordFieldToggle,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const PasswordFieldBasicExample = () => (
   <Field className="w-full max-w-sm">

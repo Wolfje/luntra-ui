@@ -5,7 +5,7 @@ import {
   Field,
   FieldLabel,
   Input,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const CollapsibleBasic = () => (
   <Collapsible

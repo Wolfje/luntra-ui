@@ -1,5 +1,5 @@
-import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@wolfje/luntra-ui'
 import { Bell, Settings } from 'lucide-react'
+import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from 'luntra-ui'
 
 const TooltipBasic = () => (
   <TooltipProvider>

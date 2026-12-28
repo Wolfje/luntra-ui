@@ -1,5 +1,5 @@
-import { buttonVariants } from '@wolfje/luntra-ui'
 import { Maximize2 } from 'lucide-react'
+import { buttonVariants } from 'luntra-ui'
 import type { ReactNode } from 'react'
 import { Example } from './Example'
 

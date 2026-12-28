@@ -1,4 +1,14 @@
 import {
+  ChartColumn,
+  ChevronsUpDown,
+  Folder,
+  House,
+  Inbox,
+  Orbit,
+  Settings,
+  Users,
+} from 'lucide-react'
+import {
   Avatar,
   Item,
   ItemActions,
@@ -21,17 +31,7 @@ import {
   SidebarMenuSubItem,
   SidebarProvider,
   SidebarTrigger,
-} from '@wolfje/luntra-ui'
-import {
-  ChartColumn,
-  ChevronsUpDown,
-  Folder,
-  House,
-  Inbox,
-  Orbit,
-  Settings,
-  Users,
-} from 'lucide-react'
+} from 'luntra-ui'
 
 const SidebarBasic = () => (
   <SidebarProvider className="h-140 min-h-0 overflow-hidden rounded-card border border-line">

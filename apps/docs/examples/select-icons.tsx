@@ -1,5 +1,5 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@wolfje/luntra-ui'
 import { Calendar, Columns3, List } from 'lucide-react'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'luntra-ui'
 
 const views = [
   { value: 'list', label: 'List', Icon: List },

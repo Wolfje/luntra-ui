@@ -1,4 +1,4 @@
-import { Field, FieldLabel, OTPField, OTPFieldInput } from '@wolfje/luntra-ui'
+import { Field, FieldLabel, OTPField, OTPFieldInput } from 'luntra-ui'
 
 const OtpFieldPinExample = () => (
   <Field>

@@ -6,7 +6,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const roles = [
   { value: 'viewer', label: 'Viewer', can: 'Can read and comment' },

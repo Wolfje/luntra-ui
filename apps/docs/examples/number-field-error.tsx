@@ -7,7 +7,7 @@ import {
   NumberFieldGroup,
   NumberFieldIncrement,
   NumberFieldInput,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const NumberFieldErrorExample = () => (
   <div className="grid w-full max-w-60 gap-5">

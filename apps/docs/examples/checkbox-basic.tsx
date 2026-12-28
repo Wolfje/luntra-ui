@@ -1,4 +1,4 @@
-import { Checkbox, Field, FieldItem, FieldLabel } from '@wolfje/luntra-ui'
+import { Checkbox, Field, FieldItem, FieldLabel } from 'luntra-ui'
 
 const CheckboxBasicExample = () => (
   <Field>

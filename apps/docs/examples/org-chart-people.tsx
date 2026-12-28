@@ -1,5 +1,5 @@
-import { Avatar, OrgChart } from '@wolfje/luntra-ui'
 import { UserPlus } from 'lucide-react'
+import { Avatar, OrgChart } from 'luntra-ui'
 
 interface Person {
   name: string

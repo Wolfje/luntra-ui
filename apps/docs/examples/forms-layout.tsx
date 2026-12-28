@@ -1,4 +1,4 @@
-import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet, Input } from '@wolfje/luntra-ui'
+import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet, Input } from 'luntra-ui'
 
 const FormsLayoutExample = () => (
   <FieldSet className="w-full max-w-lg">

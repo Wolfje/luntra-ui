@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react'
 import {
   Autocomplete,
   AutocompleteContent,
@@ -6,8 +7,7 @@ import {
   AutocompleteList,
   InputGroupAddon,
   InputGroupButton,
-} from '@wolfje/luntra-ui'
-import { Search } from 'lucide-react'
+} from 'luntra-ui'
 import { useState } from 'react'
 
 const searches = [

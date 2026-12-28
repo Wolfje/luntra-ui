@@ -55,7 +55,7 @@ import {
   ToggleGroupItem,
   Toolbar,
   ToolbarButton,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 import { expect, test } from 'vitest'
 import { dataAttributes } from './remark-data-attributes'
 

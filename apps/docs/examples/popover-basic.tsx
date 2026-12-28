@@ -1,3 +1,4 @@
+import { SlidersHorizontal } from 'lucide-react'
 import {
   Button,
   Label,
@@ -6,8 +7,7 @@ import {
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from '@wolfje/luntra-ui'
-import { SlidersHorizontal } from 'lucide-react'
+} from 'luntra-ui'
 
 const options = ['Archived projects', 'Compact rows', 'Owner photos']
 

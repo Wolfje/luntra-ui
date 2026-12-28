@@ -1,3 +1,4 @@
+import { ListFilter } from 'lucide-react'
 import {
   Button,
   Label,
@@ -10,8 +11,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@wolfje/luntra-ui'
-import { ListFilter } from 'lucide-react'
+} from 'luntra-ui'
 
 const statuses = ['Live', 'In review', 'Delayed', 'Failed']
 

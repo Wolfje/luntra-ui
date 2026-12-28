@@ -5,7 +5,7 @@ import {
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const PopoverSide = () => (
   <Popover>

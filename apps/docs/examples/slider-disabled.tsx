@@ -1,4 +1,4 @@
-import { Slider, SliderLabel, SliderValue } from '@wolfje/luntra-ui'
+import { Slider, SliderLabel, SliderValue } from 'luntra-ui'
 
 const SliderDisabledExample = () => (
   <Slider disabled defaultValue={30} className="w-full max-w-sm">

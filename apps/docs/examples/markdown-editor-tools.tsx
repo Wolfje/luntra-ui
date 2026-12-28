@@ -1,5 +1,5 @@
-import { Field, FieldLabel } from '@wolfje/luntra-ui'
-import { MarkdownEditor, type MarkdownTool } from '@wolfje/luntra-ui/markdown'
+import { Field, FieldLabel } from 'luntra-ui'
+import { MarkdownEditor, type MarkdownTool } from 'luntra-ui/markdown'
 
 const tools: MarkdownTool[][] = [['bold', 'italic', 'link'], ['bulleted-list']]
 

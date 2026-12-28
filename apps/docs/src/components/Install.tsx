@@ -1,4 +1,4 @@
-import { Link, Tabs, TabsContent, TabsList, TabsTrigger } from '@wolfje/luntra-ui'
+import { Link, Tabs, TabsContent, TabsList, TabsTrigger } from 'luntra-ui'
 import { Children, type ReactNode } from 'react'
 import { usePreference } from '@/lib/usePreference'
 import { Command } from './Command'
@@ -57,7 +57,7 @@ export const Install = ({
               ? 'Install the package, and what this component needs besides it.'
               : 'Install the package once. It has every component.'}
           </p>
-          <Command action="add">{`@wolfje/luntra-ui ${libraries}`.trim()}</Command>
+          <Command action="add">{`luntra-ui ${libraries}`.trim()}</Command>
           <p className="mt-6">Then import what you need.</p>
           {importLine}
         </TabsContent>

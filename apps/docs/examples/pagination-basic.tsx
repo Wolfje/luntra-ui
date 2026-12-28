@@ -1,4 +1,4 @@
-import { Pagination } from '@wolfje/luntra-ui'
+import { Pagination } from 'luntra-ui'
 import { useState } from 'react'
 
 const PaginationBasic = () => {

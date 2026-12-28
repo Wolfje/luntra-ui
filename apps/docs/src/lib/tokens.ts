@@ -1,4 +1,4 @@
-import css from '@wolfje/luntra-ui/theme.css?raw'
+import css from 'luntra-ui/theme.css?raw'
 
 export interface Token {
   name: string

@@ -1,4 +1,4 @@
-import { CopyButton } from '@wolfje/luntra-ui'
+import { CopyButton } from 'luntra-ui'
 import { type ComponentProps, useRef } from 'react'
 
 /** Code with a copy button. Works for highlighted code from MDX and for plain text. */

@@ -8,7 +8,7 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const CheckboxCardsExample = () => (
   <Field name="extras" className="w-full max-w-lg">

@@ -1,4 +1,4 @@
-import { FieldOptional, Input, Label } from '@wolfje/luntra-ui'
+import { FieldOptional, Input, Label } from 'luntra-ui'
 
 const LabelOptional = () => (
   <div className="grid w-full max-w-sm gap-1.5">

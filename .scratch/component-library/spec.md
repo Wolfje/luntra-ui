@@ -11,7 +11,7 @@ The library is published as an npm package and as a shadcn registry, with a docs
 | Base | Base UI for every component it covers. ADR-0004 lists what fills the gaps |
 | Component style | Separate named parts (`Card`, `CardHeader`). DataTable, Chart and OrgChart take data through props. Base UI's `render` prop replaces the design's `asChild` |
 | Names | shadcn's names where they differ from the design. Names shadcn doesn't have stay as designed |
-| Package | `@wolfje/luntra-ui`, in `packages/luntra-ui`, starting at 0.1.0 |
+| Package | `luntra-ui`, in `packages/luntra-ui`, starting at 0.1.0 |
 | Imports | One main path, with separate paths for Chart, DataTable, DatePicker and Markdown (ADR-0006) |
 | Styling | Tailwind CSS v4 required (ADR-0003) |
 | Tokens | Luntra names only. The Luntra theme replaces an app's clashing values, and the docs warn about it (ADR-0002) |
@@ -47,7 +47,7 @@ shadcn users receive `Button.tsx` as `components/ui/button.tsx`.
 
 1. **Command** (shown first): `shadcn add https://wolfje.github.io/luntra-ui/r/button.json`, with a choice of pnpm, npm, yarn or bun. It changes to `@luntra/button` once shadcn has accepted `@luntra` into its public list.
 2. **Manual**: the libraries to install, then the component's source to copy.
-3. **Package**: install `@wolfje/luntra-ui`, then the import line.
+3. **Package**: install `luntra-ui`, then the import line.
 
 The site remembers the reader's choice from page to page.
 
@@ -86,5 +86,5 @@ Lex has not been asked about these. Each is easy to change before the first slic
 
 ## Needed from Lex before the first release
 
-- The npm username or organisation `wolfje`, and npm access for GitHub Actions.
+- An npm account, and npm access for GitHub Actions.
 - GitHub Pages turned on for the repository.

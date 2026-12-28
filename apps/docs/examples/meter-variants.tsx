@@ -1,5 +1,5 @@
-import { Meter, MeterLabel, MeterValue } from '@wolfje/luntra-ui'
 import { CircleAlert, TriangleAlert } from 'lucide-react'
+import { Meter, MeterLabel, MeterValue } from 'luntra-ui'
 
 const MeterVariantsExample = () => (
   <div className="grid w-full max-w-md gap-6">

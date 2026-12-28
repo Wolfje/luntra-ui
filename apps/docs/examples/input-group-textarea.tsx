@@ -1,3 +1,4 @@
+import { Paperclip } from 'lucide-react'
 import {
   Button,
   Field,
@@ -7,8 +8,7 @@ import {
   InputGroupButton,
   InputGroupText,
   InputGroupTextarea,
-} from '@wolfje/luntra-ui'
-import { Paperclip } from 'lucide-react'
+} from 'luntra-ui'
 import { useState } from 'react'
 
 const InputGroupTextareaExample = () => {

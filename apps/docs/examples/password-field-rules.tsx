@@ -7,7 +7,7 @@ import {
   PasswordFieldRule,
   PasswordFieldRules,
   PasswordFieldToggle,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 import { useState } from 'react'
 
 const PasswordFieldRulesExample = () => {

@@ -8,7 +8,7 @@ import {
   FieldSet,
   RadioGroup,
   RadioGroupItem,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const RadioGroupCardsExample = () => (
   <Field name="access" className="w-full max-w-lg">

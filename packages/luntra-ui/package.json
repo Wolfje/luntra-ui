@@ -1,7 +1,22 @@
 {
-  "name": "@wolfje/luntra-ui",
-  "version": "0.0.0",
+  "name": "luntra-ui",
+  "version": "0.1.0",
   "description": "Accessible React components for Tailwind CSS v4, built on Base UI.",
+  "keywords": [
+    "react",
+    "components",
+    "tailwindcss",
+    "base-ui",
+    "accessibility",
+    "dark-mode"
+  ],
+  "homepage": "https://wolfje.github.io/luntra-ui/",
+  "bugs": "https://github.com/Wolfje/luntra-ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wolfje/luntra-ui.git",
+    "directory": "packages/luntra-ui"
+  },
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -38,6 +53,7 @@
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/build-registry.mjs",
+    "prepublishOnly": "pnpm build",
     "check:registry": "shadcn registry validate",
     "test": "vitest run",
     "test:watch": "vitest",

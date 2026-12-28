@@ -1,4 +1,4 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@wolfje/luntra-ui'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'luntra-ui'
 import { useState } from 'react'
 
 const more = ['Budget 2027', 'Research notes', 'Meeting notes']

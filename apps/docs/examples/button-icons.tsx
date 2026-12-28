@@ -1,5 +1,5 @@
-import { Button } from '@wolfje/luntra-ui'
 import { Pencil, Plus } from 'lucide-react'
+import { Button } from 'luntra-ui'
 
 const ButtonIcons = () => (
   <>

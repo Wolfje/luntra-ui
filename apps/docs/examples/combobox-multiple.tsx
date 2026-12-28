@@ -12,7 +12,7 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 import { useState } from 'react'
 
 const ComboboxMultipleExample = () => {

@@ -1,4 +1,4 @@
-import { DataTable, type DataTableColumn, type DataTableState } from '@wolfje/luntra-ui/data-table'
+import { DataTable, type DataTableColumn, type DataTableState } from 'luntra-ui/data-table'
 import { useEffect, useState } from 'react'
 
 interface Project {

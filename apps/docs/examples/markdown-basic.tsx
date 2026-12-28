@@ -1,5 +1,5 @@
-import { Avatar, Card } from '@wolfje/luntra-ui'
-import { Markdown } from '@wolfje/luntra-ui/markdown'
+import { Avatar, Card } from 'luntra-ui'
+import { Markdown } from 'luntra-ui/markdown'
 
 const comment = `## Ready for review
 

@@ -8,7 +8,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const zones = [
   { region: 'Europe', cities: ['Amsterdam', 'Athens', 'Lisbon', 'London'] },

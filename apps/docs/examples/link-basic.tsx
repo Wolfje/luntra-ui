@@ -1,4 +1,4 @@
-import { Link } from '@wolfje/luntra-ui'
+import { Link } from 'luntra-ui'
 
 const LinkBasic = () => (
   <p>

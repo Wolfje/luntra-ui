@@ -1,4 +1,4 @@
-import { Separator } from '@wolfje/luntra-ui'
+import { Separator } from 'luntra-ui'
 
 const SeparatorVertical = () => (
   <div className="flex h-5 items-center gap-3 font-normal text-ui">

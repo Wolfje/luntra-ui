@@ -6,7 +6,7 @@ import {
   PasswordFieldGroup,
   PasswordFieldInput,
   PasswordFieldToggle,
-} from '@wolfje/luntra-ui'
+} from 'luntra-ui'
 
 const PasswordFieldErrorExample = () => (
   <Field invalid className="w-full max-w-sm">

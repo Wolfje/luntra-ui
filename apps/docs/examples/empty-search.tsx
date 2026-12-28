@@ -1,3 +1,4 @@
+import { SearchX } from 'lucide-react'
 import {
   Button,
   Empty,
@@ -6,8 +7,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from '@wolfje/luntra-ui'
-import { SearchX } from 'lucide-react'
+} from 'luntra-ui'
 
 const EmptySearchExample = () => (
   <Empty className="w-full">
