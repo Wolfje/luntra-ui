@@ -50,19 +50,19 @@ export function dataAttributes(component: string): { part: string; attributes: D
 
   /** Follows a part to the Base UI parts it renders. It can be another on small screens. */
   const attributesOf = (code: string): DataAttribute[] | undefined => {
-    const rendered = [...code.matchAll(/<(\w+)(?:\.(\w+))?\s+\{\.\.\.props\}/g)].flatMap(
-      ([, name = '', member]) => {
-        const base = modules.get(name)
-        if (base) return [baseAttributes(base.module, member ?? base.original)]
-        const local = parts.find(({ part }) => part === name)
-        // Some parts are made of another component's part, such as AlertDialogTitle of DialogTitle.
-        const other = others.find(({ names }) => names.includes(name))?.other
-        const found = local
-          ? attributesOf(local.code)
-          : other && dataAttributes(other).find(({ part }) => part === name)?.attributes
-        return found ? [found] : []
-      },
-    )
+    const rendered = [
+      ...code.matchAll(/<(\w+)(?:\.(\w+))?\s+(?:\/\/.*\s+)?\{\.\.\.\(?props\b/g),
+    ].flatMap(([, name = '', member]) => {
+      const base = modules.get(name)
+      if (base) return [baseAttributes(base.module, member ?? base.original)]
+      const local = parts.find(({ part }) => part === name)
+      // Some parts are made of another component's part, such as AlertDialogTitle of DialogTitle.
+      const other = others.find(({ names }) => names.includes(name))?.other
+      const found = local
+        ? attributesOf(local.code)
+        : other && dataAttributes(other).find(({ part }) => part === name)?.attributes
+      return found ? [found] : []
+    })
     if (rendered.length === 0) return undefined
     return [...new Map(rendered.flat().map((attribute) => [attribute.name, attribute])).values()]
   }

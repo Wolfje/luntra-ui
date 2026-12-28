@@ -1,0 +1,57 @@
+---
+title: InputGroup
+description: Puts icons, short text and small buttons inside a field.
+---
+
+<Example name="input-group-basic" />
+
+## Install
+
+<Install name="input-group" />
+
+## Examples
+
+### Text and a copy button
+
+<Example name="input-group-text" />
+
+### A textarea with a row below it
+
+`align="block-end"` puts the parts under the field.
+
+<Example name="input-group-textarea" />
+
+### Error
+
+<Example name="input-group-error" />
+
+## Parts and props
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `InputGroup` | The frame |  |
+| `InputGroupInput` | The input | Every prop of [Input](/docs/components/input) |
+| `InputGroupTextarea` | A textarea instead of the input | Every prop of [Textarea](/docs/components/textarea) |
+| `InputGroupAddon` | Holds icons, text or buttons | `align`: `inline-start`, `inline-end` or `block-end` |
+| `InputGroupText` | Short text |  |
+| `InputGroupButton` | A small button | Every prop of [Button](/docs/components/button) |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="InputGroup" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the input, and then to each button in the group |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label, help text and error are linked to it. On its own, give it a [Label](/docs/components/label) or an `aria-label`.
+- Icons and text in the group are not part of the label. If they matter, such as a currency, name them in the label too.
+- A press on an icon or text goes to the input.
+- An `InputGroupButton` with only an icon needs an `aria-label`.
+- Use it for tools that act on the text itself. For a separate action beside the field, use [ButtonGroup](/docs/components/button-group).

@@ -1,0 +1,57 @@
+---
+title: Autocomplete
+description: A text field with suggestions. People can keep what they typed.
+---
+
+<Example name="autocomplete-basic" />
+
+## Install
+
+<Install name="autocomplete" />
+
+## Examples
+
+### A search field
+
+`submitOnItemClick` sends the form once people pick a suggestion. Enter sends their own words.
+
+<Example name="autocomplete-search" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Autocomplete](https://base-ui.com/react/components/autocomplete).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Autocomplete` | Holds the text | `items`, `value`, `defaultValue`, `onValueChange`, `limit`, `filter`, `submitOnItemClick`, `name` |
+| `AutocompleteInput` | The field | An `InputGroupAddon` inside it goes at the start |
+| `AutocompleteContent` | The panel | `side`, `align`, `sideOffset` |
+| `AutocompleteList` | The suggestions | A function that draws one item |
+| `AutocompleteItem` | One suggestion | `value` |
+| `AutocompleteMatch` | Marks the part that matches, in an item that holds more than text |  |
+| `AutocompleteGroup` | Suggestions that belong together | `items` |
+| `AutocompleteLabel` | The name of a group |  |
+| `AutocompleteCollection` | The suggestions of a group | A function that draws one item |
+| `AutocompleteStatus` | A message, such as that suggestions are loading |  |
+| `AutocompleteEmpty` | What people see when nothing matches |  |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Autocomplete" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Letters | Filter the suggestions |
+| Arrow up, Arrow down | Move through the suggestions, and show each one in the field |
+| Enter | Takes the suggestion |
+| Escape | Closes the list and brings back what you typed |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label, help text and error are linked to it. On its own, give it a [Label](/docs/components/label) or an `aria-label`.
+- The match is bold as well as coloured.
+- When the value must come from the list, use [Combobox](/docs/components/combobox).

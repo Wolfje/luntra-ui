@@ -1,0 +1,53 @@
+---
+title: OTPField
+description: A short code from an email, a text or an app.
+---
+
+<Example name="otp-field-basic" />
+
+## Install
+
+<Install name="otp-field" />
+
+## Examples
+
+### Hidden, for a PIN
+
+<Example name="otp-field-pin" />
+
+### Error and disabled
+
+<Example name="otp-field-error" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's OTP Field](https://base-ui.com/react/components/otp-field).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `OTPField` | Holds the code | `length`, `value`, `defaultValue`, `onValueChange`, `onValueComplete`, `autoSubmit`, `mask`, `validationType`, `name`, `disabled` |
+| `OTPFieldInput` | One box. Add as many as `length` | `aria-label` |
+| `OTPFieldSeparator` | A dash between two halves, only for the eye |  |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="OTPField" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| A digit | Fills the box and moves to the next one |
+| Backspace | Empties the box, or moves back |
+| Arrow left, Arrow right | Move between the boxes |
+| Home, End | Go to the first or last box |
+| Control or Command and V | Fills every box |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label names the first box. Give the others an `aria-label`, such as “Character 2 of 6”.
+- With `autoSubmit`, the form is sent once the last box is filled. Say so before, or show that something happened.
+- A phone can fill in the code from a text message.
+- For codes with letters, set `validationType="alphanumeric"`.

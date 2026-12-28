@@ -1,0 +1,77 @@
+---
+title: Select
+description: A choice from five to ten options. It looks the same on every device.
+---
+
+<Example name="select-basic" />
+
+## Install
+
+<Install name="select" />
+
+## Examples
+
+### Groups
+
+<Example name="select-groups" />
+
+### Options with an icon
+
+Give `items` the same content as the option, so that the field shows the icon too.
+
+<Example name="select-icons" />
+
+### Error and disabled
+
+<Example name="select-error" />
+
+### Several choices
+
+Add `multiple`. The value is then a list, and a function in `SelectValue` says how to write it.
+
+```tsx
+<Select multiple defaultValue={['ams']}>
+  <SelectTrigger>
+    <SelectValue>{(cities: string[]) => `${cities.length} chosen`}</SelectValue>
+  </SelectTrigger>
+  …
+</Select>
+```
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Select](https://base-ui.com/react/components/select).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Select` | Holds the choice | `value`, `defaultValue`, `onValueChange`, `items`, `multiple`, `name`, `required`, `disabled` |
+| `SelectTrigger` | The field |  |
+| `SelectValue` | The chosen label | `placeholder`, or a function |
+| `SelectContent` | The list | `side`, `align`, `sideOffset` |
+| `SelectItem` | One option | `value`, `disabled`, `description` |
+| `SelectGroup` | Options that belong together |  |
+| `SelectLabel` | The name of a group |  |
+| `SelectSeparator` | A line between options |  |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Select" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Space, Enter, Arrow up or down | Opens the list |
+| Arrow up, Arrow down | Move through the options |
+| Home, End | Go to the first or last option |
+| Letters | Jump to an option. With the list closed, they choose it |
+| Enter or Space | Chooses the option |
+| Escape | Closes the list |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label, help text and error are linked to it. On its own, give it a [Label](/docs/components/label) or an `aria-label`.
+- `items` links each value to its label. Without it, the field shows the value itself.
+- For the picker of the phone itself, use [NativeSelect](/docs/components/native-select). When the list needs a search, use [Combobox](/docs/components/combobox).

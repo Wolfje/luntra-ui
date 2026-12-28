@@ -1,0 +1,52 @@
+---
+title: RadioGroup
+description: One choice from two to five options that are all in view.
+---
+
+<Example name="radio-group-basic" />
+
+## Install
+
+<Install name="radio-group" />
+
+## Examples
+
+### As cards
+
+A `FieldChoice` can be pressed anywhere. Use it when each option needs a line of explanation.
+
+<Example name="radio-group-cards" />
+
+### Disabled
+
+<Example name="radio-group-disabled" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Radio](https://base-ui.com/react/components/radio).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `RadioGroup` | Holds the choice | `value`, `defaultValue`, `onValueChange`, `name`, `required`, `disabled` |
+| `RadioGroupItem` | One option | `value`, `disabled` |
+
+The parts around it, such as `FieldItem`, `FieldChoice` and `FieldLegend`, come from [Field](/docs/components/field).
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="RadioGroup" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the chosen option, and out of the group |
+| Arrow keys | Move the choice |
+
+## Accessibility
+
+- Start with one option chosen, so that people never have to undo a choice to get back to none.
+- Name the group with a `FieldLegend` in a `FieldSet` that renders the group, and each option with a `FieldLabel` in its `FieldItem`.
+- For more than five options, use a [Select](/docs/components/select).

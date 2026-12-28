@@ -1,0 +1,87 @@
+---
+title: Combobox
+description: A select that people can type in, for one choice or several.
+---
+
+<Example name="combobox-basic" />
+
+## Install
+
+<Install name="combobox" />
+
+## Examples
+
+### Several choices, and new ones
+
+`multiple` shows the choices as chips. With `onCreate`, people can add what they typed when no option has that name. Add it to your options and to the value there.
+
+<Example name="combobox-multiple" />
+
+### Groups
+
+Give `items` a list of groups, each with its own `items`. An option can have a `note` at the end.
+
+<Example name="combobox-groups" />
+
+### Open from a button
+
+For toolbars and filters. The search is then in the panel, with ComboboxSearch.
+
+<Example name="combobox-button" />
+
+### Options from a server
+
+Pass what the server found to `items`, and turn the filter off with `filter={null}`. Load new options in `onInputValueChange`.
+
+### Options that are objects
+
+If they have the shape `{ value, label }`, the label shows in the field and the value goes with the form. For another shape, pass `itemToStringLabel` and `itemToStringValue`.
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Combobox](https://base-ui.com/react/components/combobox).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Combobox` | Holds the choice | `items`, `value`, `defaultValue`, `onValueChange`, `multiple`, `onCreate`, `filter`, `name`, `required`, `disabled` |
+| `ComboboxInput` | The field for one choice | `showClear`, `showTrigger`. An `InputGroupAddon` inside it goes at the start |
+| `ComboboxChips` | The field for several choices | `showClear`, `showTrigger` |
+| `ComboboxChip` | One choice | `removeLabel` |
+| `ComboboxChipsInput` | The input after the chips |  |
+| `ComboboxValue` | The value | A function that draws it |
+| `ComboboxContent` | The panel | `side`, `align`, `sideOffset` |
+| `ComboboxList` | The options | A function that draws one item |
+| `ComboboxItem` | One option | `value`, `note`, `disabled` |
+| `ComboboxEmpty` | What people see when nothing matches |  |
+| `ComboboxCreate` | Adds what people typed | A function that writes its text |
+| `ComboboxGroup` | Options that belong together | `items` |
+| `ComboboxLabel` | The name of a group |  |
+| `ComboboxCollection` | The options of a group | A function that draws one item |
+| `ComboboxSeparator` | A line between options |  |
+| `ComboboxTrigger` | A button that opens the panel | `render` |
+| `ComboboxSearch` | The input in the panel |  |
+| `ComboboxClear` | A button that takes every choice away | `render` |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Combobox" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Letters | Filter the options |
+| Arrow up, Arrow down | Open the list and move through it |
+| Enter | Chooses the option. With `onCreate` and no option highlighted, it adds what you typed |
+| Backspace | In an empty input, goes back to the last chip or takes it away |
+| Arrow left, Arrow right | In an empty input, move through the chips |
+| Escape | Closes the list |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label, help text and error are linked to it. On its own, give it a [Label](/docs/components/label) or an `aria-label`.
+- A `ComboboxTrigger` needs a FieldLabel or an `aria-label`. Its own text isn't read as its name.
+- How many options match and whether nothing matches is read out while people type.
+- When people can keep any text, use [Autocomplete](/docs/components/autocomplete).

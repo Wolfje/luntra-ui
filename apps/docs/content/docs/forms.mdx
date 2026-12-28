@@ -1,0 +1,68 @@
+---
+title: Forms
+description: Put a whole form together, from its layout to sending it.
+---
+
+A form is made of three layers:
+
+- A control, such as an [Input](/docs/components/input) or a [Select](/docs/components/select).
+- A [Field](/docs/components/field) around each control. It links the label, help text and error, and gives the control its `name`.
+- A [Form](/docs/components/form) around the fields. It checks them, and collects what people filled in.
+
+## Layout
+
+Put the fields under each other, in one column. People then fill them in from top to bottom without missing one. Put two fields side by side only when they are one answer, such as a postcode and a city.
+
+`FieldGroup` sets the space between fields. `FieldSet` and `FieldLegend` name a group of them.
+
+<Example name="forms-layout" />
+
+On small screens every field gets the full width, and controls are taller.
+
+## Required and optional fields
+
+Ask only for what you need. Then most fields are required, so mark the optional ones with `FieldOptional`. Add `required` to the others.
+
+Say why you ask when it isn't clear.
+
+<Example name="forms-optional" />
+
+## Check what people fill in
+
+Start with the browser's own checks: `required`, `type="email"`, `minLength` and `pattern`. Give each its own message with `match`.
+
+For your own rules, pass a function to `validate` on the Field. It gives back a message, or `null` when all is well. Show that message with `match="customError"`.
+
+<Example name="forms-checks" />
+
+A form checks its fields when it is sent. With `validationMode="onBlur"`, as above, it also checks a field when people leave it. Don't check while they are still typing their first try.
+
+A good message says what to do. Write “Enter your email”, not “This field is required”.
+
+## Send it, and show errors from the server
+
+`onFormSubmit` runs once every field is right. It gets the values by the `name` of each Field.
+
+If your server finds a problem, pass it to `errors` with the same name. The message shows in the FieldError with `match="customError"` at that field, focus goes there, and it goes away when people change the field.
+
+This example refuses `sam@example.com`, so that you can see it happen.
+
+<Example name="forms-send" />
+
+While it sends, `loading` on the button shows that something happens and stops a second press. Say what happened when it is done, in an element with `role="status"` so that screen readers hear it too.
+
+## Which control to use
+
+| For | Use |
+| --- | --- |
+| A line of text | [Input](/docs/components/input), or [InputGroup](/docs/components/input-group) with an icon, unit or button |
+| Several lines | [Textarea](/docs/components/textarea) |
+| One of two to five options | [RadioGroup](/docs/components/radio-group) |
+| One of five to ten options | [Select](/docs/components/select) or [NativeSelect](/docs/components/native-select) |
+| One or several from a long list | [Combobox](/docs/components/combobox) |
+| Text with suggestions | [Autocomplete](/docs/components/autocomplete) |
+| Any number of options, or one thing to agree to | [Checkbox](/docs/components/checkbox) |
+| An exact number | [NumberField](/docs/components/number-field) |
+| A rough number | [Slider](/docs/components/slider) |
+| A password | [PasswordField](/docs/components/password-field) |
+| A short code | [OTPField](/docs/components/otp-field) |

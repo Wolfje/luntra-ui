@@ -1,0 +1,50 @@
+---
+title: NativeSelect
+description: A choice that opens the browser's own list. On a phone that is the picker people know.
+---
+
+<Example name="native-select-basic" />
+
+## Install
+
+<Install name="native-select" />
+
+## Examples
+
+### Groups, and options that can't be chosen
+
+An empty first option that is `disabled` asks people to choose.
+
+<Example name="native-select-groups" />
+
+### Error and disabled
+
+<Example name="native-select-error" />
+
+## Parts and props
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `NativeSelect` | The field | Every prop of a `<select>`. `className` goes to the box around it |
+| `NativeSelectOption` | One option | `value`, `disabled` |
+| `NativeSelectOptGroup` | Options under a heading | `label`, `disabled` |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="NativeSelect" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the field |
+| Space | Opens the list |
+| Arrow keys | Move through the options |
+| A letter | Jumps to an option that starts with it |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label, help text and error are linked to it. On its own, give it a [Label](/docs/components/label) or an `aria-label`.
+- For icons, a line of explanation or the same look on every device, use [Select](/docs/components/select).

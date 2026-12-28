@@ -1,0 +1,60 @@
+---
+title: Form
+description: A form that shows errors at the right fields.
+---
+
+<Example name="form-basic" />
+
+## Install
+
+<Install name="form" />
+
+## Examples
+
+### A complete form
+
+Checks the name and email, and goes to the first field that is wrong.
+
+<Example name="form-complete" />
+
+### With a server function
+
+Pass the state of `useActionState` to `errors`.
+
+```tsx
+const [state, formAction, pending] = useActionState(createProject, { errors: {} })
+
+<Form action={formAction} errors={state.errors}>
+  …
+</Form>
+```
+
+The [forms guide](/docs/forms) shows how to put a whole form together.
+
+## Parts and props
+
+Form takes every prop of [Base UI's Form](https://base-ui.com/react/components/form), such as these:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `errors` | an object |  | Errors from your server, by the `name` of the Field. Each shows in that field's FieldError until people change the field |
+| `onFormSubmit` | function |  | Runs when every field is right, with the values by name |
+| `onSubmit` | function |  | The same, with the event of the browser |
+| `validationMode` | `onSubmit`, `onBlur` or `onChange` | `onSubmit` | When fields are checked. After the first try to send, a field with an error is checked as people type |
+
+### Data attributes
+
+Form has no data attributes. The [Field](/docs/components/field) around each control has them.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Enter | In a field with one line, sends the form |
+| Tab | Moves to the next control |
+
+## Accessibility
+
+- When a field is wrong, focus moves to the first one, also after an error from your server. Its error is read out with it.
+- The browser's own messages are off, so give each check a FieldError.
+- Say how to fix a problem. “Add a full domain, like example.com” helps more than “Invalid email”.

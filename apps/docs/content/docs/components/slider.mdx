@@ -1,0 +1,55 @@
+---
+title: Slider
+description: Picks a rough value in a range.
+---
+
+<Example name="slider-basic" />
+
+## Install
+
+<Install name="slider" />
+
+## Examples
+
+### Two handles
+
+Pass a list with two numbers, and name each handle with `thumbLabels`.
+
+<Example name="slider-range" />
+
+### Disabled
+
+<Example name="slider-disabled" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Slider](https://base-ui.com/react/components/slider).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Slider` | The line and its handles | `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `format`, `thumbLabels`, `minStepsBetweenValues`, `name`, `disabled` |
+| `SliderLabel` | The name, above the line |  |
+| `SliderValue` | The number, above the line | A function that writes it |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Slider" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to each handle |
+| Arrow keys | Change the value by one step |
+| Page Up, Page Down, or Shift and an arrow key | Change it by `largeStep`, which is 10 |
+| Home, End | Go to the lowest or highest value |
+
+## Accessibility
+
+- Name it with a `SliderLabel`. With two handles, name each one with `thumbLabels` as well.
+- Show the number, because a place on a line is hard to read.
+- For an exact number, use a [NumberField](/docs/components/number-field).
+- The handle is larger on small screens.
+- jsdom has no layout, so handles stay hidden in tests there. Pass `thumbAlignment="center"` in those tests.

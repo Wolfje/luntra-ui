@@ -3,9 +3,14 @@ import {
   AlertDialog,
   AlertDialogContent,
   AlertDialogTitle,
+  Autocomplete,
+  AutocompleteInput,
   Button,
+  Checkbox,
   Collapsible,
   CollapsibleTrigger,
+  Combobox,
+  ComboboxInput,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -15,17 +20,34 @@ import {
   Field,
   FieldLabel,
   Input,
+  InputGroupInput,
+  Listbox,
+  ListboxItem,
+  ListboxList,
   Menubar,
   MenubarMenu,
   MenubarTrigger,
+  NativeSelect,
+  NumberField,
+  NumberFieldInput,
+  OTPField,
+  OTPFieldInput,
+  PasswordField,
+  PasswordFieldInput,
+  RadioGroup,
+  RadioGroupItem,
   SegmentedControl,
   SegmentedControlItem,
+  Select,
+  SelectTrigger,
   Sheet,
   SheetContent,
   SheetTitle,
+  Switch,
   Tabs,
   TabsList,
   TabsTrigger,
+  Textarea,
   ToggleGroup,
   ToggleGroupItem,
   Toolbar,
@@ -41,7 +63,7 @@ const documented = (component: string, part: string) => {
 }
 
 /** Base UI's own bookkeeping, which it leaves out of its docs. */
-const internal = /^data-(base-ui-|composite-|rootownerid)/
+const internal = /^data-(base-ui-|composite-|rootownerid|length)/
 
 /** The data attributes that an element really has. */
 const actual = (element: HTMLElement) =>
@@ -185,6 +207,115 @@ test.each([
     </SegmentedControl>,
     () => screen.getByRole('radio'),
     'data-checked',
+  ],
+  [
+    'Textarea',
+    'Textarea',
+    <Textarea key="x" disabled />,
+    () => screen.getByRole('textbox'),
+    'data-disabled',
+  ],
+  [
+    'NativeSelect',
+    'NativeSelect',
+    <NativeSelect key="x" disabled />,
+    () => screen.getByRole('combobox'),
+    'data-disabled',
+  ],
+  [
+    'InputGroup',
+    'InputGroupInput',
+    <InputGroupInput key="x" disabled />,
+    () => screen.getByRole('textbox'),
+    'data-disabled',
+  ],
+  [
+    'Select',
+    'SelectTrigger',
+    <Select key="x">
+      <SelectTrigger />
+    </Select>,
+    () => screen.getByRole('combobox'),
+    'data-placeholder',
+  ],
+  [
+    'Checkbox',
+    'Checkbox',
+    <Checkbox key="x" checked />,
+    () => screen.getByRole('checkbox'),
+    'data-checked',
+  ],
+  [
+    'Switch',
+    'Switch',
+    <Switch key="x" checked />,
+    () => screen.getByRole('switch'),
+    'data-checked',
+  ],
+  [
+    'RadioGroup',
+    'RadioGroupItem',
+    <RadioGroup key="x" value="a">
+      <RadioGroupItem value="a" />
+    </RadioGroup>,
+    () => screen.getByRole('radio'),
+    'data-checked',
+  ],
+  [
+    'Listbox',
+    'ListboxItem',
+    <Listbox key="x" value="a">
+      <ListboxList>
+        <ListboxItem value="a">x</ListboxItem>
+      </ListboxList>
+    </Listbox>,
+    () => screen.getByRole('option'),
+    'data-selected',
+  ],
+  [
+    'Combobox',
+    'ComboboxInput',
+    <Combobox key="x" disabled>
+      <ComboboxInput />
+    </Combobox>,
+    () => screen.getByRole('combobox'),
+    'data-disabled',
+  ],
+  [
+    'Autocomplete',
+    'AutocompleteInput',
+    <Autocomplete key="x" disabled>
+      <AutocompleteInput />
+    </Autocomplete>,
+    () => screen.getByRole('combobox'),
+    'data-disabled',
+  ],
+  [
+    'NumberField',
+    'NumberFieldInput',
+    <NumberField key="x" disabled>
+      <NumberFieldInput />
+    </NumberField>,
+    () => screen.getByRole('textbox'),
+    'data-disabled',
+  ],
+  [
+    'PasswordField',
+    'PasswordFieldInput',
+    <PasswordField key="x" revealed>
+      <PasswordFieldInput />
+    </PasswordField>,
+    () => screen.getByRole('textbox'),
+    'data-revealed',
+  ],
+  [
+    'OTPField',
+    'OTPFieldInput',
+    <OTPField key="x" length={1} disabled>
+      <OTPFieldInput />
+    </OTPField>,
+    () => screen.getByRole('textbox'),
+    'data-disabled',
   ],
 ])('%s: the docs have the attributes of %s', (component, part, element, find, expected) => {
   render(element)
