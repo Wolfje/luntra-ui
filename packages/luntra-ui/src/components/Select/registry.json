@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A choice from a list that looks the same on every device.",
+      "files": [
+        {
+          "path": "Select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

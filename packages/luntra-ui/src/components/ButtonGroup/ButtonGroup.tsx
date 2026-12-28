@@ -11,7 +11,7 @@ const buttonGroupVariants = cva(
       // add helpers without a look of their own after their button.
       orientation: {
         horizontal:
-          'items-stretch [&>:nth-last-child(1_of_:not([data-base-ui-focus-guard],[aria-owns],[role=status]))]:rounded-r-control *:not-first:-ml-px *:first:rounded-l-control *:[input]:w-auto *:[input]:min-w-0 *:[input]:flex-1',
+          'items-stretch [&>:nth-last-child(1_of_:not([data-base-ui-focus-guard],[aria-owns],[role=status]))]:rounded-r-control *:not-first:-ml-px *:first:rounded-l-control *:[input]:w-auto *:[input]:min-w-0 *:[input]:flex-1 *:has-[>select]:w-auto',
         vertical:
           'flex-col [&>:nth-last-child(1_of_:not([data-base-ui-focus-guard],[aria-owns],[role=status]))]:rounded-b-control *:not-first:-mt-px *:first:rounded-t-control',
       },

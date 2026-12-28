@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "For any number of choices, or one thing to agree to.",
+      "files": [
+        {
+          "path": "Checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

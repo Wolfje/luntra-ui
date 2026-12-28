@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "A list that is always in view, to pick one or several. A preview component.",
+      "files": [
+        {
+          "path": "Listbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

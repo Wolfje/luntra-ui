@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text field with suggestions.",
+      "files": [
+        {
+          "path": "Autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

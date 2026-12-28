@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "NativeSelect",
+      "description": "A choice that opens the browser's own list.",
+      "files": [
+        {
+          "path": "NativeSelect.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

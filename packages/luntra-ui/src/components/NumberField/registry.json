@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "NumberField",
+      "description": "A number that people type or step.",
+      "files": [
+        {
+          "path": "NumberField.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

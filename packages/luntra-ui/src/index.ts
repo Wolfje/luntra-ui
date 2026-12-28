@@ -26,6 +26,30 @@ export {
   AlertDialogTrigger,
   type AlertDialogTriggerProps,
 } from './components/AlertDialog/AlertDialog.js'
+export {
+  Autocomplete,
+  AutocompleteCollection,
+  type AutocompleteCollectionProps,
+  AutocompleteContent,
+  type AutocompleteContentProps,
+  AutocompleteEmpty,
+  type AutocompleteEmptyProps,
+  AutocompleteGroup,
+  type AutocompleteGroupProps,
+  AutocompleteInput,
+  type AutocompleteInputProps,
+  AutocompleteItem,
+  type AutocompleteItemProps,
+  AutocompleteLabel,
+  type AutocompleteLabelProps,
+  AutocompleteList,
+  type AutocompleteListProps,
+  AutocompleteMatch,
+  type AutocompleteMatchProps,
+  type AutocompleteProps,
+  AutocompleteStatus,
+  type AutocompleteStatusProps,
+} from './components/Autocomplete/Autocomplete.js'
 export { Badge, type BadgeProps } from './components/Badge/Badge.js'
 export {
   Breadcrumb,
@@ -69,6 +93,12 @@ export {
   type CardTitleProps,
 } from './components/Card/Card.js'
 export {
+  Checkbox,
+  CheckboxGroup,
+  type CheckboxGroupProps,
+  type CheckboxProps,
+} from './components/Checkbox/Checkbox.js'
+export {
   Collapsible,
   CollapsibleContent,
   type CollapsibleContentProps,
@@ -76,6 +106,44 @@ export {
   CollapsibleTrigger,
   type CollapsibleTriggerProps,
 } from './components/Collapsible/Collapsible.js'
+export {
+  Combobox,
+  ComboboxChip,
+  type ComboboxChipProps,
+  ComboboxChips,
+  ComboboxChipsInput,
+  type ComboboxChipsInputProps,
+  type ComboboxChipsProps,
+  ComboboxClear,
+  type ComboboxClearProps,
+  ComboboxCollection,
+  type ComboboxCollectionProps,
+  ComboboxContent,
+  type ComboboxContentProps,
+  ComboboxCreate,
+  type ComboboxCreateProps,
+  ComboboxEmpty,
+  type ComboboxEmptyProps,
+  ComboboxGroup,
+  type ComboboxGroupProps,
+  ComboboxInput,
+  type ComboboxInputProps,
+  ComboboxItem,
+  type ComboboxItemProps,
+  ComboboxLabel,
+  type ComboboxLabelProps,
+  ComboboxList,
+  type ComboboxListProps,
+  type ComboboxProps,
+  ComboboxSearch,
+  type ComboboxSearchProps,
+  ComboboxSeparator,
+  type ComboboxSeparatorProps,
+  ComboboxTrigger,
+  type ComboboxTriggerProps,
+  ComboboxValue,
+  type ComboboxValueProps,
+} from './components/Combobox/Combobox.js'
 export {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -157,6 +225,8 @@ export {
 } from './components/DropdownMenu/DropdownMenu.js'
 export {
   Field,
+  FieldChoice,
+  type FieldChoiceProps,
   FieldContent,
   type FieldContentProps,
   FieldDescription,
@@ -165,6 +235,8 @@ export {
   type FieldErrorProps,
   FieldGroup,
   type FieldGroupProps,
+  FieldItem,
+  type FieldItemProps,
   FieldLabel,
   type FieldLabelProps,
   FieldLegend,
@@ -177,10 +249,41 @@ export {
   FieldSet,
   type FieldSetProps,
 } from './components/Field/Field.js'
-export { Input, type InputProps } from './components/Input/Input.js'
+export { Form, type FormProps } from './components/Form/Form.js'
+export { Input, type InputProps, inputClasses } from './components/Input/Input.js'
+export {
+  InputGroup,
+  InputGroupAddon,
+  type InputGroupAddonProps,
+  InputGroupButton,
+  type InputGroupButtonProps,
+  InputGroupInput,
+  type InputGroupInputProps,
+  type InputGroupProps,
+  InputGroupText,
+  InputGroupTextarea,
+  type InputGroupTextareaProps,
+  type InputGroupTextProps,
+  inputGroupClasses,
+  inputGroupControlClasses,
+} from './components/InputGroup/InputGroup.js'
 export { Kbd, KbdGroup, type KbdGroupProps, type KbdProps } from './components/Kbd/Kbd.js'
 export { Label, type LabelProps, labelClasses } from './components/Label/Label.js'
 export { Link, type LinkProps } from './components/Link/Link.js'
+export {
+  Listbox,
+  ListboxGroup,
+  ListboxGroupLabel,
+  type ListboxGroupLabelProps,
+  type ListboxGroupProps,
+  ListboxItem,
+  type ListboxItemProps,
+  ListboxLabel,
+  type ListboxLabelProps,
+  ListboxList,
+  type ListboxListProps,
+  type ListboxProps,
+} from './components/Listbox/Listbox.js'
 export {
   Menubar,
   MenubarCheckboxItem,
@@ -214,6 +317,14 @@ export {
   type MenubarTriggerProps,
 } from './components/Menubar/Menubar.js'
 export {
+  NativeSelect,
+  NativeSelectOptGroup,
+  type NativeSelectOptGroupProps,
+  NativeSelectOption,
+  type NativeSelectOptionProps,
+  type NativeSelectProps,
+} from './components/NativeSelect/NativeSelect.js'
+export {
   NavigationMenu,
   NavigationMenuContent,
   type NavigationMenuContentProps,
@@ -227,7 +338,43 @@ export {
   NavigationMenuTrigger,
   type NavigationMenuTriggerProps,
 } from './components/NavigationMenu/NavigationMenu.js'
+export {
+  NumberField,
+  NumberFieldDecrement,
+  type NumberFieldDecrementProps,
+  NumberFieldGroup,
+  type NumberFieldGroupProps,
+  NumberFieldIncrement,
+  type NumberFieldIncrementProps,
+  NumberFieldInput,
+  type NumberFieldInputProps,
+  type NumberFieldProps,
+  NumberFieldScrubArea,
+  type NumberFieldScrubAreaProps,
+} from './components/NumberField/NumberField.js'
+export {
+  OTPField,
+  OTPFieldInput,
+  type OTPFieldInputProps,
+  type OTPFieldProps,
+  OTPFieldSeparator,
+  type OTPFieldSeparatorProps,
+} from './components/OTPField/OTPField.js'
 export { Pagination, type PaginationProps } from './components/Pagination/Pagination.js'
+export {
+  PasswordField,
+  PasswordFieldGroup,
+  type PasswordFieldGroupProps,
+  PasswordFieldInput,
+  type PasswordFieldInputProps,
+  type PasswordFieldProps,
+  PasswordFieldRule,
+  type PasswordFieldRuleProps,
+  PasswordFieldRules,
+  type PasswordFieldRulesProps,
+  PasswordFieldToggle,
+  type PasswordFieldToggleProps,
+} from './components/PasswordField/PasswordField.js'
 export {
   Popover,
   PopoverClose,
@@ -242,6 +389,12 @@ export {
   PopoverTrigger,
   type PopoverTriggerProps,
 } from './components/Popover/Popover.js'
+export {
+  RadioGroup,
+  RadioGroupItem,
+  type RadioGroupItemProps,
+  type RadioGroupProps,
+} from './components/RadioGroup/RadioGroup.js'
 export { ScrollArea, type ScrollAreaProps } from './components/ScrollArea/ScrollArea.js'
 export {
   SegmentedControl,
@@ -249,6 +402,24 @@ export {
   type SegmentedControlItemProps,
   type SegmentedControlProps,
 } from './components/SegmentedControl/SegmentedControl.js'
+export {
+  Select,
+  SelectContent,
+  type SelectContentProps,
+  SelectGroup,
+  type SelectGroupProps,
+  SelectItem,
+  type SelectItemProps,
+  SelectLabel,
+  type SelectLabelProps,
+  type SelectProps,
+  SelectSeparator,
+  type SelectSeparatorProps,
+  SelectTrigger,
+  type SelectTriggerProps,
+  SelectValue,
+  type SelectValueProps,
+} from './components/Select/Select.js'
 export { Separator, type SeparatorProps } from './components/Separator/Separator.js'
 export {
   Sheet,
@@ -303,7 +474,16 @@ export {
   type SidebarTriggerProps,
   useSidebar,
 } from './components/Sidebar/Sidebar.js'
+export {
+  Slider,
+  SliderLabel,
+  type SliderLabelProps,
+  type SliderProps,
+  SliderValue,
+  type SliderValueProps,
+} from './components/Slider/Slider.js'
 export { Spinner, type SpinnerProps } from './components/Spinner/Spinner.js'
+export { Switch, type SwitchProps } from './components/Switch/Switch.js'
 export {
   Table,
   TableBody,
@@ -332,6 +512,7 @@ export {
   TabsTrigger,
   type TabsTriggerProps,
 } from './components/Tabs/Tabs.js'
+export { Textarea, type TextareaProps } from './components/Textarea/Textarea.js'
 export { Toggle, type ToggleProps } from './components/Toggle/Toggle.js'
 export {
   ToggleGroup,

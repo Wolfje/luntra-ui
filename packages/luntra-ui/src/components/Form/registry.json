@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A form that shows errors at the right fields.",
+      "files": [
+        {
+          "path": "Form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

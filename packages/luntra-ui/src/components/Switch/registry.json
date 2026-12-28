@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A setting that applies at once.",
+      "files": [
+        {
+          "path": "Switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

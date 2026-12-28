@@ -35,6 +35,8 @@ const text = [
   ['primary-ink', 'canvas'],
   ['primary-ink', 'overlay'],
   ['primary-ink', 'primary-subtle'],
+  ['success', 'canvas'],
+  ['success', 'surface'],
   ['success', 'success-subtle'],
   ['warning', 'warning-subtle'],
   ['danger', 'danger-subtle'],
@@ -47,6 +49,7 @@ const text = [
 const graphics = [
   ['line-strong', 'canvas'],
   ['line-strong', 'surface'],
+  ['line-strong', 'sunken'],
   ['primary-edge', 'surface'],
   ['primary-edge', 'sidebar'],
   ['focus', 'canvas'],

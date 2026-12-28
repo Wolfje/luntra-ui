@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Several lines of text.",
+      "files": [
+        {
+          "path": "Textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
