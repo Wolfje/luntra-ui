@@ -36,7 +36,7 @@ export default defineConfig({
 
 ## 2. Add `components.json`
 
-This file tells the shadcn command where your files go. Change `src/index.css` if your CSS file has another name.
+This file tells the shadcn command where your files go, and where to find `@luntra-ui`. Change `src/index.css` if your CSS file has another name.
 
 ```json title="components.json"
 {
@@ -57,6 +57,9 @@ This file tells the shadcn command where your files go. Change `src/index.css` i
     "lib": "@/lib",
     "utils": "@/lib/utils",
     "hooks": "@/hooks"
+  },
+  "registries": {
+    "@luntra-ui": "https://wolfje.github.io/luntra-ui/r/{name}.json"
   }
 }
 ```
@@ -65,9 +68,9 @@ This file tells the shadcn command where your files go. Change `src/index.css` i
 
 The first component also adds the theme to your CSS file.
 
-<Command action="run">{'shadcn@latest add https://wolfje.github.io/luntra-ui/r/button.json'}</Command>
+<Command action="run">{'shadcn@latest add @luntra-ui/button'}</Command>
 
-Every component page has the command for that component.
+Every component page has the command for that component. You can add several at once, such as `@luntra-ui/dialog @luntra-ui/select`.
 
 ## 4. Set up the page
 
@@ -87,9 +90,13 @@ The code is now yours. Open `src/components/ui/button.tsx` to change it.
 
 ## Apps that already use shadcn
 
-Keep your own `components.json`, and add the theme on its own before the first component. Without this step, your app keeps its own `primary` next to Luntra's other colours.
+Keep your own `components.json`, and add `@luntra-ui` to its registries.
 
-<Command action="run">{'shadcn@latest add https://wolfje.github.io/luntra-ui/r/theme.json'}</Command>
+<Command action="run">{'shadcn@latest registry add "@luntra-ui=https://wolfje.github.io/luntra-ui/r/{name}.json"'}</Command>
+
+Then add the theme on its own before the first component. Without this step, your app keeps its own `primary` next to Luntra's other colours.
+
+<Command action="run">{'shadcn@latest add @luntra-ui/theme'}</Command>
 
 Commit your work before you start, because two things in your app change:
 

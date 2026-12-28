@@ -8,11 +8,7 @@ import { Install } from './Install'
 beforeEach(() => localStorage.clear())
 
 const button = (
-  <Install
-    name="button"
-    address="https://example.com/r/button.json"
-    dependencies="@base-ui/react clsx"
-  >
+  <Install name="button" address="@luntra-ui/button" dependencies="@base-ui/react clsx">
     <CodeBlock title="components/ui/button.tsx">the source</CodeBlock>
     <CodeBlock>the import line</CodeBlock>
   </Install>
@@ -22,9 +18,7 @@ test('shows the shadcn command first', async () => {
   const { container } = render(button)
 
   expect(screen.getByRole('tab', { name: 'Command', selected: true })).toBeDefined()
-  expect(
-    screen.getByText('pnpm dlx shadcn@latest add https://example.com/r/button.json'),
-  ).toBeDefined()
+  expect(screen.getByText('pnpm dlx shadcn@latest add @luntra-ui/button')).toBeDefined()
   expect(await axe(container)).toHaveNoViolations()
 })
 
@@ -53,9 +47,7 @@ test('copies the command by keyboard and announces it', async () => {
   await user.keyboard('{Enter}')
 
   expect(await screen.findByText('Copied')).toBe(screen.getByRole('status'))
-  expect(await navigator.clipboard.readText()).toBe(
-    'pnpm dlx shadcn@latest add https://example.com/r/button.json',
-  )
+  expect(await navigator.clipboard.readText()).toBe('pnpm dlx shadcn@latest add @luntra-ui/button')
 })
 
 test('the options work when the browser blocks storage', async () => {

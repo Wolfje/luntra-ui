@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "luntra",
+  "name": "luntra-ui",
   "homepage": "https://wolfje.github.io/luntra-ui",
   "include": [
     "src/components/Accordion/registry.json",
