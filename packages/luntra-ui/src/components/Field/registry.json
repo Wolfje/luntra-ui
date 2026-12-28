@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A control with its label, help text and error, linked for screen readers.",
+      "files": [
+        {
+          "path": "Field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

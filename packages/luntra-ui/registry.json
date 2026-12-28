@@ -2,7 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "luntra",
   "homepage": "https://wolfje.github.io/luntra-ui",
-  "include": ["src/components/Button/registry.json", "src/components/Tabs/registry.json"],
+  "include": [
+    "src/components/Button/registry.json",
+    "src/components/Field/registry.json",
+    "src/components/Input/registry.json",
+    "src/components/Tabs/registry.json"
+  ],
   "items": [
     {
       "name": "theme",
@@ -15,7 +20,12 @@
       "type": "registry:lib",
       "title": "cn",
       "description": "Joins class names and knows the names in the Luntra theme.",
-      "files": [{ "path": "src/lib/cn.ts", "type": "registry:lib" }]
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }

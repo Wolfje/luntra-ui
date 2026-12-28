@@ -7,10 +7,11 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "pnpm --filter @wolfje/luntra-ui build && pnpm --filter docs dev",
+    "dev": "pnpm build:library && pnpm --filter docs dev",
     "build": "pnpm -r run build",
-    "test": "pnpm -r run test",
-    "typecheck": "pnpm -r run typecheck",
+    "build:library": "pnpm --filter @wolfje/luntra-ui build",
+    "test": "pnpm build:library && pnpm -r run test",
+    "typecheck": "pnpm build:library && pnpm -r run typecheck",
     "check": "biome check .",
     "check:fix": "biome check --write ."
   },
