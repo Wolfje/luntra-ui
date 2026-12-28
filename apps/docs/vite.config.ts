@@ -1,10 +1,17 @@
+import { globSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import react from '@vitejs/plugin-react'
 import { fumadocsMdx } from 'fumadocs-mdx/vite'
 import { defineConfig } from 'vite'
+import { registryFiles } from './plugins/registry-files'
 import { staticDataBase } from './plugins/static-data-base'
+
+// Every page is built, even one that nothing links to.
+const docsPages = globSync('**/*.mdx', { cwd: 'content/docs' }).map((file) => ({
+  path: `/docs/${file.replaceAll('\\', '/').replace(/\.mdx$/, '')}`,
+}))
 
 export default defineConfig({
   // GitHub Pages serves the site under the repository's name.
@@ -19,9 +26,10 @@ export default defineConfig({
     tanstackStart({
       prerender: { enabled: true, crawlLinks: true, failOnError: true },
       // GitHub Pages shows 404.html for any address it doesn't have.
-      pages: [{ path: '/404', prerender: { outputPath: '/404.html' } }],
+      pages: [{ path: '/404', prerender: { outputPath: '/404.html' } }, ...docsPages],
     }),
     staticDataBase(),
+    registryFiles(),
     react(),
   ],
 })

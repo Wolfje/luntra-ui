@@ -1,0 +1,41 @@
+---
+title: Tabs
+description: Splits one page into peers. Arrow keys move between them.
+---
+
+<Example name="tabs-basic" />
+
+## Install
+
+<Install name="tabs" />
+
+## Examples
+
+### Disabled tab
+
+<Example name="tabs-disabled" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Tabs](https://base-ui.com/react/components/tabs).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Tabs` | Holds everything | `defaultValue`, or `value` with `onValueChange` |
+| `TabsList` | The row of tabs | `aria-label`, `activateOnFocus` (on by default) |
+| `TabsTrigger` | One tab | `value`, `disabled` |
+| `TabsContent` | What a tab shows | `value`, `keepMounted` |
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the current tab, then into its content |
+| Left and right arrow | Shows the previous or next tab, and goes round at the ends |
+| Home and End | Shows the first or last tab |
+
+## Accessibility
+
+- Give `TabsList` an `aria-label` that says what the tabs are about.
+- Each panel is named by its tab, so screen readers say where they are.
+- If showing a tab is slow, set `activateOnFocus={false}`. Tabs then open with Enter or Space.

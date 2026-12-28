@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Splits one page into peers. Arrow keys move between them.",
+      "files": [{ "path": "Tabs.tsx", "type": "registry:ui" }]
+    }
+  ]
+}

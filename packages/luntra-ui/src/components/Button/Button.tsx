@@ -1,7 +1,7 @@
 import { Button as BaseButton } from '@base-ui/react/button'
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { ComponentProps } from 'react'
-import { cn } from '../../lib/cn.js'
+import { cn, withClassName } from '../../lib/cn.js'
 
 export const buttonVariants = cva(
   [
@@ -55,12 +55,7 @@ export function Button({
       aria-busy={loading || props['aria-busy']}
       disabled={disabled || loading}
       focusableWhenDisabled={focusableWhenDisabled || isBusy}
-      // A function here only when the app passes one: React Server Components can't send functions.
-      className={
-        typeof className === 'function'
-          ? (state) => cn(classes, className(state))
-          : cn(classes, className)
-      }
+      className={withClassName(classes, className)}
     >
       {loading && (
         <span

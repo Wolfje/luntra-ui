@@ -4,3 +4,58 @@ description: Starts an action. Use one primary per view, and secondary or ghost 
 ---
 
 <Example name="button-variants" />
+
+## Install
+
+<Install name="button" />
+
+## Examples
+
+### Sizes
+
+On small screens every size grows, so that it stays easy to tap.
+
+<Example name="button-sizes" />
+
+### With an icon
+
+A button with only an icon needs an `aria-label`, because it has no text for screen readers.
+
+<Example name="button-icons" />
+
+### Loading and disabled
+
+A loading button ignores presses but keeps focus, so keyboard users don't lose their place.
+
+<Example name="button-states" />
+
+### A link that looks like a button
+
+Style the link itself with `buttonVariants`. Screen readers then still announce a link.
+
+<Example name="button-link" />
+
+## Props
+
+Button also takes every prop of [Base UI's Button](https://base-ui.com/react/components/button).
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `primary`, `secondary`, `ghost` or `danger` | `primary` |
+| `size` | `sm`, `md`, `lg` or `icon` | `md` |
+| `loading` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `render` | An element to render instead of `<button>`. Set `nativeButton={false}` with it if that isn't a button | |
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the button. A disabled button is skipped |
+| Enter or Space | Presses the button |
+
+## Accessibility
+
+- While loading, the button is marked as busy and unavailable for screen readers.
+- The spinner stands still when the reader's system asks for less motion.
+- Text on every variant has a contrast of at least 4.5:1 in light and dark.

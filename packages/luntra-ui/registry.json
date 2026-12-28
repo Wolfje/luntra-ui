@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "luntra",
   "homepage": "https://wolfje.github.io/luntra-ui",
-  "include": ["src/components/Button/registry.json"],
+  "include": ["src/components/Button/registry.json", "src/components/Tabs/registry.json"],
   "items": [
     {
       "name": "theme",
