@@ -1,17 +1,17 @@
 name: Release
- 
+
 # With changesets waiting on main, it opens or updates the "Version Packages" pull request.
 # Once that is merged, it publishes the new version to npm. npm trusts this file by its name.
 on:
   push:
     branches: [main]
- 
+
 permissions: {}
- 
+
 concurrency:
   group: release
   cancel-in-progress: false
- 
+
 jobs:
   plan:
     name: Decide what to do
@@ -32,7 +32,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - id: plan
         uses: changesets/action/select-mode@v2
- 
+
   version:
     name: Open the version pull request
     needs: plan
@@ -51,7 +51,7 @@ jobs:
           node-version: 24
       - run: pnpm install --frozen-lockfile
       - uses: changesets/action/version@v2
- 
+
   pack:
     name: Build and test the package
     needs: plan
@@ -76,7 +76,7 @@ jobs:
         uses: changesets/action/pack@v2
         with:
           publish-plan-artifact-id: ${{ needs.plan.outputs.publish-plan }}
- 
+
   publish:
     name: Publish to npm
     needs: pack
@@ -97,4 +97,3 @@ jobs:
       - uses: changesets/action/publish@v2
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.files }}
- 
