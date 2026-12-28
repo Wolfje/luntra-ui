@@ -1,0 +1,82 @@
+---
+title: Diff
+description: What changed between two texts or JSON values, side by side or inline.
+---
+
+<Example name="diff-basic" />
+
+## Install
+
+<Install name="diff" />
+
+## Examples
+
+### Inline
+
+`defaultView="inline"` puts what was removed above what was added, in one column. It suits sentences and long lines. People can still switch, and small screens always show this view.
+
+<Example name="diff-inline" />
+
+### Two versions
+
+`labels` names the two sides. `context` is how many unchanged lines stay around a change, and a button shows the rest. Without a choice to make, `showViews={false}` leaves out the buttons for the view.
+
+<Example name="diff-versions" />
+
+### JSON
+
+Pass data itself, not its text. Diff then writes it out with a key on each line, and the order of the keys doesn't count as a change. For JSON that you have as text, use `JSON.parse` first.
+
+```tsx
+<Diff title="response.json" before={JSON.parse(before)} after={JSON.parse(after)} />
+```
+
+### Files
+
+Diff compares text, so read the file first.
+
+```tsx
+<Diff title={file.name} before={saved} after={await file.text()} />
+```
+
+Pass `null` for a side that doesn't exist, such as the old version of a new file.
+
+## Parts and props
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `title` | `ReactNode` | What is compared, such as the name of a file. It also names the table |
+| `before` | `string`, data or `null` | The old version |
+| `after` | `string`, data or `null` | The new version |
+| `view` | `split` or `inline` | The view, when you control it with `onViewChange` |
+| `defaultView` | `split` or `inline` | The view at first. `split` by default |
+| `onViewChange` | `(view) => void` | Runs when people pick another view |
+| `showViews` | `boolean` | Whether people can pick a view. `true` by default |
+| `context` | `number` | How many unchanged lines stay around a change. 3 by default, and `Infinity` shows them all |
+| `ignoreWhitespace` | `boolean` | Leaves out changes that are only spaces and tabs |
+| `labels` | `Partial<DiffLabels>` | Its words in another language, and the names of the two sides |
+
+### Data attributes
+
+Use them to style a state from `className`, such as `[&_[data-added]]:font-medium`.
+
+| Attribute | On | Meaning |
+| --- | --- | --- |
+| `data-view` | `Diff` | `split` or `inline`, for the view that shows. |
+| `data-added` | A row | Present when the line was added. |
+| `data-removed` | A row | Present when the line was removed. Side by side, a changed line has both. |
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab and Shift+Tab | Move between the view and the buttons for unchanged lines |
+| Arrow keys | Pick the other view |
+| Enter or Space | Shows the unchanged lines, and moves the focus to the first one |
+
+## Accessibility
+
+- A changed line has a plus or a minus as well as a colour, and screen readers hear “Added” or “Removed” before it.
+- It is a table, so screen readers can move through it by row and by side.
+- Selecting text stays on the side where it starts, and skips the line numbers and signs, so people can copy one version.
+- Two very different texts of thousands of lines show as all removed and all added, because looking for what they share takes too long.

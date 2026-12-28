@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "diff",
+      "type": "registry:ui",
+      "title": "Diff",
+      "description": "What changed between two texts or JSON values, side by side or inline.",
+      "files": [
+        {
+          "path": "Diff.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "DiffLines.ts",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
