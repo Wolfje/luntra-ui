@@ -35,7 +35,8 @@ const DocsPage = () => {
       </main>
       <div className="w-52 shrink-0 max-xl:hidden">
         <div className="sticky top-26 max-h-[calc(100dvh-8rem)] overflow-y-auto">
-          <TableOfContents items={toc} />
+          {/* The first level is the title of an included file. */}
+          <TableOfContents items={toc.filter((item) => item.depth > 1)} />
         </div>
       </div>
     </div>

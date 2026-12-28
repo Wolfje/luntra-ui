@@ -13,10 +13,12 @@
     "test": "pnpm build:library && pnpm -r run test",
     "typecheck": "pnpm build:library && pnpm -r run typecheck",
     "check": "biome check .",
-    "check:fix": "biome check --write ."
+    "check:fix": "biome check --write .",
+    "changeset": "changeset"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
+    "@changesets/cli": "^3.2.0",
     "typescript": "^7.1.2"
   }
 }
