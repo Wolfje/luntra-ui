@@ -1,5 +1,6 @@
 import { Link as RouterLink } from '@tanstack/react-router'
 import {
+  Alert,
   Link,
   Table,
   TableBody,
@@ -12,8 +13,10 @@ import type { MDXComponents } from 'mdx/types'
 import { themeScript } from '@/lib/theme'
 import { CodeBlock } from './CodeBlock'
 import { Command } from './Command'
+import { ComponentList } from './ComponentList'
 import { Example } from './Example'
 import { Install } from './Install'
+import { Do, Dont, Rule } from './Rules'
 import { Screen } from './Screen'
 import * as tokenParts from './Tokens'
 
@@ -29,6 +32,7 @@ export const mdxComponents: MDXComponents = {
     ) : (
       <Link {...props} href={href} external={!href.startsWith('#')} />
     ),
+  blockquote: ({ children }) => <Alert className="mt-4 text-body [&_p]:mt-0">{children}</Alert>,
   code: (props) => (
     <code
       {...props}
@@ -43,9 +47,13 @@ export const mdxComponents: MDXComponents = {
   td: (props) => <TableCell {...props} className="align-top" />,
   pre: CodeBlock,
   Command,
+  ComponentList,
+  Do,
+  Dont,
   Example,
   DataAttributes: ({ children }) => children,
   Install,
+  Rule,
   Screen,
   ThemeFile: ({ children }) => children,
   ThemeScript: () => <CodeBlock>{`<script>\n${themeScript}\n</script>`}</CodeBlock>,

@@ -2,6 +2,7 @@ import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions'
 import { DocsLayout } from '@/components/DocsLayout'
+import { loadComponents } from '@/lib/load-components'
 import { getNavigation } from '@/lib/navigation'
 
 const loadNavigation = createServerFn({ method: 'GET' })
@@ -18,7 +19,10 @@ const DocsRoute = () => {
 }
 
 export const Route = createFileRoute('/_docs')({
-  loader: async () => ({ navigation: await loadNavigation() }),
+  loader: async () => {
+    const [navigation, components] = await Promise.all([loadNavigation(), loadComponents()])
+    return { navigation, components }
+  },
   staleTime: Number.POSITIVE_INFINITY,
   component: DocsRoute,
 })

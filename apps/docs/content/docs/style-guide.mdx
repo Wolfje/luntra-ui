@@ -1,0 +1,104 @@
+---
+title: Style guide
+description: A few rules that keep screens consistent, whoever builds them.
+---
+
+import { Badge, Button, Link } from '@wolfje/luntra-ui'
+import { Check, CircleAlert } from 'lucide-react'
+
+## One main button per view
+
+Two blue buttons compete, so people stop to work out which one matters. Use `outline` or `ghost` for the rest.
+
+<Rule>
+  <Do>
+    <Button>Publish</Button>
+    <Button variant="outline">Save draft</Button>
+  </Do>
+  <Dont>
+    <Button>Publish</Button>
+    <Button>Save draft</Button>
+  </Dont>
+</Rule>
+
+## Blue means you can act on it
+
+Use blue for links and actions, never to decorate a heading or a number.
+
+<Rule>
+  <Do>
+    <span>3 files changed. <Link href="#blue-means-you-can-act-on-it">Review them</Link></span>
+  </Do>
+  <Dont>
+    <span className="text-primary-ink">3 files changed. Review them</span>
+  </Dont>
+</Rule>
+
+## Never rely on colour alone
+
+Some people don't see the difference between red and green. Pair each status colour with a word or an icon.
+
+<Rule>
+  <Do>
+    <Badge variant="success"><Check aria-hidden="true" />Live</Badge>
+    <Badge variant="destructive"><CircleAlert aria-hidden="true" />Failed</Badge>
+  </Do>
+  <Dont>
+    <span className="size-3 rounded-full bg-success"></span>
+    <span className="size-3 rounded-full bg-danger"></span>
+  </Dont>
+</Rule>
+
+## Name the action on the button
+
+Start with a verb. People should not need the text above a button to know what it does.
+
+<Rule>
+  <Do>
+    <Button variant="destructive">Delete project</Button>
+    <Button variant="outline">Keep project</Button>
+  </Do>
+  <Dont>
+    <Button variant="destructive">Yes</Button>
+    <Button variant="outline">No</Button>
+  </Dont>
+</Rule>
+
+## Writing
+
+- Use sentence case everywhere: "Save draft", not "Save Draft".
+- Leave out the full stop on buttons, labels and headings.
+- An error says what went wrong and how to fix it, and never blames the reader: "Enter an email address with an @ in it".
+- An empty screen says what will be there, and offers the first step.
+
+## Space and layers
+
+- Try space before you add a line or a box. The [eight steps](/docs/tokens#spacing) are enough for every screen.
+- Give things that belong together less space between them than things that don't.
+- In dark mode, higher layers are lighter: canvas, then surface, then overlay. Don't add shadows to show height there, because they barely show.
+- Don't put a card inside a card. Use a heading or a [Separator](/docs/components/separator).
+
+## Which component?
+
+Some components look alike. This is how to choose.
+
+| You want | Use |
+| --- | --- |
+| Go to another page | [Link](/docs/components/link), also when it looks like a button |
+| Do something | [Button](/docs/components/button) |
+| Turn a setting on at once | [Switch](/docs/components/switch) |
+| Agree to something, or choose several things in a form | [Checkbox](/docs/components/checkbox) |
+| Turn a tool on, such as bold text | [Toggle](/docs/components/toggle) |
+| Choose one of two to five options | [RadioGroup](/docs/components/radio-group) |
+| Choose one of five to ten options | [Select](/docs/components/select), or [NativeSelect](/docs/components/native-select) for the phone's own list |
+| Find one of many options | [Combobox](/docs/components/combobox) |
+| Type anything, with suggestions | [Autocomplete](/docs/components/autocomplete) |
+| Switch between views of the same content | [SegmentedControl](/docs/components/segmented-control) |
+| Switch between different content | [Tabs](/docs/components/tabs) |
+| Ask for a short piece of work | [Dialog](/docs/components/dialog) |
+| Confirm something that can't be undone | [AlertDialog](/docs/components/alert-dialog) |
+| Work beside the page | [Sheet](/docs/components/sheet) |
+| Confirm that something worked | [Toast](/docs/components/toast) |
+| Show a message that stays | [Alert](/docs/components/alert) |
+| Show how far a task is | [Progress](/docs/components/progress) |
+| Show how full something is | [Meter](/docs/components/meter) |

@@ -10,7 +10,7 @@ import { staticDataBase } from './plugins/static-data-base'
 
 // Every page is built, even one that nothing links to.
 const docsPages = globSync('**/*.mdx', { cwd: 'content/docs' }).map((file) => ({
-  path: `/docs/${file.replaceAll('\\', '/').replace(/\.mdx$/, '')}`,
+  path: `/docs/${file.replaceAll('\\', '/').replace(/(\/index)?\.mdx$/, '')}`,
 }))
 
 export default defineConfig({

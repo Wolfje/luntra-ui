@@ -15,7 +15,7 @@ const EmptyBasicExample = () => (
       <EmptyMedia>
         <Inbox aria-hidden="true" />
       </EmptyMedia>
-      <EmptyTitle>No projects yet</EmptyTitle>
+      <EmptyTitle level={2}>No projects yet</EmptyTitle>
       <EmptyDescription>Create one to share work with your team.</EmptyDescription>
     </EmptyHeader>
     <EmptyContent>

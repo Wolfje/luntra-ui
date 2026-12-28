@@ -2,11 +2,14 @@
   "pages": [
     "installation",
     "tokens",
+    "style-guide",
     "dark-mode",
+    "accessibility",
     "forms",
     "data-table",
     "charts",
     "examples",
+    "changelog",
     "...",
     "components"
   ]

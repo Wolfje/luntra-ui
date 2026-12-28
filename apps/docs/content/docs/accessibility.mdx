@@ -1,0 +1,48 @@
+---
+title: Accessibility
+description: What the components do for people who use a keyboard, a screen reader or a phone, and what is left to you.
+---
+
+Luntra aims for level AA of the [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG22/). A library can't make a whole app accessible, so this page also says what you need to do.
+
+## What the components do
+
+- **Keyboard.** Everything works without a mouse.
+- **Focus.** The focus ring is 2 pixels wide and is never removed. A dialog keeps focus inside, and gives it back when it closes.
+- **Names and roles.** Most components are built on [Base UI](https://base-ui.com), which gives them the roles and states that screen readers need.
+- **Contrast.** Text has a contrast of at least 4.5 to 1, and borders of controls have 3 to 1, in light and dark. [Tokens](/docs/tokens#contrast) lists every pair.
+- **Touch.** On screens under 768 pixels wide, controls are at least 44 pixels tall, and text in fields is 16 pixels, so that iPhones don't zoom in.
+- **Motion.** For people who prefer reduced motion, nothing slides.
+- **Colour.** Every status has a word or an icon as well as a colour.
+
+## Common keys
+
+These work the same in every component. The page of each component lists its own keys.
+
+| Key | What it does |
+| --- | --- |
+| Tab, Shift + Tab | Moves to the next or previous control. A group, such as Tabs or a Toolbar, is one stop |
+| Arrow keys | Move inside a group, a menu or a list |
+| Home, End | Go to the first or last item |
+| Enter, Space | Press a button, or choose an item |
+| Escape | Closes the top menu, popup or dialog, and goes back to what opened it |
+| A letter | Goes to the next menu item or option that starts with it |
+
+## What is left to you
+
+- **Label every field.** Put it in a [Field](/docs/components/field) with a `FieldLabel`. A placeholder is not a label.
+- **Name buttons that only have an icon.** Give them an `aria-label`, and hide the icon with `aria-hidden="true"`.
+- **Title every dialog.** Screen readers read out `DialogTitle` when it opens.
+- **Keep headings in order.** Components with a heading have a `level`, so that it fits your page.
+- **Describe pictures.** Give an image an `alt`, or an empty one when it only decorates.
+- **Set the language.** Put `lang` on `html`. Screen readers, dates and numbers follow it.
+- **Check your own colours.** Changed tokens are not covered by our contrast test.
+- **Let people skip the navigation.** Start the page with a link to its main content, as this site does.
+
+## How it is tested
+
+- Each component has tests for its keyboard use, and is checked with [axe](https://github.com/dequelabs/axe-core) in its main states.
+- Every page of this site is checked with axe in Chrome, in light and dark, at desktop and phone width.
+- A test checks the contrast of every colour pair.
+
+These checks find many problems, but not all. The components have not been tested with every screen reader yet, so also try your app with the ones that your readers use.

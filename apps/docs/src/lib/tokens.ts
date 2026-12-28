@@ -57,3 +57,9 @@ export const tokens = {
     ...startingWith('blur-').map(({ name, value }) => ({ name: `backdrop-blur-${name}`, value })),
   ],
 }
+
+/** The light values as styles, for a light part in a page that may be dark. */
+export const lightTheme: Record<string, string> = {
+  colorScheme: 'light',
+  ...Object.fromEntries(light.map(({ name, value }) => [`--${name}`, value])),
+}

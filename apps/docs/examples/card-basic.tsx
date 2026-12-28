@@ -12,7 +12,7 @@ import {
 const CardBasic = () => (
   <Card className="w-full max-w-md">
     <CardHeader>
-      <CardTitle>Checkout redesign</CardTitle>
+      <CardTitle level={2}>Checkout redesign</CardTitle>
       <CardAction>
         <Badge variant="success">Live</Badge>
       </CardAction>
