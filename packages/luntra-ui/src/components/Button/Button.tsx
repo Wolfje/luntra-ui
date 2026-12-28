@@ -2,6 +2,7 @@ import { Button as BaseButton } from '@base-ui/react/button'
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { ComponentProps } from 'react'
 import { cn, withClassName } from '../../lib/cn.js'
+import { Spinner } from '../Spinner/Spinner.js'
 
 export const buttonVariants = cva(
   [
@@ -57,12 +58,7 @@ export const Button = ({
       focusableWhenDisabled={focusableWhenDisabled || isBusy}
       className={withClassName(classes, className)}
     >
-      {loading && (
-        <span
-          aria-hidden="true"
-          className="size-4 shrink-0 animate-spin motion-reduce:animate-none rounded-full border-2 border-current border-r-transparent"
-        />
-      )}
+      {loading && <Spinner size="sm" aria-hidden />}
       {children}
     </BaseButton>
   )

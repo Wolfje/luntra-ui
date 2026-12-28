@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "AlertDialog",
+      "description": "A decision people have to make before they go on, such as deleting something for good.",
+      "files": [
+        {
+          "path": "AlertDialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line between two parts. Try space first, and add a line only when space is not enough.",
+      "files": [
+        {
+          "path": "Separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

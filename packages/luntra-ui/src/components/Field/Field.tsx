@@ -4,6 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { CircleAlert } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import { cn, withClassName } from '../../lib/cn.js'
+import { labelClasses } from '../Label/Label.js'
 
 const fieldVariants = cva('', {
   variants: {
@@ -37,13 +38,7 @@ export const Field = ({ orientation, className, ...props }: FieldProps) => (
 
 /** The control's visible name. */
 export const FieldLabel = ({ className, ...props }: FieldLabelProps) => (
-  <BaseField.Label
-    {...props}
-    className={withClassName(
-      'flex items-center gap-1.5 text-ink text-ui max-md:font-medium max-md:text-base',
-      className,
-    )}
-  />
+  <BaseField.Label {...props} className={withClassName(labelClasses, className)} />
 )
 
 /** Marks a field that can stay empty. Put it in the label, so that it is read with the name. */

@@ -1,10 +1,6 @@
 'use client'
 
-import { Collapsible } from '@base-ui/react/collapsible'
-import { Dialog } from '@base-ui/react/dialog'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { Popover } from '@base-ui/react/popover'
-import { Tooltip } from '@base-ui/react/tooltip'
 import { useRender } from '@base-ui/react/use-render'
 import { ChevronRight, Menu, PanelLeft } from 'lucide-react'
 import {
@@ -23,6 +19,10 @@ import {
 } from 'react'
 import { cn } from '../../lib/cn.js'
 import { Button, type ButtonProps } from '../Button/Button.js'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../Collapsible/Collapsible.js'
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../Popover/Popover.js'
+import { Sheet, SheetClose, SheetContent } from '../Sheet/Sheet.js'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../Tooltip/Tooltip.js'
 
 /** Tailwind's `max-md`, where the sidebar is a drawer. */
 const smallScreen = '(width < 48rem)'
@@ -105,9 +105,7 @@ export const SidebarProvider = ({
   )
   return (
     <SidebarContext value={state}>
-      <Tooltip.Provider delay={0}>
-        <div {...props} className={cn('flex min-h-svh w-full', className)} />
-      </Tooltip.Provider>
+      <div {...props} className={cn('flex min-h-svh w-full', className)} />
     </SidebarContext>
   )
 }
@@ -148,31 +146,28 @@ export const Sidebar = ({
 
   if (isMobile) {
     return (
-      <Dialog.Root open={openMobile} onOpenChange={setOpenMobile}>
-        <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-50 bg-scrim backdrop-blur-scrim transition-opacity duration-200 ease-settle data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />
-          <Dialog.Popup
-            id={sidebarId}
+      <Sheet side="left" open={openMobile} onOpenChange={setOpenMobile}>
+        <SheetContent
+          id={sidebarId}
+          aria-label={label}
+          className="w-drawer max-w-[calc(100vw-3rem)] rounded-none max-md:w-drawer"
+        >
+          <nav
+            {...props}
             aria-label={label}
-            className="fixed inset-y-0 left-0 z-50 w-drawer max-w-[calc(100vw-3rem)] shadow-overlay transition-transform duration-200 ease-settle focus-visible:outline-none data-ending-style:-translate-x-full data-starting-style:-translate-x-full motion-reduce:transition-none"
+            className={cn(
+              'flex flex-col bg-sidebar text-sidebar-ink inset-shadow-sidebar',
+              className,
+              'h-full w-full',
+            )}
           >
-            <nav
-              {...props}
-              aria-label={label}
-              className={cn(
-                'flex flex-col bg-sidebar text-sidebar-ink inset-shadow-sidebar',
-                className,
-                'h-full w-full',
-              )}
-            >
-              {children}
-            </nav>
-            <Dialog.Close className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:right-2 focus-visible:rounded-control focus-visible:bg-overlay focus-visible:px-3 focus-visible:py-2 focus-visible:text-ink focus-visible:text-ui focus-visible:outline-2 focus-visible:outline-focus">
-              Close
-            </Dialog.Close>
-          </Dialog.Popup>
-        </Dialog.Portal>
-      </Dialog.Root>
+            {children}
+          </nav>
+          <SheetClose className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:right-2 focus-visible:rounded-control focus-visible:bg-overlay focus-visible:px-3 focus-visible:py-2 focus-visible:text-ink focus-visible:text-ui focus-visible:outline-2 focus-visible:outline-focus">
+            Close
+          </SheetClose>
+        </SheetContent>
+      </Sheet>
     )
   }
 
@@ -190,7 +185,8 @@ export const Sidebar = ({
           className,
         )}
       >
-        {children}
+        {/* No delay, because the names are all there is to go by. */}
+        <TooltipProvider delay={0}>{children}</TooltipProvider>
       </nav>
     </IconsOnlyContext>
   )
@@ -325,16 +321,12 @@ const NameOnHover = ({
   disabled: boolean
   children: ReactElement
 }) => (
-  <Tooltip.Root disabled={disabled}>
-    <Tooltip.Trigger render={children} />
-    <Tooltip.Portal>
-      <Tooltip.Positioner side="right" sideOffset={12} className="z-50">
-        <Tooltip.Popup className="rounded-tag bg-ink px-2.5 py-1.5 text-caption text-ink-inverse">
-          {name}
-        </Tooltip.Popup>
-      </Tooltip.Positioner>
-    </Tooltip.Portal>
-  </Tooltip.Root>
+  <Tooltip disabled={disabled}>
+    <TooltipTrigger render={children} />
+    <TooltipContent side="right" sideOffset={12}>
+      {name}
+    </TooltipContent>
+  </Tooltip>
 )
 
 /** The icon, the name and the badge. Collapsed to icons, the name stays for screen readers. */
@@ -458,48 +450,45 @@ export const SidebarMenuSub = ({
   if (iconsOnly) {
     return (
       <li {...props}>
-        <Popover.Root open={popupOpen} onOpenChange={setPopupOpen}>
+        <Popover open={popupOpen} onOpenChange={setPopupOpen}>
           <NameOnHover name={label} disabled={popupOpen}>
-            <Popover.Trigger {...marks}>
+            <PopoverTrigger {...marks}>
               <ItemContent icon={icon}>{label}</ItemContent>
-            </Popover.Trigger>
+            </PopoverTrigger>
           </NameOnHover>
-          <Popover.Portal>
-            <Popover.Positioner side="right" align="start" sideOffset={12} className="z-50">
-              <Popover.Popup className="w-48 rounded-card bg-overlay p-1.5 text-ink shadow-overlay focus-visible:outline-none">
-                <Popover.Title
-                  render={<div />}
-                  className="px-3 py-1.5 font-normal text-caption text-ink-muted"
-                >
-                  {label}
-                </Popover.Title>
-                <PopupContext value={closePopup}>
-                  <ul className="grid gap-0.5">{children}</ul>
-                </PopupContext>
-              </Popover.Popup>
-            </Popover.Positioner>
-          </Popover.Portal>
-        </Popover.Root>
+          <PopoverContent side="right" align="start" sideOffset={12} className="w-48 p-1.5">
+            <PopoverTitle
+              render={<div />}
+              className="px-3 py-1.5 font-normal text-caption text-ink-muted"
+            >
+              {label}
+            </PopoverTitle>
+            <PopupContext value={closePopup}>
+              <ul className="grid gap-0.5">{children}</ul>
+            </PopupContext>
+          </PopoverContent>
+        </Popover>
       </li>
     )
   }
 
   return (
-    <Collapsible.Root open={open} onOpenChange={setOpen} render={<li {...props} />}>
-      <Collapsible.Trigger {...marks} className={cn(marks.className, 'group/sub')}>
-        <ItemContent icon={icon}>{label}</ItemContent>
-        <ChevronRight
-          aria-hidden="true"
-          className="transition-transform duration-200 ease-settle group-data-panel-open/sub:rotate-90 motion-reduce:transition-none"
-        />
-      </Collapsible.Trigger>
-      <Collapsible.Panel
-        render={<ul />}
-        className="my-1 ml-5 grid gap-0.5 border-sidebar-line border-l pl-3"
+    <Collapsible open={open} onOpenChange={setOpen} render={<li {...props} />}>
+      <CollapsibleTrigger
+        {...marks}
+        icon={
+          <ChevronRight
+            aria-hidden="true"
+            className="transition-transform duration-200 ease-settle group-data-panel-open/collapsible:rotate-90 motion-reduce:transition-none"
+          />
+        }
       >
-        {children}
-      </Collapsible.Panel>
-    </Collapsible.Root>
+        <ItemContent icon={icon}>{label}</ItemContent>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <ul className="my-1 ml-5 grid gap-0.5 border-sidebar-line border-l pl-3">{children}</ul>
+      </CollapsibleContent>
+    </Collapsible>
   )
 }
 

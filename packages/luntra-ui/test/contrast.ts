@@ -18,6 +18,7 @@ const text = [
   ['ink', 'surface'],
   ['ink', 'sidebar'],
   ['ink-muted', 'canvas'],
+  ['ink-muted', 'surface'],
   ['ink-muted', 'sunken'],
   ['ink-muted', 'overlay'],
   ['ink-inverse', 'ink'],

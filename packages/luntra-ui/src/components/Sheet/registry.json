@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel from the side of the screen, for work that belongs to the page: filters, details or a short form.",
+      "files": [
+        {
+          "path": "Sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

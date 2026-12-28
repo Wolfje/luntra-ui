@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One part of a page that opens and closes, such as advanced settings.",
+      "files": [
+        {
+          "path": "Collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

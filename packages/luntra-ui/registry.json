@@ -3,12 +3,23 @@
   "name": "luntra",
   "homepage": "https://wolfje.github.io/luntra-ui",
   "include": [
+    "src/components/AlertDialog/registry.json",
     "src/components/Button/registry.json",
+    "src/components/Collapsible/registry.json",
+    "src/components/CopyButton/registry.json",
     "src/components/Dialog/registry.json",
     "src/components/Field/registry.json",
     "src/components/Input/registry.json",
+    "src/components/Kbd/registry.json",
+    "src/components/Label/registry.json",
+    "src/components/Popover/registry.json",
+    "src/components/Separator/registry.json",
+    "src/components/Sheet/registry.json",
     "src/components/Sidebar/registry.json",
-    "src/components/Tabs/registry.json"
+    "src/components/Spinner/registry.json",
+    "src/components/Tabs/registry.json",
+    "src/components/Toolbar/registry.json",
+    "src/components/Tooltip/registry.json"
   ],
   "items": [
     {

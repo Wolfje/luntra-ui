@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Names a control. A click on it moves to the control.",
+      "files": [
+        {
+          "path": "Label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

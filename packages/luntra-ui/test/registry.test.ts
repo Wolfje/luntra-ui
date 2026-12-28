@@ -24,6 +24,7 @@ test('a component brings the theme, helpers and libraries it needs', () => {
   expect(button.registryDependencies).toEqual([
     'https://example.com/r/theme.json',
     'https://example.com/r/cn.json',
+    'https://example.com/r/spinner.json',
   ])
   expect(button.dependencies.map((name: string) => name.replace(/(?<=.)@.*/, ''))).toEqual([
     '@base-ui/react',
