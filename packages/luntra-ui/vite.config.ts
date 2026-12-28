@@ -18,7 +18,7 @@ export default defineConfig({
   build: {
     // The components that need a library of their own each have an entry (ADR-0006).
     lib: {
-      entry: ['index', 'chart', 'data-table', 'date-picker', 'markdown'].map((name) =>
+      entry: ['index', 'chart', 'data-table', 'date-picker', 'diff', 'markdown'].map((name) =>
         fromHere(`src/${name}.ts`),
       ),
       formats: ['es'],

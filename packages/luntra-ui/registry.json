@@ -23,6 +23,7 @@
     "src/components/DataTable/registry.json",
     "src/components/DatePicker/registry.json",
     "src/components/Dialog/registry.json",
+    "src/components/Diff/registry.json",
     "src/components/DropdownMenu/registry.json",
     "src/components/Empty/registry.json",
     "src/components/Field/registry.json",

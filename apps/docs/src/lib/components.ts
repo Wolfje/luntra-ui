@@ -57,6 +57,7 @@ const groups: Record<string, string[]> = {
     'collapsible',
     'markdown',
     'org-chart',
+    'diff',
     'scroll-area',
     'separator',
     'kbd',
