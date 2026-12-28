@@ -1,9 +1,11 @@
-import type { Folder, Node } from 'fumadocs-core/page-tree'
+import type { Item, Node } from 'fumadocs-core/page-tree'
 import { source } from './source'
 
 export interface NavigationPage {
   title: string
   url: string
+  /** The pages below this one. */
+  pages?: NavigationPage[]
 }
 
 export interface NavigationGroup {
@@ -11,20 +13,32 @@ export interface NavigationGroup {
   pages: NavigationPage[]
 }
 
+const pageOf = (node: Item) => ({ title: String(node.name), url: node.url })
+
+/** A folder inside a group is one page, with the others of the folder below it. */
 const pagesOf = (nodes: Node[]): NavigationPage[] =>
   nodes.flatMap((node) => {
-    if (node.type === 'page') return [{ title: String(node.name), url: node.url }]
-    if (node.type === 'folder')
-      return pagesOf(node.index ? [node.index, ...node.children] : node.children)
-    return []
+    if (node.type === 'page') return [pageOf(node)]
+    if (node.type !== 'folder') return []
+    const pages = pagesOf(node.children)
+    return node.index ? [{ ...pageOf(node.index), pages }] : pages
   })
 
-/** The docs pages in groups: the loose pages first, then one group for each folder. */
+/** The docs pages in groups: one for each folder, and the guides, which are the loose pages between them. */
 export const getNavigation = (): NavigationGroup[] => {
-  const { children } = source.getPageTree()
-  const folders = children.filter((node): node is Folder => node.type === 'folder')
-  return [
-    { title: 'Get started', pages: pagesOf(children.filter((node) => node.type === 'page')) },
-    ...folders.map((folder) => ({ title: String(folder.name), pages: pagesOf([folder]) })),
-  ].filter((group) => group.pages.length > 0)
+  const groups: NavigationGroup[] = []
+  for (const node of source.getPageTree().children) {
+    if (node.type === 'folder') {
+      const index = node.index ? [pageOf(node.index)] : []
+      const pages = pagesOf(node.children)
+      // The files sort `alert-dialog` before `alert`.
+      if (node.name === 'Components') pages.sort((a, b) => a.title.localeCompare(b.title, 'en'))
+      groups.push({ title: String(node.name), pages: [...index, ...pages] })
+      continue
+    }
+    const last = groups.at(-1)
+    if (last?.title === 'Guides') last.pages.push(...pagesOf([node]))
+    else groups.push({ title: 'Guides', pages: pagesOf([node]) })
+  }
+  return groups.filter((group) => group.pages.length > 0)
 }

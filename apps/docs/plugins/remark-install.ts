@@ -59,7 +59,7 @@ const code = (value: string, title?: string, lang = 'tsx'): Code => ({
 
 /**
  * Fills `<Install name="button" />` with what the registry says about the item: its
- * address, the libraries it needs, the files to copy and, last, the package's import line.
+ * address under the namespace, the libraries it needs, the files to copy and, last, the package's import line.
  */
 export function remarkInstall() {
   return (tree: Root) => {
@@ -72,7 +72,9 @@ export function remarkInstall() {
 
       const items = withDependencies(name)
       const files = items.flatMap((item) => item.files ?? [])
-      const { homepage } = JSON.parse(readFileSync(new URL('registry.json', libraryRoot), 'utf8'))
+      const { name: namespace } = JSON.parse(
+        readFileSync(new URL('registry.json', libraryRoot), 'utf8'),
+      )
       const dependencies = [...new Set(items.flatMap((item) => item.dependencies ?? []))].map(
         (dependency) => dependency.replace(/(?<=.)@.*/, ''),
       )
@@ -86,7 +88,7 @@ export function remarkInstall() {
         .sort((a, b) => (a ?? '').localeCompare(b ?? ''))
 
       node.attributes.push(
-        { type: 'mdxJsxAttribute', name: 'address', value: `${homepage}/r/${name}.json` },
+        { type: 'mdxJsxAttribute', name: 'address', value: `@${namespace}/${name}` },
         { type: 'mdxJsxAttribute', name: 'dependencies', value: dependencies.join(' ') },
         { type: 'mdxJsxAttribute', name: 'libraries', value: libraries.join(' ') },
       )

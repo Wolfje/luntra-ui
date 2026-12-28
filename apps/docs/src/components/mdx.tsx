@@ -16,6 +16,7 @@ import { Command } from './Command'
 import { ComponentList } from './ComponentList'
 import { Example } from './Example'
 import { Install } from './Install'
+import { InstallChoices } from './InstallChoices'
 import { Do, Dont, Rule } from './Rules'
 import { Screen } from './Screen'
 import * as tokenParts from './Tokens'
@@ -55,6 +56,7 @@ export const mdxComponents: MDXComponents = {
   Example,
   DataAttributes: ({ children }) => children,
   Install,
+  InstallChoices,
   Rule,
   Screen,
   ThemeFile: ({ children }) => children,

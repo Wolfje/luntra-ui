@@ -8,9 +8,12 @@ import { defineConfig } from 'vite'
 import { registryFiles } from './plugins/registry-files'
 import { staticDataBase } from './plugins/static-data-base'
 
-// Every page is built, even one that nothing links to.
+// Every page is built, even one that nothing links to. A folder in brackets is not part of the address.
 const docsPages = globSync('**/*.mdx', { cwd: 'content/docs' }).map((file) => ({
-  path: `/docs/${file.replaceAll('\\', '/').replace(/(\/index)?\.mdx$/, '')}`,
+  path: `/docs/${file
+    .replaceAll('\\', '/')
+    .replace(/\([^)]*\)\//g, '')
+    .replace(/(\/index)?\.mdx$/, '')}`,
 }))
 
 export default defineConfig({

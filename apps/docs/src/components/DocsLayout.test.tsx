@@ -14,7 +14,16 @@ import { DocsLayout } from './DocsLayout'
 import { PageLinks } from './PageLinks'
 
 const navigation = [
-  { title: 'Get started', pages: [{ title: 'Installation', url: '/docs/installation' }] },
+  {
+    title: 'Get started',
+    pages: [
+      {
+        title: 'Installation',
+        url: '/docs/installation',
+        pages: [{ title: 'Registry', url: '/docs/installation/registry' }],
+      },
+    ],
+  },
   {
     title: 'Components',
     pages: [
@@ -79,7 +88,7 @@ test('shows every page, marks this one and has the landmarks and skip link', asy
     within(nav)
       .getAllByRole('link')
       .map((link) => link.textContent),
-  ).toEqual(['Luntra UI', 'Installation', 'Button', 'Dialog'])
+  ).toEqual(['Luntra UI', 'Installation', 'Registry', 'Button', 'Dialog'])
   expect(within(nav).getByRole('link', { current: 'page' }).textContent).toBe('Button')
   expect(screen.getByRole('banner')).toBeDefined()
   const skip = screen.getByRole('link', { name: 'Skip to content' })
@@ -87,12 +96,21 @@ test('shows every page, marks this one and has the landmarks and skip link', asy
   expect(await axe(document.body)).toHaveNoViolations()
 })
 
+test('marks a page and, more lightly, the page above it', async () => {
+  await renderAt('/docs/installation/registry', layout)
+
+  const above = screen.getByRole('link', { name: 'Installation' })
+  expect(above.getAttribute('aria-current')).toBe('true')
+  const list = within(above.closest('li') as HTMLElement).getByRole('list')
+  expect(within(list).getByRole('link', { current: 'page' }).textContent).toBe('Registry')
+})
+
 test('links to the pages before and after this one', async () => {
   await renderAt('/docs/components/button', layout)
 
   const links = within(screen.getByRole('navigation', { name: 'More pages' })).getAllByRole('link')
   expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
-    ['Previous page: Installation', '/docs/installation'],
+    ['Previous page: Registry', '/docs/installation/registry'],
     ['Next page: Dialog', '/docs/components/dialog'],
   ])
 })

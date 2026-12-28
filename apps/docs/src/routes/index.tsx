@@ -75,15 +75,16 @@ const Home = () => {
               Add your first component
             </h2>
             <p className="mt-2 text-body text-ink-muted">
-              This copies Button and the theme into a project with Tailwind CSS v4.{' '}
-              <TextLink render={<Link to="/docs/$" params={{ _splat: 'installation' }} />}>
-                Installation
+              <TextLink render={<Link to="/docs/$" params={{ _splat: 'installation/registry' }} />}>
+                Set up your app
               </TextLink>{' '}
-              has every step.
+              once, and this copies Button and the theme into it. There is a{' '}
+              <TextLink render={<Link to="/docs/$" params={{ _splat: 'installation/package' }} />}>
+                package
+              </TextLink>{' '}
+              too.
             </p>
-            <Command action="run">
-              shadcn@latest add https://wolfje.github.io/luntra-ui/r/button.json
-            </Command>
+            <Command action="run">shadcn@latest add @luntra-ui/button</Command>
           </section>
           <section aria-labelledby="components" className="mt-20">
             <h2 id="components" className="text-title">

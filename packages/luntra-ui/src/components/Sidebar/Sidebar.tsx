@@ -222,7 +222,7 @@ export const SidebarContent = ({ className, ...props }: SidebarContentProps) => 
   <div
     {...props}
     className={cn(
-      'grid min-h-0 flex-1 grid-cols-1 content-start gap-3 overflow-y-auto p-3',
+      'grid min-h-0 flex-1 grid-cols-1 content-start gap-6 overflow-y-auto p-3 group-data-collapsed/sidebar:gap-3',
       className,
     )}
   />
@@ -266,7 +266,7 @@ export const SidebarGroupLabel = ({ id, className, ...props }: SidebarGroupLabel
       {...props}
       id={labelId}
       className={cn(
-        'flex h-8 items-center whitespace-nowrap px-3 font-medium text-caption',
+        'flex h-8 items-center whitespace-nowrap px-3 font-semibold text-caption text-ink max-md:text-ui',
         'group-data-collapsed/sidebar:mx-1 group-data-collapsed/sidebar:mb-3 group-data-collapsed/sidebar:h-px group-data-collapsed/sidebar:overflow-hidden group-data-collapsed/sidebar:bg-sidebar-line group-data-collapsed/sidebar:p-0 group-data-collapsed/sidebar:text-transparent',
         className,
       )}

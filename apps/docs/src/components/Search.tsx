@@ -136,7 +136,11 @@ const SearchPanel = ({ onPick }: { onPick: () => void }) => {
               onClick={onPick}
               className={`block rounded-control px-3 py-2 text-ui hover:bg-hover focus-visible:outline-2 focus-visible:outline-focus ${result.type === 'page' ? 'font-semibold' : 'ml-4 font-normal text-ink-muted'}`}
             >
-              <span className="line-clamp-2">{textOf(result.hastContent)}</span>
+              <span className="line-clamp-2">
+                {result.type === 'page'
+                  ? textOf(result.hastContent).replace(/ \([a-z]+\)$/, '')
+                  : textOf(result.hastContent)}
+              </span>
             </Link>
           </li>
         ))}

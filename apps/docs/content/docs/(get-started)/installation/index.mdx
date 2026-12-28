@@ -1,0 +1,29 @@
+---
+title: Installation
+description: Two ways to add Luntra to a React app, and how to choose between them.
+---
+
+The components are the same both ways. What differs is where their code lives: in your own project, or in a package from npm.
+
+<InstallChoices />
+
+Can't decide? Start with the package. It takes the fewest steps, and you can still copy a single component later.
+
+## What you need
+
+Both ways need React 19 and Tailwind CSS v4. Luntra doesn't work with older versions of either.
+
+## The differences
+
+| Compare | Registry | Package |
+| --- | --- | --- |
+| Where the code is | In your project, one file or more for each component | In `node_modules` |
+| What you add | Only the components you choose | All of them. Your build leaves out what you don't use |
+| Changing a component | Edit its file | Use its props and `className` |
+| Getting fixes | Run the command again, and put your own changes back | Update the package |
+| Setting up | An import path, a `components.json` and a command | A package and one line of CSS |
+| Import | `@/components/ui/button` | `luntra-ui` |
+
+## Use both
+
+You can use the package and still own one component. Say you want a Button that works in another way: copy it from the registry, change it, and import that one from `@/components/ui/button`. The rest still comes from `luntra-ui`. Other components in the package, such as Dialog, keep using the package's own Button.

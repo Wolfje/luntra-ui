@@ -1,0 +1,129 @@
+---
+title: Install from the registry
+description: Copy components into your project with the shadcn command, or by hand, and change them as you like.
+---
+
+You need an app with React 19 and Tailwind CSS v4. If you have none yet, make one with Vite and follow [Tailwind's steps for Vite](https://tailwindcss.com/docs/installation/using-vite). Not sure if this is the way for you? [Compare the two](/docs/installation).
+
+If your app already uses shadcn, read [Apps that already use shadcn](#apps-that-already-use-shadcn) first.
+
+## 1. Set up the `@` import path
+
+Skip this step if your imports already start with `@/`. Add the path to `tsconfig.json`, and to `tsconfig.app.json` if you have it.
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+In a Vite app, let Vite read the path from there.
+
+```ts title="vite.config.ts"
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: { tsconfigPaths: true },
+})
+```
+
+## 2. Add `components.json`
+
+This file tells the shadcn command where your files go, and where to find `@luntra-ui`. Change `src/index.css` if your CSS file has another name.
+
+```json title="components.json"
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@/components",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "utils": "@/lib/utils",
+    "hooks": "@/hooks"
+  },
+  "registries": {
+    "@luntra-ui": "https://wolfje.github.io/luntra-ui/r/{name}.json"
+  }
+}
+```
+
+## 3. Add a component
+
+The first component also adds the theme to your CSS file.
+
+<Command action="run">{'shadcn@latest add @luntra-ui/button'}</Command>
+
+Every component page has the command for that component. You can add several at once, such as `@luntra-ui/dialog @luntra-ui/select`.
+
+## 4. Set up the page
+
+<include>../../../shared/page.mdx</include>
+
+## 5. Use it
+
+```tsx title="src/App.tsx"
+import { Button } from '@/components/ui/button'
+
+export default function App() {
+  return <Button>Save</Button>
+}
+```
+
+The code is now yours. Open `src/components/ui/button.tsx` to change it.
+
+## Apps that already use shadcn
+
+Keep your own `components.json`, and add `@luntra-ui` to its registries.
+
+<Command action="run">{'shadcn@latest registry add "@luntra-ui=https://wolfje.github.io/luntra-ui/r/{name}.json"'}</Command>
+
+Then add the theme on its own before the first component. Without this step, your app keeps its own `primary` next to Luntra's other colours.
+
+<Command action="run">{'shadcn@latest add @luntra-ui/theme'}</Command>
+
+Commit your work before you start, because two things in your app change:
+
+- The theme replaces your `primary`, `sidebar` and chart colours, and your fonts.
+- Button is saved as `button.tsx`. If you have that file, shadcn asks before it replaces it.
+
+## Get a newer version
+
+Copied files don't change by themselves. The [changelog](/docs/changelog) says what is new. To get it, commit your work and run the command for the component again. shadcn asks before it replaces a file, and Git then shows what changed, so that you can put your own changes back.
+
+## Copy the files by hand
+
+Without the shadcn command, you can copy the same files yourself. This takes the place of steps 2 and 3.
+
+### Save the theme
+
+Save this as `src/luntra.css`.
+
+<ThemeFile />
+
+### Import it after Tailwind
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "./luntra.css";
+```
+
+### Copy a component
+
+The files import each other with `@/`, so do [step 1](#1-set-up-the--import-path) first. Then follow the Manual option on the component's page, such as [Button](/docs/components/button), and go on with [step 4](#4-set-up-the-page).
