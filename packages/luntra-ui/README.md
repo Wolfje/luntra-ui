@@ -13,6 +13,8 @@ Import the theme after Tailwind in your app's CSS file:
 @import "@wolfje/luntra-ui/theme.css";
 ```
 
+Luntra is light by default. Add the `dark` class to `<html>`, or to any part of the page, to make it dark. Use `bg-canvas text-ink` on `<body>` for the page itself.
+
 ```tsx
 import { Button } from '@wolfje/luntra-ui'
 

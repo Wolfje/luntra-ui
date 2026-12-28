@@ -3,41 +3,212 @@
 /* Lets the app's Tailwind find the class names used inside the package. */
 @source ".";
 
+/* `dark:` follows the `dark` class on the element or any ancestor. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Scales, type, shape and motion */
 @theme {
+  --color-luntra-50: #f1f6ff;
+  --color-luntra-100: #e0ebff;
+  --color-luntra-200: #c2d8ff;
+  --color-luntra-300: #9abcfd;
+  --color-luntra-400: #6c9af6;
+  --color-luntra-500: #3f75e9;
+  --color-luntra-600: #2257cb;
+  --color-luntra-700: #1846ab;
+  --color-luntra-800: #133787;
+  --color-luntra-900: #0d265e;
+  --color-luntra-950: #081b43;
+
+  --color-moon-0: #ffffff;
+  --color-moon-50: #f7f8fb;
+  --color-moon-100: #eff1f6;
+  --color-moon-200: #dee2e9;
+  --color-moon-300: #c5cbd5;
+  --color-moon-400: #979fad;
+  --color-moon-500: #717989;
+  --color-moon-600: #535b6b;
+  --color-moon-700: #394151;
+  --color-moon-800: #222a3a;
+  --color-moon-850: #181f2e;
+  --color-moon-900: #0f1623;
+  --color-moon-950: #080d18;
+
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display: 2.5rem;
+  --text-display--line-height: 2.75rem;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: 1.75rem;
+  --text-title--line-height: 2.125rem;
+  --text-title--font-weight: 650;
+  --text-title--letter-spacing: -0.015em;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.75rem;
+  --text-heading--font-weight: 600;
+  --text-heading--letter-spacing: -0.01em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 400;
   --text-ui: 0.875rem;
   --text-ui--line-height: 1.25rem;
   --text-ui--font-weight: 500;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
+  --text-caption--font-weight: 400;
 
+  --radius-tag: 0.375rem;
   --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-dialog: 1rem;
+
+  --spacing-sidebar: 15rem;
+  --spacing-rail: 4rem;
+  --spacing-drawer: 18rem;
+
+  --blur-scrim: 2px;
 
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Roles */
 :root {
   color-scheme: light;
+  --brand: #2257cb;
+  --on-brand: #ffffff;
   --primary: #2257cb;
   --primary-hover: #1846ab;
   --primary-active: #133787;
   --on-primary: #ffffff;
+  --primary-subtle: #f1f6ff;
+  --primary-ink: #2257cb;
+  --primary-edge: #2257cb;
   --focus: #3f75e9;
+  --canvas: #ffffff;
+  --sunken: #eff1f6;
   --surface: #ffffff;
+  --overlay: #ffffff;
+  --scrim: #7179892e;
   --hover: #eff1f6;
+  --line: #dee2e9;
   --line-strong: #717989;
+  --sidebar: #edf3fc;
+  --sidebar-ink: #535b6b;
+  --sidebar-hover: #dfe7f5;
+  --sidebar-active: #cbddfe;
+  --sidebar-on-active: #1846ab;
+  --sidebar-line: #d2d9e8;
   --ink: #0f1623;
+  --ink-muted: #535b6b;
+  --ink-inverse: #ffffff;
+  --chart-1: #2257cb;
+  --chart-2: #d66919;
+  --chart-3: #12a195;
+  --chart-4: #6938a7;
+  --chart-5: #9a6b00;
+  --success: #167645;
+  --success-subtle: #e7f9ec;
+  --warning: #865901;
+  --warning-subtle: #fff1da;
+  --danger: #be222a;
+  --danger-subtle: #ffefed;
   --danger-fill: #be222a;
   --danger-fill-hover: #9c1a20;
+  --elevation-raised: 0 1px 2px rgb(18 28 58 / 0.08), 0 1px 1px rgb(18 28 58 / 0.04);
+  --elevation-overlay: 0 12px 32px -8px rgb(18 28 58 / 0.22), 0 2px 6px rgb(18 28 58 / 0.08);
 }
 
+.dark {
+  color-scheme: dark;
+  --brand: #133787;
+  --on-brand: #ffffff;
+  --primary: #1846ab;
+  --primary-hover: #2257cb;
+  --primary-active: #133787;
+  --on-primary: #ffffff;
+  --primary-subtle: #081b43;
+  --primary-ink: #9abcfd;
+  --primary-edge: #6c9af6;
+  --focus: #6c9af6;
+  --canvas: #080d18;
+  --sunken: #040710;
+  --surface: #0f1623;
+  --overlay: #181f2e;
+  --scrim: #080d1866;
+  --hover: #222a3a;
+  --line: #222a3a;
+  --line-strong: #6c7585;
+  --sidebar: #101a30;
+  --sidebar-ink: #abb5c8;
+  --sidebar-hover: #1d2944;
+  --sidebar-active: #183675;
+  --sidebar-on-active: #e0ebff;
+  --sidebar-line: #27334a;
+  --ink: #eff1f6;
+  --ink-muted: #979fad;
+  --ink-inverse: #080d18;
+  --chart-1: #5084ef;
+  --chart-2: #cf630d;
+  --chart-3: #35b4a7;
+  --chart-4: #8b5dce;
+  --chart-5: #ad7d00;
+  --success: #5ccb89;
+  --success-subtle: #0e2919;
+  --warning: #f5b75b;
+  --warning-subtle: #33230a;
+  --danger: #fa8880;
+  --danger-subtle: #3b1514;
+  --danger-fill: #b32228;
+  --danger-fill-hover: #c92f33;
+  --elevation-raised: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elevation-overlay: 0 16px 40px -8px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+/* Roles as utilities, such as bg-primary, text-ink and shadow-raised */
 @theme inline {
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-active: var(--primary-active);
   --color-on-primary: var(--on-primary);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-edge: var(--primary-edge);
   --color-focus: var(--focus);
+  --color-canvas: var(--canvas);
+  --color-sunken: var(--sunken);
   --color-surface: var(--surface);
+  --color-overlay: var(--overlay);
+  --color-scrim: var(--scrim);
   --color-hover: var(--hover);
+  --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-ink: var(--sidebar-ink);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-on-active: var(--sidebar-on-active);
+  --color-sidebar-line: var(--sidebar-line);
   --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
   --color-danger-fill: var(--danger-fill);
   --color-danger-fill-hover: var(--danger-fill-hover);
+  --shadow-raised: var(--elevation-raised);
+  --shadow-overlay: var(--elevation-overlay);
+  --inset-shadow-sidebar: inset -1px 0 var(--sidebar-line);
 }
