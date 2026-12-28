@@ -53,7 +53,7 @@ export const tokens = {
   radius: startingWith('radius-'),
   sizes: [
     ...startingWith('spacing-'),
-    ...shared.filter(({ name }) => name.startsWith('ease-')),
+    ...shared.filter(({ name }) => name.startsWith('ease-') || name.startsWith('animate-')),
     ...startingWith('blur-').map(({ name, value }) => ({ name: `backdrop-blur-${name}`, value })),
   ],
 }

@@ -1,4 +1,11 @@
 import {
+  Avatar,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -15,7 +22,16 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@wolfje/luntra-ui'
-import { ChartColumn, CircleUser, Folder, House, Inbox, Orbit, Settings, Users } from 'lucide-react'
+import {
+  ChartColumn,
+  ChevronsUpDown,
+  Folder,
+  House,
+  Inbox,
+  Orbit,
+  Settings,
+  Users,
+} from 'lucide-react'
 
 const SidebarBasic = () => (
   <SidebarProvider className="h-140 min-h-0 overflow-hidden rounded-card border border-line">
@@ -63,9 +79,18 @@ const SidebarBasic = () => (
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <SidebarMenuButton size="lg" icon={<CircleUser className="size-8 p-1" />}>
-          Ada Moss
-        </SidebarMenuButton>
+        <Item size="sm" className="px-1 hover:bg-sidebar-hover" render={<button type="button" />}>
+          <ItemMedia>
+            <Avatar name="Ada Moss" size="sm" aria-hidden="true" />
+          </ItemMedia>
+          <ItemContent className="group-data-collapsed/sidebar:sr-only">
+            <ItemTitle>Ada Moss</ItemTitle>
+            <ItemDescription>ada@example.com</ItemDescription>
+          </ItemContent>
+          <ItemActions className="group-data-collapsed/sidebar:hidden">
+            <ChevronsUpDown aria-hidden="true" />
+          </ItemActions>
+        </Item>
       </SidebarFooter>
     </Sidebar>
     <SidebarInset>

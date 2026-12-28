@@ -1,0 +1,51 @@
+---
+title: Accordion
+description: Parts of a page that people open when they need them.
+---
+
+<Example name="accordion-basic" />
+
+## Install
+
+<Install name="accordion" />
+
+## Examples
+
+### Several open at once
+
+Add `multiple`. An item can be `disabled`.
+
+<Example name="accordion-multiple" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Accordion](https://base-ui.com/react/components/accordion).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Accordion` | Holds the parts | `multiple`, `value`, `defaultValue`, `onValueChange`, `hiddenUntilFound` (on), `disabled` |
+| `AccordionItem` | One part | `value`, `disabled` |
+| `AccordionTrigger` | The heading that opens and closes it | `level`: the heading level, from 2 to 6 (3) |
+| `AccordionContent` | What opens and closes |  |
+
+`value` and `defaultValue` are always a list, also when one part can be open.
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Accordion" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the next heading, and into an open part |
+| Enter or Space | Opens or closes the part |
+
+## Accessibility
+
+- The browser's search on the page also finds text in closed parts, and opens the part. Browsers that can't do this yet only search the open ones.
+- Set `level` so that the headings fit the page around them.
+- Don't hide what most people need. For one part that opens, use a [Collapsible](/docs/components/collapsible).
+- The height doesn't slide for people who prefer less motion.

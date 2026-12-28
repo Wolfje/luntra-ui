@@ -19,6 +19,8 @@ import {
   DropdownMenuContent,
   Field,
   FieldLabel,
+  HoverCard,
+  HoverCardTrigger,
   Input,
   InputGroupInput,
   Listbox,
@@ -34,6 +36,7 @@ import {
   OTPFieldInput,
   PasswordField,
   PasswordFieldInput,
+  Progress,
   RadioGroup,
   RadioGroupItem,
   SegmentedControl,
@@ -140,6 +143,22 @@ test.each([
     </Sheet>,
     () => screen.getByRole('dialog'),
     'data-swipe-direction',
+  ],
+  [
+    'HoverCard',
+    'HoverCardTrigger',
+    <HoverCard key="x" defaultOpen>
+      <HoverCardTrigger>x</HoverCardTrigger>
+    </HoverCard>,
+    () => screen.getByRole('button'),
+    'data-popup-open',
+  ],
+  [
+    'Progress',
+    'Progress',
+    <Progress key="x" value={100} aria-label="x" />,
+    () => screen.getByRole('progressbar'),
+    'data-complete',
   ],
   [
     'Collapsible',

@@ -1,0 +1,55 @@
+---
+title: Item
+description: One person, file or setting in a row.
+---
+
+<Example name="item-basic" />
+
+## Install
+
+<Install name="item" />
+
+## Examples
+
+### As a link or a button
+
+Pass a link or a `<button>` to `render`. The whole row can then be pressed.
+
+<Example name="item-link" />
+
+### In a group
+
+ItemGroup draws lines between the rows. For a list, render a `<ul>` with `<li>` items.
+
+<Example name="item-group" />
+
+## Parts and props
+
+Every part also takes the props of the element it renders.
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Item` | The row | `variant`: `default`, `outline` or `muted`. `size`: `default` or `sm`. `render` |
+| `ItemMedia` | An avatar, an icon or a picture at the start | `variant`: `icon` puts a frame around an icon |
+| `ItemContent` | Holds the title and the description |  |
+| `ItemTitle` | The name. A long one is cut off |  |
+| `ItemDescription` | One line about it. A long one is cut off |  |
+| `ItemActions` | Buttons, a badge or an arrow at the end |  |
+| `ItemGroup` | Rows with lines between them | `render` |
+| `ItemSeparator` | A line between two rows outside a group |  |
+
+### Data attributes
+
+This component has none.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the row when it is a link or a button, or else to the buttons in it |
+| Enter | Follows the link or presses the button |
+
+## Accessibility
+
+- A row that is a link or a button can't hold other buttons. Use a plain row with buttons in `ItemActions` then.
+- It shows content. For a setting that people change, use a [Field](/docs/components/field).
