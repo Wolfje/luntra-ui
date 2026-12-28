@@ -5,6 +5,7 @@ import {
   Scripts,
   useRouterState,
 } from '@tanstack/react-router'
+import { themeScript } from '@/lib/theme'
 import appCss from '@/styles/app.css?url'
 
 export const Route = createRootRoute({
@@ -26,8 +27,11 @@ function RootComponent() {
   // 404.html is shown at other addresses, where React would expect a different page. It stays plain HTML.
   const isNotFoundFile = useRouterState({ select: (state) => state.location.pathname === '/404' })
   return (
-    <html lang="en">
+    // The theme script adds the dark class before React starts.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: our own script, with nothing from outside */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>
       <body className="bg-canvas text-ink">

@@ -1,9 +1,12 @@
 import { Link } from '@tanstack/react-router'
 import type { MDXComponents } from 'mdx/types'
 import { Children, type ReactNode } from 'react'
+import { themeScript } from '@/lib/theme'
 import { CodeBlock } from './CodeBlock'
 import { Command } from './Command'
 import { Install } from './Install'
+import { Cell, HeaderCell, Table } from './Table'
+import { Tokens } from './Tokens'
 
 /** The MDX build fills in the children: the running example, then its code. */
 function Example({ children }: { name: string; children?: ReactNode }) {
@@ -39,21 +42,14 @@ export const mdxComponents: MDXComponents = {
       className="rounded-tag bg-sunken px-1 py-0.5 font-mono text-[0.9em] in-[pre]:bg-transparent in-[pre]:p-0 in-[pre]:text-[1em]"
     />
   ),
-  table: (props) => (
-    <div
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling area has to be reachable by keyboard
-      tabIndex={0}
-      className="mt-4 overflow-x-auto rounded-card border border-line focus-visible:outline-2 focus-visible:outline-focus"
-    >
-      <table {...props} className="w-full text-left text-ui" />
-    </div>
-  ),
-  th: (props) => <th {...props} className="bg-sunken px-4 py-2.5 font-medium text-ink-muted" />,
-  td: (props) => (
-    <td {...props} className="border-line border-t px-4 py-2.5 align-top font-normal" />
-  ),
+  table: Table,
+  th: HeaderCell,
+  td: Cell,
   pre: CodeBlock,
   Command,
   Example,
   Install,
+  ThemeFile: ({ children }) => children,
+  ThemeScript: () => <CodeBlock>{`<script>\n${themeScript}\n</script>`}</CodeBlock>,
+  Tokens,
 }

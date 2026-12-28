@@ -6,11 +6,6 @@
 @source "../../content";
 @source "../../examples";
 
-@theme {
-  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-}
-
 code {
   font-variant-ligatures: none;
 }

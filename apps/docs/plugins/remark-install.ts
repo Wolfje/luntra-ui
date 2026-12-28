@@ -38,9 +38,9 @@ const appImports = (source: string) =>
     .replaceAll('@/registry/luntra/ui/', '@/components/ui/')
     .replaceAll('@/registry/luntra/', '@/')
 
-const code = (value: string, title?: string): Code => ({
+const code = (value: string, title?: string, lang = 'tsx'): Code => ({
   type: 'code',
-  lang: 'tsx',
+  lang,
   meta: title && `title="${title}"`,
   value: value.trimEnd(),
 })
@@ -78,6 +78,20 @@ export function remarkInstall() {
         ),
         code(`import { ${exported.join(', ')} } from '@wolfje/luntra-ui'`),
       ]
+    })
+  }
+}
+
+/** Fills `<ThemeFile />` with the theme, for apps that copy the files by hand. */
+export function remarkThemeFile() {
+  return (tree: Root) => {
+    visit(tree, 'mdxJsxFlowElement', (node: MdxJsxFlowElement) => {
+      if (node.name !== 'ThemeFile') return
+      const css = readFileSync(new URL('src/theme.css', libraryRoot), 'utf8')
+      // Only the package needs this. Tailwind already finds the class names in an app's own files.
+      const packageOnly = /\/\*[^*]*\*\/\n@source "\.";\n\n/
+      if (!packageOnly.test(css)) throw new Error('The @source line of theme.css has changed')
+      node.children = [code(css.replace(packageOnly, ''), 'src/luntra.css', 'css')]
     })
   }
 }

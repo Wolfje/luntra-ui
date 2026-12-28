@@ -5,5 +5,5 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   plugins: [react()],
   resolve: { tsconfigPaths: true },
-  test: { environment: 'jsdom', setupFiles: ['./test/setup.ts'] },
+  test: { environment: 'jsdom', css: true, setupFiles: ['./test/setup.ts'] },
 })

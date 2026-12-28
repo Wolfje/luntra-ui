@@ -1,0 +1,48 @@
+---
+title: Tokens
+description: The colours, type and sizes behind every component. This page reads them from the theme itself.
+---
+
+Every token is a Tailwind class. Use roles such as `bg-canvas` and `text-ink` rather than fixed steps, because a role changes by itself in dark mode.
+
+## Colour roles
+
+A role works with every Tailwind colour class, such as `bg-primary`, `text-primary-ink` or `border-line`.
+
+- **Page**: `canvas` is the page, `sunken` sits below it, `surface` is for cards, and `overlay` is for dialogs and menus.
+- **Text**: `ink` is for text and `ink-muted` for less important text. `ink-inverse` goes on an `ink` background.
+- **Lines**: `line` separates content. `line-strong` is for the edge of controls.
+- **Actions**: `primary` is a background with `on-primary` text. `primary-ink` is the same colour for text, and `primary-edge` for lines and marks.
+- **Messages**: put `success`, `warning` and `danger` text on their `-subtle` background. `danger-fill` is a background with `on-primary` text.
+
+<Tokens group="roles" />
+
+## Colour scales
+
+The steps that most roles use, as classes such as `bg-luntra-600`. They are the same in light and dark.
+
+<Tokens group="colours" />
+
+## Text
+
+One class sets the size, line height, weight and letter spacing.
+
+<Tokens group="text" />
+
+<Tokens group="fonts" />
+
+## Corners
+
+<Tokens group="radius" />
+
+## Shadows
+
+The shadows are different in dark mode. Switch this page to see both.
+
+<Tokens group="shadows" />
+
+## Sizes and effects
+
+`sidebar`, `rail` and `drawer` are widths, such as `w-sidebar`. The others are full class names: `ease-settle` is the timing for movement, and `backdrop-blur-scrim` goes behind a dialog.
+
+<Tokens group="sizes" />

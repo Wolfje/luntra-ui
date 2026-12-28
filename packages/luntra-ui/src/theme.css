@@ -34,8 +34,8 @@
   --color-moon-900: #0f1623;
   --color-moon-950: #080d18;
 
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
   --text-display: 2.5rem;
   --text-display--line-height: 2.75rem;

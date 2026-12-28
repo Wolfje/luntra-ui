@@ -26,7 +26,11 @@ export default defineConfig({
     tanstackStart({
       prerender: { enabled: true, crawlLinks: true, failOnError: true },
       // GitHub Pages shows 404.html for any address it doesn't have.
-      pages: [{ path: '/404', prerender: { outputPath: '/404.html' } }, ...docsPages],
+      pages: [
+        { path: '/404', prerender: { outputPath: '/404.html' } },
+        { path: '/search.json' },
+        ...docsPages,
+      ],
     }),
     staticDataBase(),
     registryFiles(),
