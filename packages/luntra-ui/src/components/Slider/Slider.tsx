@@ -26,6 +26,7 @@ export const Slider = <Value extends number | readonly number[] = number>({
 
   return (
     <BaseSlider.Root
+      aria-disabled={props.disabled || undefined}
       {...props}
       thumbAlignment={props.thumbAlignment ?? 'edge'}
       className={withClassName('grid gap-1 data-disabled:opacity-45', className)}

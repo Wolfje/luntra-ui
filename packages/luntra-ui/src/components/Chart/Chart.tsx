@@ -269,7 +269,7 @@ const Plot = ({ type, title, data, x, series, formatAxis, height, hint, words }:
           barCategoryGap="12%"
           // Recharts takes the arrow keys on this element.
           {...{ 'aria-label': title, 'aria-describedby': hintId }}
-          className="[&_.recharts-surface]:rounded-control [&_.recharts-surface]:outline-none [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-focus [&_.recharts-surface:focus-visible]:-outline-offset-2"
+          className="[&_.recharts-surface]:rounded-control [&_.recharts-surface:focus:not(:focus-visible)]:outline-none [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-focus [&_.recharts-surface:focus-visible]:-outline-offset-2"
         >
           <CartesianGrid vertical={false} stroke="var(--line)" />
           <XAxis

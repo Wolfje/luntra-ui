@@ -21,7 +21,11 @@ const versions = {
 }
 
 /** `DropdownMenu` becomes `dropdown-menu`, the file name shadcn users expect. */
-const kebab = (name) => name.replace(/([a-z\d])([A-Z])/g, '$1-$2').toLowerCase()
+const kebab = (name) =>
+  name
+    .replace(/([a-z\d])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase()
 
 /** Reads the custom properties declared directly in one block of theme.css. */
 function declarations(css, selector) {
