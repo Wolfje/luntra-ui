@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "DatePicker",
+      "description": "A field that opens a calendar.",
+      "files": [
+        {
+          "path": "DatePicker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -423,6 +423,13 @@ export {
   type NumberFieldScrubAreaProps,
 } from './components/NumberField/NumberField.js'
 export {
+  OrgChart,
+  OrgChartCheck,
+  type OrgChartCheckProps,
+  type OrgChartLabels,
+  type OrgChartProps,
+} from './components/OrgChart/OrgChart.js'
+export {
   OTPField,
   OTPFieldInput,
   type OTPFieldInputProps,
@@ -562,6 +569,11 @@ export {
   type SliderValueProps,
 } from './components/Slider/Slider.js'
 export { Spinner, type SpinnerProps } from './components/Spinner/Spinner.js'
+export {
+  StatTile,
+  type StatTileLabels,
+  type StatTileProps,
+} from './components/StatTile/StatTile.js'
 export { Switch, type SwitchProps } from './components/Switch/Switch.js'
 export {
   Table,

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month to pick a day or a range from.",
+      "files": [
+        {
+          "path": "Calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

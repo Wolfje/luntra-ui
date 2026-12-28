@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "markdown-editor",
+      "type": "registry:ui",
+      "title": "MarkdownEditor",
+      "description": "Writes Markdown with formatting buttons and a preview.",
+      "files": [
+        { "path": "MarkdownEditor.tsx", "type": "registry:ui" },
+        { "path": "MarkdownFormat.ts", "type": "registry:ui" },
+        { "path": "MarkdownSync.ts", "type": "registry:ui" }
+      ]
+    }
+  ]
+}

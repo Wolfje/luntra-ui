@@ -9,7 +9,16 @@ import { fileURLToPath } from 'node:url'
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url))
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
-const { dependencies: versions } = readJson(join(packageRoot, 'package.json'))
+const { dependencies, peerDependencies, peerDependenciesMeta } = readJson(
+  join(packageRoot, 'package.json'),
+)
+// The libraries behind the heavy components are optional for the package, but not for a copy.
+const versions = {
+  ...dependencies,
+  ...Object.fromEntries(
+    Object.entries(peerDependencies).filter(([name]) => peerDependenciesMeta[name]?.optional),
+  ),
+}
 
 /** `DropdownMenu` becomes `dropdown-menu`, the file name shadcn users expect. */
 const kebab = (name) => name.replace(/([a-z\d])([A-Z])/g, '$1-$2').toLowerCase()

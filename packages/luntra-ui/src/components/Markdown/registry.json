@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Markdown text in the style of the page.",
+      "files": [
+        {
+          "path": "Markdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

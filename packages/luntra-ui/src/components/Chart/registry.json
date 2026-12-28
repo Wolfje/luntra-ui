@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Lines, areas, bars and donuts.",
+      "files": [
+        {
+          "path": "Chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

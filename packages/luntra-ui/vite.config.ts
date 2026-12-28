@@ -16,7 +16,13 @@ export default defineConfig({
     },
   ],
   build: {
-    lib: { entry: fromHere('src/index.ts'), formats: ['es'] },
+    // The components that need a library of their own each have an entry (ADR-0006).
+    lib: {
+      entry: ['index', 'chart', 'data-table', 'date-picker', 'markdown'].map((name) =>
+        fromHere(`src/${name}.ts`),
+      ),
+      formats: ['es'],
+    },
     minify: false,
     rolldownOptions: {
       external: (id) => !id.startsWith('.') && !id.startsWith('/') && !/^[A-Z]:/i.test(id),

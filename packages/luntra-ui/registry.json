@@ -12,12 +12,16 @@
     "src/components/Breadcrumb/registry.json",
     "src/components/Button/registry.json",
     "src/components/ButtonGroup/registry.json",
+    "src/components/Calendar/registry.json",
     "src/components/Card/registry.json",
+    "src/components/Chart/registry.json",
     "src/components/Checkbox/registry.json",
     "src/components/Collapsible/registry.json",
     "src/components/Combobox/registry.json",
     "src/components/ContextMenu/registry.json",
     "src/components/CopyButton/registry.json",
+    "src/components/DataTable/registry.json",
+    "src/components/DatePicker/registry.json",
     "src/components/Dialog/registry.json",
     "src/components/DropdownMenu/registry.json",
     "src/components/Empty/registry.json",
@@ -31,12 +35,15 @@
     "src/components/Label/registry.json",
     "src/components/Link/registry.json",
     "src/components/Listbox/registry.json",
+    "src/components/Markdown/registry.json",
+    "src/components/MarkdownEditor/registry.json",
     "src/components/Menubar/registry.json",
     "src/components/Meter/registry.json",
     "src/components/NativeSelect/registry.json",
     "src/components/NavigationMenu/registry.json",
     "src/components/NumberField/registry.json",
     "src/components/OTPField/registry.json",
+    "src/components/OrgChart/registry.json",
     "src/components/Pagination/registry.json",
     "src/components/PasswordField/registry.json",
     "src/components/Popover/registry.json",
@@ -51,6 +58,7 @@
     "src/components/Skeleton/registry.json",
     "src/components/Slider/registry.json",
     "src/components/Spinner/registry.json",
+    "src/components/StatTile/registry.json",
     "src/components/Switch/registry.json",
     "src/components/Table/registry.json",
     "src/components/Tabs/registry.json",
@@ -100,6 +108,18 @@
       "files": [
         {
           "path": "src/lib/option-list.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dates",
+      "type": "registry:lib",
+      "title": "dates",
+      "description": "Days as text, today, and the first day of the week in a language.",
+      "files": [
+        {
+          "path": "src/lib/dates.ts",
           "type": "registry:lib"
         }
       ]
