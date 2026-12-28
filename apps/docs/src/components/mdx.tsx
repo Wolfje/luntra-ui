@@ -1,26 +1,13 @@
 import { Link } from '@tanstack/react-router'
 import type { MDXComponents } from 'mdx/types'
-import { Children, type ReactNode } from 'react'
 import { linkClasses } from '@/lib/linkClasses'
 import { themeScript } from '@/lib/theme'
 import { CodeBlock } from './CodeBlock'
 import { Command } from './Command'
+import { Example } from './Example'
 import { Install } from './Install'
 import { Cell, HeaderCell, Table } from './Table'
 import { Tokens } from './Tokens'
-
-/** The MDX build fills in the children: the running example, then its code. */
-function Example({ children }: { name: string; children?: ReactNode }) {
-  const [preview, code] = Children.toArray(children)
-  return (
-    <div className="mt-4">
-      <div className="flex flex-wrap items-center justify-center gap-3 rounded-card border border-line p-8 max-md:p-5">
-        {preview}
-      </div>
-      {code}
-    </div>
-  )
-}
 
 export const mdxComponents: MDXComponents = {
   h2: (props) => <h2 {...props} className="mt-12 scroll-mt-20 text-heading" />,
