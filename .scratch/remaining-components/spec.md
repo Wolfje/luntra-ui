@@ -1,6 +1,6 @@
 # Remaining Luntra UI components
 
-Status: ready-for-agent (confirmed by Lex on 2026-12-28)
+Status: resolved (confirmed by Lex on 2026-12-28)
 
 This plan follows the first slice. The decisions in `.scratch/component-library/spec.md` still apply, and this plan replaces groups 2 to 5 of its build order. Terms are defined in `CONTEXT.md`.
 

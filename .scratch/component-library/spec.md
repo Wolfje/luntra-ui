@@ -1,6 +1,6 @@
 # Luntra UI component library
 
-Status: ready-for-agent (confirmed by Lex on 2026-12-28)
+Status: resolved (confirmed by Lex on 2026-12-28)
 
 The library is published as an npm package and as a shadcn registry, with a docs site built from its own components. Terms are defined in `CONTEXT.md`, and the reasons for the main choices are in `docs/adr/`.
 
