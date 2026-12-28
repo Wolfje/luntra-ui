@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@wolfje/luntra-ui/theme.css";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+@source "../../content";
+@source "../../examples";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+code {
+  font-variant-ligatures: none;
+}
+
+/* Shiki writes both colours into the code, and the dark class picks one. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
