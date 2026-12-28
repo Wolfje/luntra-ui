@@ -77,6 +77,18 @@ Every part also takes the props of the element it renders.
 
 `useSidebar` gives any component inside the provider the state and `toggleSidebar`.
 
+### Data attributes
+
+Use them to style a state, such as `data-collapsed:px-0` in `className`. Inside the sidebar, `group-data-collapsed/sidebar:hidden` hides something while only the icons show. The current page has no data attribute, so use `aria-[current=page]:` for it.
+
+| Attribute | On | Meaning |
+| --- | --- | --- |
+| `data-collapsed` | `Sidebar` | Present when only the icons show. |
+| `data-open` | `SidebarMenuSub` | Present when its pages show below it. |
+| `data-closed` | `SidebarMenuSub` | Present when its pages are hidden. Collapsed to icons, it has neither. |
+| `data-popup-open` | `SidebarMenuButton` | Present when its name shows beside the icon. |
+| `data-disabled` | `SidebarTrigger` | Present when the button is disabled. |
+
 ## Keyboard
 
 | Key | What it does |

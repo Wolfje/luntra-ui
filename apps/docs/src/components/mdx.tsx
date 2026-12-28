@@ -34,6 +34,7 @@ export const mdxComponents: MDXComponents = {
   pre: CodeBlock,
   Command,
   Example,
+  DataAttributes: ({ children }) => children,
   Install,
   ThemeFile: ({ children }) => children,
   ThemeScript: () => <CodeBlock>{`<script>\n${themeScript}\n</script>`}</CodeBlock>,

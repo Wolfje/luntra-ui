@@ -205,3 +205,21 @@ test('the drawer closes after picking a page', async () => {
 
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 })
+
+test('has the data attributes that the docs list', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  const nav = screen.getByRole('navigation', { name: 'Main' })
+  const projects = () => screen.getByRole('button', { name: 'Projects' }).closest('li')
+  expect(nav.hasAttribute('data-collapsed')).toBe(false)
+  expect(projects()?.hasAttribute('data-closed')).toBe(true)
+  await user.click(screen.getByRole('button', { name: 'Projects' }))
+  expect(projects()?.hasAttribute('data-open')).toBe(true)
+
+  await user.click(toggle())
+  expect(nav.hasAttribute('data-collapsed')).toBe(true)
+  expect(projects()?.hasAttribute('data-open')).toBe(false)
+  const home = screen.getByRole('link', { name: 'Home' })
+  await user.hover(home)
+  await waitFor(() => expect(home.hasAttribute('data-popup-open')).toBe(true))
+})
