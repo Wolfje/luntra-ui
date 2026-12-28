@@ -13,19 +13,19 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active',
+        default: 'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active',
         secondary: 'border border-line-strong bg-surface text-ink hover:bg-hover',
         ghost: 'text-ink hover:bg-hover',
-        danger: 'bg-danger-fill text-on-primary hover:bg-danger-fill-hover',
+        destructive: 'bg-danger-fill text-on-primary hover:bg-danger-fill-hover',
       },
       size: {
         sm: 'h-8 px-3 max-md:h-11',
-        md: 'h-10 px-4 max-md:h-12',
+        default: 'h-10 px-4 max-md:h-12',
         lg: 'h-12 px-5 text-base max-md:h-14',
         icon: 'size-10 max-md:size-12 aria-busy:[&_svg]:hidden',
       },
     },
-    defaultVariants: { variant: 'primary', size: 'md' },
+    defaultVariants: { variant: 'default', size: 'default' },
   },
 )
 

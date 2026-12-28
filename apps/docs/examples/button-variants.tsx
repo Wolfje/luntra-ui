@@ -6,7 +6,7 @@ export default function ButtonVariants() {
       <Button>Publish</Button>
       <Button variant="secondary">Preview</Button>
       <Button variant="ghost">Cancel</Button>
-      <Button variant="danger">Delete</Button>
+      <Button variant="destructive">Delete</Button>
     </>
   )
 }

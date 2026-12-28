@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Starts an action. Use one primary per view, and secondary or ghost for the rest.
+description: Starts an action. Use one default button per view, and secondary or ghost for the rest.
 ---
 
 <Example name="button-variants" />
@@ -41,8 +41,8 @@ Button also takes every prop of [Base UI's Button](https://base-ui.com/react/com
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `variant` | `primary`, `secondary`, `ghost` or `danger` | `primary` |
-| `size` | `sm`, `md`, `lg` or `icon` | `md` |
+| `variant` | `default`, `secondary`, `ghost` or `destructive` | `default` |
+| `size` | `sm`, `default`, `lg` or `icon` | `default` |
 | `loading` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 | `render` | An element to render instead of `<button>`. Set `nativeButton={false}` with it if that isn't a button | |
