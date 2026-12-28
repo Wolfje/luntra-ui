@@ -6,7 +6,7 @@ export interface Token {
 }
 
 /** The custom properties declared directly in one block of the theme. */
-function declarations(selector: string): Token[] {
+const declarations = (selector: string): Token[] => {
   const start = css.indexOf(`\n${selector} {`)
   if (start < 0) throw new Error(`theme.css has no ${selector} block`)
   const block = css.slice(start, css.indexOf('\n}', start))
@@ -30,6 +30,9 @@ const startingWith = (prefix: string) =>
 /** A detail of one text size, such as its line height. */
 const textDetail = (name: string, detail: string) =>
   shared.find((token) => token.name === `text-${name}--${detail}`)?.value ?? 'normal'
+
+/** The step of a scale with this colour, such as `luntra-600`. */
+export const stepOf = (color: string) => tokens.colours.find(({ value }) => value === color)?.name
 
 export const tokens = {
   roles: light

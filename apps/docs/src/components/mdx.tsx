@@ -7,7 +7,7 @@ import { Command } from './Command'
 import { Example } from './Example'
 import { Install } from './Install'
 import { Cell, HeaderCell, Table } from './Table'
-import { Tokens } from './Tokens'
+import * as tokenParts from './Tokens'
 
 export const mdxComponents: MDXComponents = {
   h2: (props) => <h2 {...props} className="mt-12 scroll-mt-20 text-heading" />,
@@ -38,5 +38,5 @@ export const mdxComponents: MDXComponents = {
   Install,
   ThemeFile: ({ children }) => children,
   ThemeScript: () => <CodeBlock>{`<script>\n${themeScript}\n</script>`}</CodeBlock>,
-  Tokens,
+  ...tokenParts,
 }
