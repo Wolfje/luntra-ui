@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "luntra",
+  "homepage": "https://wolfje.github.io/luntra-ui",
+  "include": ["src/components/Button/registry.json"],
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "Luntra's tokens in light and dark. The values come from theme.css when the registry is built."
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "title": "cn",
+      "description": "Joins class names and knows the names in the Luntra theme.",
+      "files": [{ "path": "src/lib/cn.ts", "type": "registry:lib" }]
+    }
+  ]
+}
