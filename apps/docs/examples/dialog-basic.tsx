@@ -22,7 +22,7 @@ export default function DialogBasic() {
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <DialogClose render={<Button variant="secondary">Keep project</Button>} />
+          <DialogClose render={<Button variant="outline">Keep project</Button>} />
           <DialogClose render={<Button variant="destructive">Delete project</Button>} />
         </DialogFooter>
       </DialogContent>

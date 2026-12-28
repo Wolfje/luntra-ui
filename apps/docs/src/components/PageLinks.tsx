@@ -12,7 +12,7 @@ export function PageLinks({ navigation, url }: { navigation: NavigationGroup[]; 
   return (
     <nav aria-label="More pages" className="mt-16 flex flex-wrap justify-between gap-3">
       {previous && (
-        <Link to={previous.url} className={buttonVariants({ variant: 'secondary' })}>
+        <Link to={previous.url} className={buttonVariants({ variant: 'outline' })}>
           <ArrowLeft aria-hidden="true" />
           <span className="sr-only">Previous page: </span>
           {previous.title}
@@ -21,7 +21,7 @@ export function PageLinks({ navigation, url }: { navigation: NavigationGroup[]; 
       {next && (
         <Link
           to={next.url}
-          className={buttonVariants({ variant: 'secondary', className: 'ml-auto' })}
+          className={buttonVariants({ variant: 'outline', className: 'ml-auto' })}
         >
           <span className="sr-only">Next page: </span>
           {next.title}

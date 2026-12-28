@@ -5,7 +5,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Starts an action. Use one default button per view, and secondary or ghost for the rest.",
+      "description": "Starts an action. Use one default button per view, and outline or ghost for the rest.",
       "files": [{ "path": "Button.tsx", "type": "registry:ui" }]
     }
   ]

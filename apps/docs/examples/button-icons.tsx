@@ -8,7 +8,7 @@ export default function ButtonIcons() {
         <Plus aria-hidden />
         New project
       </Button>
-      <Button variant="secondary" size="icon" aria-label="Edit">
+      <Button variant="outline" size="icon" aria-label="Edit">
         <Pencil aria-hidden />
       </Button>
     </>

@@ -80,7 +80,7 @@ test('renders another element through the render prop', () => {
 
 test('a link styled as a button is still a link', async () => {
   const { container } = render(
-    <a href="/docs" className={buttonVariants({ variant: 'secondary' })}>
+    <a href="/docs" className={buttonVariants({ variant: 'outline' })}>
       Docs
     </a>,
   )

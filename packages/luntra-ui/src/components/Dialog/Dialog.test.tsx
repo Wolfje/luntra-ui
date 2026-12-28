@@ -26,7 +26,7 @@ function DeleteDialog({ onDelete }: { onDelete?: () => void }) {
             <DialogDescription>This removes 14 files for everyone.</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <DialogClose render={<Button variant="secondary">Keep project</Button>} />
+            <DialogClose render={<Button variant="outline">Keep project</Button>} />
             <DialogClose
               render={
                 <Button variant="destructive" onClick={onDelete}>

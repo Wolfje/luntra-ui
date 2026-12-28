@@ -43,7 +43,7 @@ export function Search() {
         aria-keyshortcuts="Control+K Meta+K"
         render={
           <Button
-            variant="secondary"
+            variant="outline"
             className="max-md:border-transparent max-md:bg-transparent max-md:px-3"
           />
         }

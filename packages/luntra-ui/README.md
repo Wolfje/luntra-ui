@@ -30,7 +30,7 @@ import { buttonVariants } from '@wolfje/luntra-ui'
 
 export function DocsLink() {
   return (
-    <a href="/docs" className={buttonVariants({ variant: 'secondary' })}>
+    <a href="/docs" className={buttonVariants({ variant: 'outline' })}>
       Docs
     </a>
   )

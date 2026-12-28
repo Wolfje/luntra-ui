@@ -23,7 +23,7 @@ export default function DialogForm() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="secondary">Rename “{name}”</Button>} />
+      <DialogTrigger render={<Button variant="outline">Rename “{name}”</Button>} />
       <DialogContent>
         <form action={rename}>
           <DialogTitle>Rename project</DialogTitle>

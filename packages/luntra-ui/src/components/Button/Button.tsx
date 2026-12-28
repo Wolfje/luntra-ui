@@ -14,7 +14,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active',
-        secondary: 'border border-line-strong bg-surface text-ink hover:bg-hover',
+        outline: 'border border-line-strong bg-surface text-ink hover:bg-hover',
         ghost: 'text-ink hover:bg-hover',
         destructive: 'bg-danger-fill text-on-primary hover:bg-danger-fill-hover',
       },
