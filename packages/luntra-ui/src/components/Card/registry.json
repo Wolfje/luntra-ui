@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Groups one subject, with a header, content and a footer.",
+      "files": [
+        {
+          "path": "Card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

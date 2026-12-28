@@ -3,21 +3,37 @@
   "name": "luntra",
   "homepage": "https://wolfje.github.io/luntra-ui",
   "include": [
+    "src/components/Alert/registry.json",
     "src/components/AlertDialog/registry.json",
+    "src/components/Badge/registry.json",
+    "src/components/Breadcrumb/registry.json",
     "src/components/Button/registry.json",
+    "src/components/ButtonGroup/registry.json",
+    "src/components/Card/registry.json",
     "src/components/Collapsible/registry.json",
+    "src/components/ContextMenu/registry.json",
     "src/components/CopyButton/registry.json",
     "src/components/Dialog/registry.json",
+    "src/components/DropdownMenu/registry.json",
     "src/components/Field/registry.json",
     "src/components/Input/registry.json",
     "src/components/Kbd/registry.json",
     "src/components/Label/registry.json",
+    "src/components/Link/registry.json",
+    "src/components/Menubar/registry.json",
+    "src/components/NavigationMenu/registry.json",
+    "src/components/Pagination/registry.json",
     "src/components/Popover/registry.json",
+    "src/components/ScrollArea/registry.json",
+    "src/components/SegmentedControl/registry.json",
     "src/components/Separator/registry.json",
     "src/components/Sheet/registry.json",
     "src/components/Sidebar/registry.json",
     "src/components/Spinner/registry.json",
+    "src/components/Table/registry.json",
     "src/components/Tabs/registry.json",
+    "src/components/Toggle/registry.json",
+    "src/components/ToggleGroup/registry.json",
     "src/components/Toolbar/registry.json",
     "src/components/Tooltip/registry.json"
   ],
@@ -36,6 +52,18 @@
       "files": [
         {
           "path": "src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-small-screen",
+      "type": "registry:lib",
+      "title": "useSmallScreen",
+      "description": "Tells whether the screen is small, for what CSS can't do.",
+      "files": [
+        {
+          "path": "src/lib/use-small-screen.ts",
           "type": "registry:lib"
         }
       ]

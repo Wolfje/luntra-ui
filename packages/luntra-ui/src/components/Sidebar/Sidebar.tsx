@@ -15,30 +15,14 @@ import {
   useId,
   useMemo,
   useState,
-  useSyncExternalStore,
 } from 'react'
 import { cn } from '../../lib/cn.js'
+import { useSmallScreen } from '../../lib/use-small-screen.js'
 import { Button, type ButtonProps } from '../Button/Button.js'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../Collapsible/Collapsible.js'
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../Popover/Popover.js'
 import { Sheet, SheetClose, SheetContent } from '../Sheet/Sheet.js'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../Tooltip/Tooltip.js'
-
-/** Tailwind's `max-md`, where the sidebar is a drawer. */
-const smallScreen = '(width < 48rem)'
-
-const watchScreen = (onChange: () => void) => {
-  const query = window.matchMedia(smallScreen)
-  query.addEventListener('change', onChange)
-  return () => query.removeEventListener('change', onChange)
-}
-
-const useIsSmallScreen = () =>
-  useSyncExternalStore(
-    watchScreen,
-    () => window.matchMedia(smallScreen).matches,
-    () => false,
-  )
 
 interface SidebarState {
   /** Whether the names show beside the icons. Small screens use the drawer instead. */
@@ -82,7 +66,7 @@ export const SidebarProvider = ({
 }: SidebarProviderProps) => {
   const [ownOpen, setOwnOpen] = useState(defaultOpen)
   const [drawerOpen, setOpenMobile] = useState(false)
-  const isMobile = useIsSmallScreen()
+  const isMobile = useSmallScreen()
   const sidebarId = useId()
   const open = controlledOpen ?? ownOpen
   const openMobile = isMobile && drawerOpen

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stays on the page, next to what it is about.",
+      "files": [
+        {
+          "path": "Alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

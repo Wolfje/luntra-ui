@@ -4,6 +4,7 @@ import { House, Inbox } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { axe } from '../../../test/axe'
+import { screenIs } from '../../../test/screen'
 import {
   Sidebar,
   SidebarContent,
@@ -69,15 +70,6 @@ const App = (props: ComponentProps<typeof SidebarProvider>) => (
     </SidebarInset>
   </SidebarProvider>
 )
-
-const screenIs = (size: 'small' | 'large') => {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: size === 'small' && query === '(width < 48rem)',
-    media: query,
-    addEventListener() {},
-    removeEventListener() {},
-  }))
-}
 
 beforeEach(() => screenIs('large'))
 

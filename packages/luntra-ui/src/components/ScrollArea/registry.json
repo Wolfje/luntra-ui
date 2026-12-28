@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "A box that scrolls, with the same thin bars in every browser.",
+      "files": [
+        {
+          "path": "ScrollArea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

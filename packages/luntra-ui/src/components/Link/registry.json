@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A link to another page or site.",
+      "files": [
+        {
+          "path": "Link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

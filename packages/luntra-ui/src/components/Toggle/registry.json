@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays on or off.",
+      "files": [
+        {
+          "path": "Toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

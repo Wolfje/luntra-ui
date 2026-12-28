@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "The pages of a long list.",
+      "files": [
+        {
+          "path": "Pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

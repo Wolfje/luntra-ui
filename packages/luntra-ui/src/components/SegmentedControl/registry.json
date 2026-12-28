@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl",
+      "description": "Switches between two to four views of the same content.",
+      "files": [
+        {
+          "path": "SegmentedControl.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
