@@ -1,4 +1,4 @@
-import type { Folder, Node } from 'fumadocs-core/page-tree'
+import type { Node } from 'fumadocs-core/page-tree'
 import { source } from './source'
 
 export interface NavigationPage {
@@ -19,12 +19,17 @@ const pagesOf = (nodes: Node[]): NavigationPage[] =>
     return []
   })
 
-/** The docs pages in groups: the loose pages first, then one group for each folder. */
+/** The docs pages in groups: one for each folder, and the guides, which are the loose pages between them. */
 export const getNavigation = (): NavigationGroup[] => {
-  const { children } = source.getPageTree()
-  const folders = children.filter((node): node is Folder => node.type === 'folder')
-  return [
-    { title: 'Get started', pages: pagesOf(children.filter((node) => node.type === 'page')) },
-    ...folders.map((folder) => ({ title: String(folder.name), pages: pagesOf([folder]) })),
-  ].filter((group) => group.pages.length > 0)
+  const groups: NavigationGroup[] = []
+  for (const node of source.getPageTree().children) {
+    if (node.type === 'folder') {
+      groups.push({ title: String(node.name), pages: pagesOf([node]) })
+      continue
+    }
+    const last = groups.at(-1)
+    if (last?.title === 'Guides') last.pages.push(...pagesOf([node]))
+    else groups.push({ title: 'Guides', pages: pagesOf([node]) })
+  }
+  return groups.filter((group) => group.pages.length > 0)
 }

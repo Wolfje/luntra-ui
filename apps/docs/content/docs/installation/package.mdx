@@ -1,0 +1,50 @@
+---
+title: Install the package
+description: Add every component from npm, and get fixes by updating.
+---
+
+You need an app with React 19 and Tailwind CSS v4. If you have none yet, make one with Vite and follow [Tailwind's steps for Vite](https://tailwindcss.com/docs/installation/using-vite). Not sure if this is the way for you? [Compare the two](/docs/installation).
+
+## 1. Install it
+
+<Command action="add">luntra-ui</Command>
+
+## 2. Import the theme after Tailwind
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "luntra-ui/theme.css";
+```
+
+## 3. Set up the page
+
+<include>../../shared/page.mdx</include>
+
+## 4. Use it
+
+```tsx title="src/App.tsx"
+import { Button } from 'luntra-ui'
+
+export default function App() {
+  return <Button>Save</Button>
+}
+```
+
+To change how one looks, give it Tailwind classes with `className`. They win from its own.
+
+## Components with their own import
+
+A few components are built on a larger library. They have an import path of their own, and you install that library only if you use them.
+
+| Import | Components | Also install |
+| --- | --- | --- |
+| `luntra-ui/chart` | [Chart](/docs/components/chart) | `recharts` |
+| `luntra-ui/data-table` | [DataTable](/docs/components/data-table) | `@tanstack/react-table` |
+| `luntra-ui/date-picker` | [Calendar](/docs/components/calendar) and [DatePicker](/docs/components/date-picker) | `react-day-picker` |
+| `luntra-ui/markdown` | [Markdown](/docs/components/markdown) and [MarkdownEditor](/docs/components/markdown-editor) | `react-markdown` and `remark-gfm` |
+
+The Package option on a component's page has the command and the import for it.
+
+## Get a newer version
+
+Update `luntra-ui` as you do your other packages. The [changelog](/docs/changelog) says what is new, and what to do when something changes.

@@ -5,6 +5,13 @@ import { Command } from './Command'
 
 const options = ['command', 'manual', 'package'] as const
 
+/** The page that sets an app up for each option. */
+const setup = {
+  command: 'installation/registry',
+  manual: 'installation/registry#copy-the-files-by-hand',
+  package: 'installation/package',
+}
+
 interface InstallProps {
   /** The component's name in the registry. The MDX build fills in the rest from there. */
   name: string
@@ -30,7 +37,7 @@ export const Install = ({
     <>
       <p className="mt-4">
         For your first component,{' '}
-        <Link href={`${import.meta.env.BASE_URL}docs/installation#${option}`}>set up your app</Link>{' '}
+        <Link href={`${import.meta.env.BASE_URL}docs/${setup[option]}`}>set up your app</Link>{' '}
         before you add it.
       </p>
       <Tabs value={option} onValueChange={setOption} className="mt-4">

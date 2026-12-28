@@ -76,10 +76,14 @@ const Home = () => {
             </h2>
             <p className="mt-2 text-body text-ink-muted">
               This copies Button and the theme into a project with Tailwind CSS v4.{' '}
-              <TextLink render={<Link to="/docs/$" params={{ _splat: 'installation' }} />}>
-                Installation
+              <TextLink render={<Link to="/docs/$" params={{ _splat: 'installation/registry' }} />}>
+                The registry page
               </TextLink>{' '}
-              has every step.
+              has every step, and there is a{' '}
+              <TextLink render={<Link to="/docs/$" params={{ _splat: 'installation/package' }} />}>
+                package
+              </TextLink>{' '}
+              too.
             </p>
             <Command action="run">
               shadcn@latest add https://wolfje.github.io/luntra-ui/r/button.json
