@@ -1,4 +1,5 @@
 import type { Item, Node } from 'fumadocs-core/page-tree'
+import { sentenceCase } from './sentence-case'
 import { source } from './source'
 
 export interface NavigationPage {
@@ -13,7 +14,11 @@ export interface NavigationGroup {
   pages: NavigationPage[]
 }
 
-const pageOf = (node: Item) => ({ title: String(node.name), url: node.url })
+/** Component pages are named as in code, which is hard to read in a list. */
+const pageOf = ({ name, url }: Item): NavigationPage => {
+  const title = String(name)
+  return { title: url.startsWith('/docs/components/') ? sentenceCase(title) : title, url }
+}
 
 /** A folder inside a group is one page, with the others of the folder below it. */
 const pagesOf = (nodes: Node[]): NavigationPage[] =>
@@ -30,7 +35,10 @@ export const getNavigation = (): NavigationGroup[] => {
   for (const node of source.getPageTree().children) {
     if (node.type === 'folder') {
       const index = node.index ? [pageOf(node.index)] : []
-      groups.push({ title: String(node.name), pages: [...index, ...pagesOf(node.children)] })
+      const pages = pagesOf(node.children)
+      // The files sort `alert-dialog` before `alert`.
+      if (node.name === 'Components') pages.sort((a, b) => a.title.localeCompare(b.title, 'en'))
+      groups.push({ title: String(node.name), pages: [...index, ...pages] })
       continue
     }
     const last = groups.at(-1)
