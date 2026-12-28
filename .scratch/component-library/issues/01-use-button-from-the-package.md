@@ -18,7 +18,7 @@
 
 2026-12-28: Built. Notes for later tickets:
 
-- Variants are `primary`, `secondary`, `ghost` and `danger`, and sizes are `sm`, `md`, `lg` and `icon`, as in the design.
+- Variants are `default`, `secondary`, `ghost` and `destructive`, and sizes are `sm`, `default`, `lg` and `icon`, with shadcn's names. They were `primary`, `danger` and `md` at first.
 - For a link that looks like a button, use `buttonVariants` on the link. Base UI gives a link rendered through Button the role of a button.
 - Ticket 02: each new text size, radius or easing name in the theme must also be listed in `cn`, or the class merging can drop it.
 - Ticket 03: an app's own shadcn `cn` doesn't know those names, so the registry item has to deal with that.
