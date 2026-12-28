@@ -4,6 +4,7 @@
   "homepage": "https://wolfje.github.io/luntra-ui",
   "include": [
     "src/components/Button/registry.json",
+    "src/components/Dialog/registry.json",
     "src/components/Field/registry.json",
     "src/components/Input/registry.json",
     "src/components/Tabs/registry.json"

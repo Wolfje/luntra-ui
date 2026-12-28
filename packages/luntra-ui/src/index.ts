@@ -1,5 +1,23 @@
 export { Button, type ButtonProps, buttonVariants } from './components/Button/Button.js'
 export {
+  Dialog,
+  DialogClose,
+  type DialogCloseProps,
+  DialogContent,
+  type DialogContentProps,
+  DialogDescription,
+  type DialogDescriptionProps,
+  DialogFooter,
+  type DialogFooterProps,
+  DialogHeader,
+  type DialogHeaderProps,
+  type DialogProps,
+  DialogTitle,
+  type DialogTitleProps,
+  DialogTrigger,
+  type DialogTriggerProps,
+} from './components/Dialog/Dialog.js'
+export {
   Field,
   FieldContent,
   type FieldContentProps,
