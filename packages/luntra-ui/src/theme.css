@@ -1,0 +1,43 @@
+/* Luntra UI theme for Tailwind CSS v4. Import it after "tailwindcss". */
+
+/* Lets the app's Tailwind find the class names used inside the package. */
+@source ".";
+
+@theme {
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.25rem;
+  --text-ui--font-weight: 500;
+
+  --radius-control: 0.5rem;
+
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: light;
+  --primary: #2257cb;
+  --primary-hover: #1846ab;
+  --primary-active: #133787;
+  --on-primary: #ffffff;
+  --focus: #3f75e9;
+  --surface: #ffffff;
+  --hover: #eff1f6;
+  --line-strong: #717989;
+  --ink: #0f1623;
+  --danger-fill: #be222a;
+  --danger-fill-hover: #9c1a20;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-on-primary: var(--on-primary);
+  --color-focus: var(--focus);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-danger-fill: var(--danger-fill);
+  --color-danger-fill-hover: var(--danger-fill-hover);
+}
