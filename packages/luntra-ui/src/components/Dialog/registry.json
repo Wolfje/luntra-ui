@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Asks for a decision above the page. The title names it, and the button repeats the verb.",
+      "files": [
+        {
+          "path": "Dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

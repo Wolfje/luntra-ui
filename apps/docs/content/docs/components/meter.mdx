@@ -1,0 +1,45 @@
+---
+title: Meter
+description: How full something is.
+---
+
+<Example name="meter-basic" />
+
+## Install
+
+<Install name="meter" />
+
+## Examples
+
+### Variants
+
+Colour alone says nothing to some people, so write next to it what is wrong and what to do.
+
+<Example name="meter-variants" />
+
+### Meter or Progress
+
+Use a Meter for an amount that goes up and down, such as storage or seats. For a task that moves towards its end, such as an upload, use [Progress](/docs/components/progress).
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Meter](https://base-ui.com/react/components/meter).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Meter` | The bar | `value`, `min`, `max`, `valueText`, `format`, `variant`: `default`, `success`, `warning` or `destructive` |
+| `MeterLabel` | What it measures |  |
+| `MeterValue` | The value | A function that writes it |
+
+### Data attributes
+
+This component has none. Style it with `variant` and `className`.
+
+## Keyboard
+
+People can't change it, so it takes no focus. For a value that people set, use a [Slider](/docs/components/slider).
+
+## Accessibility
+
+- It needs a `MeterLabel`, or an `aria-label`.
+- `valueText` says the amount in words, such as “12.8 of 20 GB”. Without it, people see and hear a percentage.

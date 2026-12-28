@@ -1,0 +1,88 @@
+---
+title: DatePicker
+description: A field that opens a calendar, for a day, a range, or a day with a time.
+---
+
+<Example name="date-picker-basic" />
+
+## Install
+
+<Install name="date-picker" />
+
+## Examples
+
+### A range, with shortcuts
+
+A preset picks a value at once. Its `value` can be a function, for one that depends on today.
+
+<Example name="date-picker-range" />
+
+### A day with a time
+
+People type the time, such as `930` or `2:30 pm`, or step it by 15 minutes with the arrow keys. The value is text such as `2026-12-29T09:30`.
+
+<Example name="date-picker-time" />
+
+### In a form
+
+A range is sent as `2026-12-22/2026-12-30`.
+
+<Example name="date-picker-form" />
+
+### Days are text
+
+A day is text such as `2026-12-28`, without a time or a time zone. What someone picks is what your app gets, wherever they are. Two days compare as text too: `'2026-12-08' < '2026-12-28'`.
+
+Read a day with `getUTC…`, because `new Date('2026-12-28')` is midnight in UTC:
+
+```ts
+const weekday = new Date('2026-12-28').getUTCDay() // 1, Monday
+```
+
+When you need one moment for everyone, such as the start of a call, add the time zone yourself. The `Temporal` API does that:
+
+```ts
+Temporal.PlainDateTime.from('2026-12-29T09:30').toZonedDateTime('Europe/Amsterdam')
+```
+
+## Parts and props
+
+It is built on [React DayPicker](https://daypicker.dev).
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `mode` | `single`, `range` or `datetime` | `single` | What people pick |
+| `value`, `defaultValue` | `string`, `{ from, to }` or `null` |  | The value |
+| `onValueChange` | `(value) => void` |  | Runs when it changes, with `null` when someone empties it |
+| `placeholder` | `string` | `Choose a date` | Shown while nothing is picked |
+| `presets` | `{ label, value }[]` |  | Buttons that pick a value at once |
+| `showClear` | `boolean` | `false` | Adds a button that empties the field |
+| `defaultTime` | `string` | `09:00` | For `datetime`, the time until someone sets another |
+| `name`, `required`, `disabled` |  |  | As on an input. A Field sets the first and the last too |
+| `labels` |  |  | `time`, `clear`, `done`, `previousMonth` and `nextMonth` in another language |
+
+It also takes `min`, `max`, `isDayDisabled`, `numberOfMonths`, `defaultMonth` and `locale` of [Calendar](/docs/components/calendar).
+
+### Data attributes
+
+DatePicker has no data attributes of its own.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Enter or Space | On the field, opens the calendar at the chosen day |
+| Arrow keys | Move by a day or a week |
+| Home, End | Go to the start or the end of the week |
+| Page up, Page down | Go to the month before or after |
+| Shift and Page up or down | Go to the year before or after |
+| Enter or Space | On a day, picks it |
+| Arrow up, Arrow down | In the time field, add or take 15 minutes |
+| Escape | Closes the calendar |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label, help text and error are linked to it. On its own, give it an `aria-label`.
+- The first day of the week, the names and the clock follow the language of the page, from `<html lang>`. Set `locale` for another one, such as `en-GB`.
+- On small screens it opens as a sheet from the bottom.
+- For a birthday, three plain fields are faster than a calendar.

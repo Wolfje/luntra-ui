@@ -1,0 +1,49 @@
+---
+title: Textarea
+description: Several lines of text.
+---
+
+<Example name="textarea-basic" />
+
+## Install
+
+<Install name="textarea" />
+
+## Examples
+
+### Grows with its text
+
+With `autoGrow`, the field gets taller as people type. A `max-h-*` class sets where it starts to scroll. Browsers that can't do this yet keep the height, and people can still drag it.
+
+<Example name="textarea-grow" />
+
+### Error and disabled
+
+<Example name="textarea-error" />
+
+## Parts and props
+
+Textarea takes every prop of a `<textarea>`, and these:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `autoGrow` | `boolean` | `false` | Makes the field taller as people type |
+| `rows` | `number` | `3` | How many lines it starts with |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Textarea" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the field, and out of it |
+| Enter | Starts a new line |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label, help text and error are linked to it. On its own, give it a [Label](/docs/components/label) or an `aria-label`.
+- Say what you expect in the help text, not in the `placeholder`. A placeholder goes away once people type.

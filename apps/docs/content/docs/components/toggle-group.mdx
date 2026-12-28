@@ -1,0 +1,62 @@
+---
+title: ToggleGroup
+description: Toggles that belong together.
+---
+
+<Example name="toggle-group-basic" />
+
+## Install
+
+<Install name="toggle-group" />
+
+## Examples
+
+### One at most
+
+Without `multiple`, turning one on turns the others off. Pressing it again turns it off. If one must always be chosen, use a [SegmentedControl](/docs/components/segmented-control).
+
+<Example name="toggle-group-single" />
+
+### Text, with some disabled
+
+<Example name="toggle-group-text" />
+
+### Vertical
+
+<Example name="toggle-group-vertical" />
+
+### With space between
+
+Toggles without an outline have space between them. Change that with `joined`.
+
+<Example name="toggle-group-spaced" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Toggle Group](https://base-ui.com/react/components/toggle-group).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `ToggleGroup` | Holds the toggles | `multiple`, `value` with `onValueChange` or `defaultValue`, `variant`, `size`, `joined`, `orientation` |
+| `ToggleGroupItem` | One toggle. It takes its look from the group | `value`, `disabled`, `aria-label` |
+
+`value` is always a list, also without `multiple`.
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="ToggleGroup" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus into the group, and out of it |
+| Arrow keys | Move between the toggles: left and right, or up and down in a vertical group |
+| Enter or Space | Turns the toggle on or off |
+
+## Accessibility
+
+- Name the group with `aria-label`.
+- A toggle with only an icon, or a single letter, needs its own `aria-label`.

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "ToggleGroup",
+      "description": "Toggles that belong together.",
+      "files": [
+        {
+          "path": "ToggleGroup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+---
+title: Toast
+description: A short message that confirms an action and leaves after five seconds.
+---
+
+<Example name="toast-basic" />
+
+## Install
+
+<Install name="toast" />
+
+## Examples
+
+### Set up once
+
+Put one `Toaster` in your app, near the root. After that, `toast()` works from anywhere, also outside components.
+
+```tsx
+<App />
+<Toaster />
+```
+
+### Variants
+
+A title alone is enough for most messages.
+
+<Example name="toast-variants" />
+
+### Work that takes a while
+
+`toast.promise` shows one toast that follows the work until it is done or has failed.
+
+<Example name="toast-promise" />
+
+### Change or close one
+
+```tsx
+const id = toast({ title: 'Sending', timeout: 0 })
+
+toast.update(id, { title: 'Sent', timeout: 5000 })
+toast.close(id)
+```
+
+Without an id, `toast.close()` closes them all.
+
+## Parts and props
+
+`toast` takes a text, or an object with these:
+
+| Option | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` |  | What happened, in a few words |
+| `description` | `ReactNode` |  | What it means, or what to do |
+| `variant` | `default`, `info`, `success`, `warning` or `destructive` | `default` | Adds an icon in the status colour |
+| `action` | `{ label, onClick }` |  | One button, such as Undo. Pressing it also closes the toast |
+| `timeout` | `number` | `5000` | Milliseconds until it leaves. `0` keeps it until someone closes it |
+| `priority` | `low` or `high` | `low` | `high` makes screen readers stop what they are saying |
+| `onClose` | `() => void` |  | Runs when it closes, for any reason |
+
+`Toaster` takes the props of [Base UI's Toast.Viewport](https://base-ui.com/react/components/toast), and these:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `limit` | `number` | `3` | How many show at once. Older ones wait behind them |
+| `timeout` | `number` | `5000` | The timeout of toasts that don't set their own |
+| `closeLabel` | `string` | `Dismiss` | The name of the close button for screen readers |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Toast" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| F6 | Moves to the toasts. Again, moves back to where you were |
+| Tab | Moves through the toasts and their buttons |
+| Escape | Closes the toast you are on |
+
+## Accessibility
+
+- Screen readers read a toast out when it appears, without moving focus.
+- It waits while someone points at it or has moved into it, and while the window is in the background.
+- People can swipe it away, to the right or down.
+- An action in a toast is gone after a few seconds. Offer the same action somewhere else too, or set `timeout` to `0`.
+- For a message that has to stay, use an [Alert](/docs/components/alert). For something people must answer, use an [AlertDialog](/docs/components/alert-dialog).

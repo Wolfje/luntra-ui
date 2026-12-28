@@ -1,0 +1,45 @@
+---
+title: Card
+description: Groups one subject, with a header, content and a footer.
+---
+
+<Example name="card-basic" />
+
+## Install
+
+<Install name="card" />
+
+## Examples
+
+### With a form
+
+Set the `level` of the title to the one that fits the page around the card. It doesn't change the look.
+
+<Example name="card-form" />
+
+## Parts and props
+
+Every part also takes the props of the element it renders.
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Card` | The box |  |
+| `CardHeader` | Holds the title, description and action |  |
+| `CardTitle` | Names the card | `level`: 1 to 6, 3 by default |
+| `CardDescription` | Says more about the subject |  |
+| `CardAction` | A badge or button in the corner |  |
+| `CardContent` | The content |  |
+| `CardFooter` | Details on the left, buttons on the right |  |
+
+### Data attributes
+
+Card has no data attributes.
+
+## Keyboard
+
+A card does nothing itself. Its links and buttons work as usual.
+
+## Accessibility
+
+- Don't skip heading levels: a card in a section with an `<h2>` has a title of level 3.
+- Don't make the whole card a link. Put a link or a button in it, so that screen readers hear a short name.

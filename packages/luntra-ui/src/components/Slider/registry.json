@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a rough value in a range.",
+      "files": [
+        {
+          "path": "Slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

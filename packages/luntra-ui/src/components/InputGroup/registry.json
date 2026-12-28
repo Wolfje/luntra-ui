@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "InputGroup",
+      "description": "Puts icons, short text and small buttons inside a field.",
+      "files": [
+        {
+          "path": "InputGroup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

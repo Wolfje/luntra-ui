@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key on the keyboard, alone or as part of a shortcut.",
+      "files": [
+        {
+          "path": "Kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

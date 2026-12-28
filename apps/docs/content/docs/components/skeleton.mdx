@@ -1,0 +1,42 @@
+---
+title: Skeleton
+description: Holds the place of content that is loading, so that nothing jumps when it comes.
+---
+
+<Example name="skeleton-basic" />
+
+## Install
+
+<Install name="skeleton" />
+
+## Examples
+
+### A card
+
+Copy the real layout, and leave out the details.
+
+<Example name="skeleton-card" />
+
+### Say that it is loading
+
+Screen readers skip a Skeleton. Put `aria-busy` on the part that loads, and say what is happening in an element with `role="status"` that is always there.
+
+<Example name="skeleton-loading" />
+
+## Parts and props
+
+Skeleton takes every prop of a `<div>`. Set its size and shape with `className`, such as `h-4 w-3/5` or `size-10 rounded-full`.
+
+### Data attributes
+
+This component has none.
+
+## Keyboard
+
+It takes no focus.
+
+## Accessibility
+
+- Screen readers skip it. Say that the content is loading, as in the example above.
+- It stands still for people who prefer less motion.
+- For a short wait, or when you don't know the shape of what comes, use a [Spinner](/docs/components/spinner).

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "ButtonGroup",
+      "description": "Joins buttons, menus, inputs and short text into one control.",
+      "files": [
+        {
+          "path": "ButtonGroup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

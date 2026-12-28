@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Names a control that only has an icon, and can show its shortcut.",
+      "files": [
+        {
+          "path": "Tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

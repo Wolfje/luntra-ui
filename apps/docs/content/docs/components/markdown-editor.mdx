@@ -1,0 +1,53 @@
+---
+title: MarkdownEditor
+description: Writes Markdown with formatting buttons and a preview.
+---
+
+<Example name="markdown-editor-basic" />
+
+## Install
+
+<Install name="markdown-editor" />
+
+## Examples
+
+### Choose the buttons
+
+`tools` is a list of groups. Leave out what people don't need.
+
+<Example name="markdown-editor-tools" />
+
+## Parts and props
+
+MarkdownEditor takes every prop of a `<textarea>`, and these:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `value`, `defaultValue` | `string` | The text |
+| `onValueChange` | `(value) => void` | Runs when the text changes |
+| `view`, `defaultView`, `onViewChange` | `write`, `split` or `preview` | What shows. `split` by default, and on small screens one side at a time |
+| `tools` | `MarkdownTool[][]` | The buttons in groups: `heading-1`, `heading-2`, `heading-3`, `bold`, `italic`, `strikethrough`, `code`, `bulleted-list`, `numbered-list`, `task-list`, `quote`, `link` and `code-block` |
+| `height` | `number` | The height of the text and the preview in pixels. `420` by default |
+| `markdownProps` | `MarkdownProps` | Props for the preview, such as the `components` of your own [Markdown](/docs/components/markdown) |
+| `labels` | `Partial<MarkdownEditorLabels>` | Its words in another language |
+
+### Data attributes
+
+The block of the preview that has the cursor has `data-current`.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Ctrl B, Ctrl I, Ctrl K | Bold, italic and a link. On a Mac with Command |
+| Enter | In a list or quote, starts the next item. On an empty item, ends the list |
+| Ctrl Z | Undoes the last change, one by a button too |
+| Tab | Leaves the text. It doesn't indent, so that nobody gets stuck |
+| Arrow left, Arrow right | Move between the buttons, and between the views |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label, help text and error are linked to the text. On its own, give it an `aria-label`.
+- A button that is on shows the format at the cursor, and says so to screen readers. Pressing it again removes the format.
+- In split view both sides scroll together. A press on a block in the preview goes to its line in the text. With the keyboard, the text itself is faster.
+- For one or two lines without formatting, use a [Textarea](/docs/components/textarea).

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "CopyButton",
+      "description": "Copies a link, a key or a piece of code, and says that it did.",
+      "files": [
+        {
+          "path": "CopyButton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

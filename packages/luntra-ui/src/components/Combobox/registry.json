@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Finds an option by typing, for one choice or several.",
+      "files": [
+        {
+          "path": "Combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

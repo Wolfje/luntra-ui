@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!.scratch", "!**/*.md", "!**/routeTree.gen.ts"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "javascript": {
+    "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" }
+  },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "plugins": ["./biome/arrow-functions.grit"],
+  "linter": { "enabled": true }
+}

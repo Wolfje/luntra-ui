@@ -1,0 +1,46 @@
+---
+title: StatTile
+description: One number, with its change and recent trend.
+---
+
+<Example name="stat-tile-basic" />
+
+## Install
+
+<Install name="stat-tile" />
+
+## Examples
+
+### What is good news
+
+More visitors is good, more errors is not. `goodWhen` says which way is good, and that sets the colour.
+
+<Example name="stat-tile-good" />
+
+## Parts and props
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `label` | `ReactNode` | What the number is about |
+| `value` | `number` or `string` | The number. Text shows as it is |
+| `format` | `(value) => string` | Writes the number, such as an amount of money |
+| `change` | `number` | How much it changed. `0.019` shows as 1.9%, and a negative number as a decrease |
+| `formatChange` | `(change) => string` | Writes the change without its sign, for one that is not a percentage |
+| `period` | `ReactNode` | What it changed from, such as `since November` |
+| `goodWhen` | `up` or `down` | Which way is good news. `up` by default |
+| `trend` | `number[]` | The last values, oldest first, for the small line |
+| `labels` | `{ up, down, same }` | The words for the arrow, for screen readers |
+
+### Data attributes
+
+StatTile has no data attributes.
+
+## Keyboard
+
+StatTile has nothing to press, so it has no keys.
+
+## Accessibility
+
+- The change has an arrow as well as a colour, and screen readers hear “Up 1.9%”.
+- Screen readers skip the small line, because the number and the change say what matters. When people need the values themselves, use a [Chart](/docs/components/chart).
+- Compare with something people know, such as the month before. A change without a `period` says little.

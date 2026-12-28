@@ -1,0 +1,215 @@
+---
+title: Tokens
+description: The colours, type, sizes and shapes behind every component, and when to use each. The values come from the theme itself.
+---
+
+Every token is a Tailwind class. Components use role names such as `bg-primary`, never a number from a scale. The role picks the right step for light and dark by itself.
+
+## Brand
+
+The brand is one blue: a darker step in dark mode, and a lighter one in light mode.
+
+<BrandColours />
+
+### Luntra blue
+
+The scale behind the brand, links and focus. Its classes look like `bg-luntra-600`.
+
+<Scale name="luntra" />
+
+### Moon grey
+
+The scale behind text, lines and backgrounds, as in `bg-moon-100`.
+
+<Scale name="moon" />
+
+The scales are the same in light and dark. Roles take their values from them, so use a role wherever one fits.
+
+<Note>
+
+### Dark blue needs help on a dark page
+
+A dark blue button hardly stands out from a near-black page. Its white label keeps it clear, but links, ticked boxes and focus rings would disappear. Those use the lighter `primary-ink`, `primary-edge` and `focus` instead, so the brand can stay dark.
+
+</Note>
+
+## Colour roles
+
+A role works with every Tailwind colour class, such as `bg-primary`, `text-primary-ink` or `border-line`.
+
+### Brand and primary
+
+Blue means that you can act on something. Use it for actions and links, never to decorate a heading or a number.
+
+<Roles>
+<Role name="brand">The logo, app header and marketing blocks</Role>
+<Role name="on-brand">Text and icons on brand</Role>
+<Role name="primary">The main action and selected controls. Use one main action per view</Role>
+<Role name="primary-hover">Hover on primary</Role>
+<Role name="primary-active">Pressed primary</Role>
+<Role name="on-primary">Text and icons on primary</Role>
+<Role name="primary-subtle">Selected rows and info backgrounds</Role>
+<Role name="primary-ink">Links and blue text</Role>
+<Role name="primary-edge">Border of a ticked or selected control</Role>
+<Role name="focus">Focus ring</Role>
+</Roles>
+
+### Surfaces and lines
+
+Layers get lighter in dark mode as they rise: canvas, then surface, then overlay. In light mode, shadows and lines set them apart.
+
+<Roles>
+<Role name="canvas">Page background</Role>
+<Role name="sunken">Table headers, tracks and other areas below the page</Role>
+<Role name="surface">Cards and inputs</Role>
+<Role name="overlay">Menus, dialogs and toasts</Role>
+<Role name="scrim">See-through layer behind a dialog or drawer. Always add `backdrop-blur-scrim`</Role>
+<Role name="hover">Hover on quiet controls</Role>
+<Role name="line">Dividers and card edges</Role>
+<Role name="line-strong">Borders of inputs and other controls</Role>
+</Roles>
+
+### Text
+
+<Roles>
+<Role name="ink">Headings and body text</Role>
+<Role name="ink-muted">Supporting text and placeholders</Role>
+<Role name="ink-inverse">Text on an ink background, such as a tooltip</Role>
+</Roles>
+
+### Status
+
+Never rely on colour alone. Pair each status colour with a word or an icon.
+
+<Roles>
+<Role name="success">Success text and icons</Role>
+<Role name="success-subtle">Background of a success message</Role>
+<Role name="warning">Warning text and icons</Role>
+<Role name="warning-subtle">Background of a warning</Role>
+<Role name="danger">Error text, icons and borders</Role>
+<Role name="danger-subtle">Background of an error</Role>
+<Role name="danger-fill">Button that deletes something, with on-primary text</Role>
+<Role name="danger-fill-hover">Hover on that button</Role>
+</Roles>
+
+### Sidebar
+
+The sidebar has its own background, a step away from the page, so it needs its own text and lines.
+
+<Roles>
+<Role name="sidebar">Sidebar background</Role>
+<Role name="sidebar-ink">Names and icons in the sidebar</Role>
+<Role name="sidebar-hover">Hover on a sidebar item</Role>
+<Role name="sidebar-active">The page you are on</Role>
+<Role name="sidebar-on-active">Text and icon of the page you are on</Role>
+<Role name="sidebar-line">Edge and dividers of the sidebar</Role>
+</Roles>
+
+### Charts
+
+Use them in this order, so that every chart starts with the same colour.
+
+<Roles>
+<Role name="chart-1">First series, and charts with one series</Role>
+<Role name="chart-2">Second series</Role>
+<Role name="chart-3">Third series</Role>
+<Role name="chart-4">Fourth series</Role>
+<Role name="chart-5">Fifth series. Group anything more as Other</Role>
+</Roles>
+
+## Contrast
+
+Text needs a contrast of 4.5 to 1. Borders, selected controls, focus rings and chart colours need 3 to 1. A test checks every pair below in light and dark.
+
+<Contrast />
+
+## Type
+
+Instrument Sans is for the interface and JetBrains Mono for code. Both are free, and [Installation](/docs/installation) explains how to load them.
+
+<Samples>
+<Font name="sans">Everything people read or press</Font>
+<Font name="mono">Code, keys and fixed-width values</Font>
+</Samples>
+
+### Text styles
+
+One class sets the size, line height, weight and letter spacing.
+
+<Samples>
+<TextStyle name="display">Page and marketing titles</TextStyle>
+<TextStyle name="title">Screen titles</TextStyle>
+<TextStyle name="heading">Cards, dialogs and sections</TextStyle>
+<TextStyle name="body">Reading text</TextStyle>
+<TextStyle name="ui">Buttons, inputs, tables and menus</TextStyle>
+<TextStyle name="caption">Help text, badges and times</TextStyle>
+</Samples>
+
+## Space and shape
+
+### Spacing
+
+Spacing keeps Tailwind's steps of 4 pixels, limited to these eight. They are classes such as `gap-2` and `p-5`.
+
+<Samples>
+<Space step={1}>Icon to label</Space>
+<Space step={2}>Inside controls</Space>
+<Space step={3}>Between buttons</Space>
+<Space step={4}>Padding of an alert</Space>
+<Space step={5}>Padding of a card, and gaps in a form</Space>
+<Space step={6}>Padding of a dialog</Space>
+<Space step={8}>Between groups</Space>
+<Space step={12}>Between sections</Space>
+</Samples>
+
+### Corners
+
+The larger the part, the rounder its corners.
+
+<Tiles>
+<Radius name="tag">Badges, checkboxes and menu items</Radius>
+<Radius name="control">Buttons, inputs and tabs</Radius>
+<Radius name="card">Cards, menus and alerts</Radius>
+<Radius name="dialog">Dialogs and sheets</Radius>
+</Tiles>
+
+### Shadows
+
+Shadows barely show on a dark page, so lighter layers do that work there. Switch this page to dark to compare.
+
+<Tiles>
+<Shadow name="raised">Cards and the handle of a switch</Shadow>
+<Shadow name="overlay">Menus, dialogs and toasts</Shadow>
+</Tiles>
+
+### Control height
+
+Controls grow on screens under 768 pixels wide, so that they are easy to tap.
+
+| Size | Desktop | Small screens |
+| --- | --- | --- |
+| `sm` | 32 px | 44 px |
+| `default` | 40 px | 48 px |
+| `lg` | 48 px | 56 px |
+
+### Sidebar widths
+
+<Samples>
+<Size name="sidebar">Sidebar with names showing</Size>
+<Size name="rail">Sidebar collapsed to icons</Size>
+<Size name="drawer">Sidebar as a drawer on small screens</Size>
+</Samples>
+
+## Icons
+
+Icons come from [Lucide](https://lucide.dev). Use 16 pixels inside controls and 20 pixels when an icon stands alone.
+
+## Motion and effects
+
+Colour changes take 150 milliseconds, and dialogs and drawers take 200. For people who prefer reduced motion, nothing slides.
+
+<Samples>
+<Size name="ease-settle">The timing of every movement</Size>
+<Size name="backdrop-blur-scrim">The blur behind a dialog or drawer</Size>
+<Size name="animate-indeterminate">The bar of a Progress without a known end</Size>
+</Samples>

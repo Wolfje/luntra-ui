@@ -1,0 +1,62 @@
+---
+title: Checkbox
+description: For any number of choices, or one thing to agree to.
+---
+
+<Example name="checkbox-basic" />
+
+## Install
+
+<Install name="checkbox" />
+
+## Examples
+
+### One that selects all
+
+Give CheckboxGroup `allValues` and add a Checkbox with `parent`. It shows a dash while some of the others are on.
+
+<Example name="checkbox-group" />
+
+### With help text
+
+<Example name="checkbox-help" />
+
+### As cards
+
+A `FieldChoice` can be pressed anywhere.
+
+<Example name="checkbox-cards" />
+
+### Disabled
+
+<Example name="checkbox-disabled" />
+
+## Parts and props
+
+Both parts also take the props of Base UI's [Checkbox](https://base-ui.com/react/components/checkbox) and [Checkbox Group](https://base-ui.com/react/components/checkbox-group).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Checkbox` | The box | `checked`, `defaultChecked`, `onCheckedChange`, `indeterminate`, `value`, `parent`, `name`, `required`, `disabled` |
+| `CheckboxGroup` | Checkboxes that share a value | `value`, `defaultValue`, `onValueChange`, `allValues`, `disabled` |
+
+The parts around it, such as `FieldItem`, `FieldChoice` and `FieldLegend`, come from [Field](/docs/components/field).
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Checkbox" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the next checkbox |
+| Space | Turns it on or off |
+
+## Accessibility
+
+- Put each checkbox in a `FieldItem` with a `FieldLabel`. On small screens the whole row can then be pressed.
+- Name a group with a `FieldLegend` in a `FieldSet` that renders the group.
+- In a form that is sent later, use a checkbox. For a setting that applies at once, use a [Switch](/docs/components/switch).

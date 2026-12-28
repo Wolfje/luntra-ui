@@ -1,0 +1,58 @@
+---
+title: Dark mode
+description: Add one class and every component turns dark. A short script can follow the reader's system.
+---
+
+## The `dark` class
+
+Luntra is light until an element has the `dark` class. Put it on `html` to make the whole page dark.
+
+```html
+<html class="dark">
+```
+
+It also works on one part of a page. Give that part its own background and text colour.
+
+```tsx
+<section className="dark bg-canvas text-ink">
+  <Button>Save</Button>
+</section>
+```
+
+Dialogs, popups and Sidebar's drawer open at the end of the page, outside that part. They follow `html`.
+
+This is the same class that shadcn uses. For your own styles, use Tailwind's `dark:`, such as `dark:hidden`.
+
+## Follow the system setting
+
+Luntra doesn't follow the system by itself, so that you decide. Put this script in the `head` of your page, before your CSS, so that a dark page never flashes white. This site uses the same one.
+
+<ThemeScript />
+
+It follows the system until someone chooses, and keeps up when the system changes. In a server-rendered React app, also add `suppressHydrationWarning` to `html`, because the script changes its class before React starts.
+
+## Let people choose
+
+Save the choice as `theme`, and the script uses it on the next visit.
+
+```tsx
+import { Button } from '@wolfje/luntra-ui'
+
+function setDark(dark: boolean) {
+  document.documentElement.classList.toggle('dark', dark)
+  localStorage.setItem('theme', dark ? 'dark' : 'light')
+}
+
+export function ThemeChoice() {
+  return (
+    <>
+      <Button variant="outline" onClick={() => setDark(false)}>
+        Light
+      </Button>
+      <Button variant="outline" onClick={() => setDark(true)}>
+        Dark
+      </Button>
+    </>
+  )
+}
+```

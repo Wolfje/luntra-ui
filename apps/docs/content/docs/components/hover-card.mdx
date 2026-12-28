@@ -1,0 +1,54 @@
+---
+title: HoverCard
+description: More about something, for people who point at it.
+---
+
+<Example name="hover-card-basic" />
+
+## Install
+
+<Install name="hover-card" />
+
+## Examples
+
+### Any content
+
+
+
+<Example name="hover-card-content" />
+
+### On a link
+
+With an `href` the trigger is a link. Pointing at it opens the card, and tapping it follows the link.
+
+<Example name="hover-card-link" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Preview Card](https://base-ui.com/react/components/preview-card).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `HoverCard` | Holds the trigger and the content | `open`, `defaultOpen`, `onOpenChange` |
+| `HoverCardTrigger` | What people point at | `delay` (500 milliseconds), `closeDelay` (200 milliseconds), `href`, `render` |
+| `HoverCardContent` | The card | `side`, `align`, `sideOffset` |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="HoverCard" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | On the trigger, opens the card after the delay. Once it is open, moves into it and then on |
+| Enter or Space | Opens the card at once. On a link, follows the link |
+| Escape | Closes the card |
+
+## Accessibility
+
+- On touch, a tap opens the card and another tap closes it. A link is followed instead, so don't put anything in a link's card that people can't find elsewhere.
+- Give `HoverCardContent` an `aria-label` that says what it is about.
+- For the name of an icon button, use a [Tooltip](/docs/components/tooltip). For something people open on purpose, use a [Popover](/docs/components/popover).

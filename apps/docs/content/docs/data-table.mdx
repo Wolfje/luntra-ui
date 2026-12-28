@@ -1,0 +1,65 @@
+---
+title: Data table
+description: Build a table that people can search, filter and act on, with rows in the browser or on a server.
+---
+
+A [DataTable](/docs/components/data-table) takes your rows and a list of columns. For a few rows that people only read, a plain [Table](/docs/components/table) is enough.
+
+## Who does the work
+
+Sorting, filtering and paging can happen in two places. Choose by how many rows there are.
+
+| Compare | In the browser | On the server |
+| --- | --- | --- |
+| Good for | Up to a few thousand rows | Any number |
+| You pass | Every row | One page of rows, and `rowCount` |
+| Each change | Shows at once | Asks your server |
+| “Select all” | Every row that matches | The rows on this page |
+
+Start in the browser. The columns stay the same when you move to a server.
+
+## Rows in the browser
+
+Pass every row, and give each column the sorting and filter it needs. A column can have both, one, or neither.
+
+<Example name="data-table-basic" />
+
+`value` is what a column sorts and filters on, so give a number for money and text such as `2026-12-28` for a date. `format` and `cell` only change what people see.
+
+Create the columns outside your component. The table then only works them out once.
+
+## Rows from a server
+
+Pass the rows of one page, and `rowCount` for how many match in all. When people search, sort, filter or go to another page, `onStateChange` gets the new state. Load the rows that go with it, and pass them in.
+
+<Example name="data-table-server" />
+
+A few things to know:
+
+- Pass `loading` while a request runs. The old rows stay in view until the new ones are there.
+- Stop the request before, as the example does. Otherwise a slow old answer can replace a new one.
+- An `options` filter needs its `options`, because the table only knows one page of rows. Add a `count` to each if your server has one.
+- Someone who types a search causes a request for each letter. To wait for a pause, delay the request with a timer in the effect.
+- Check the state on the server. It comes from the browser, so a column or a page size can be anything.
+
+## Act on rows
+
+Use `rowActions` for one row, and `selectable` with `selectionActions` for several. The rows are yours, so change them in your own state, and the table follows.
+
+<Example name="data-table-selection" />
+
+Offer “Undo” rather than asking first. When something really can't be undone, ask in an [AlertDialog](/docs/components/alert-dialog).
+
+Rows that you take away are no longer selected. With rows from a server the table can't know, so pass `selected` yourself and empty it after the action.
+
+## Keep the filters in the address
+
+People then get the same rows back when they reload, go back, or send a link to someone. The state is plain data, so you decide how it looks in the address.
+
+Filter this table and watch the address of this page. Then reload.
+
+<Example name="data-table-address" />
+
+With a router, read the state from its search params and send changes to its navigate function, with `replace`. A search then doesn't add a page to the history for every letter.
+
+You can keep the hidden columns too. Pass `hiddenColumns` and `onHiddenColumnsChange`, and save the list in `localStorage`: which columns someone likes to see is about them, not about the link.

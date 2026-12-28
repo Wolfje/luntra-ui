@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "All commands of an app, in a bar of menus.",
+      "files": [
+        {
+          "path": "Menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

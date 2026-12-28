@@ -1,0 +1,50 @@
+---
+title: Input
+description: One line of text. Put it in a Field to give it a label.
+---
+
+<Example name="input-basic" />
+
+## Install
+
+<Install name="input" />
+
+## Examples
+
+### In a Field
+
+A [Field](/docs/components/field) adds the label and help text.
+
+<Example name="field-basic" />
+
+### Disabled
+
+<Example name="input-disabled" />
+
+## Props
+
+Input takes every prop of an `<input>` and of [Base UI's Input](https://base-ui.com/react/components/input).
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `type` | Any type for text, such as `email` or `search` | `text` |
+| `onValueChange` | Called with the new text | |
+| `disabled` | `boolean` | `false` |
+
+### Data attributes
+
+Use them to style a state, such as `data-filled:bg-sunken` in `className`.
+
+<DataAttributes name="Input" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the input |
+
+## Accessibility
+
+- Every input needs a name. Use a `FieldLabel`, or an `aria-label` when there is no room for one.
+- A placeholder disappears while typing, so it can't replace the label.
+- Text is 16 px on small screens, so phones don't zoom in.

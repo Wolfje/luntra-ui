@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "One line of text.",
+      "files": [
+        {
+          "path": "Input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

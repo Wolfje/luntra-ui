@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "ContextMenu",
+      "description": "The actions for the thing that people right-click, or press and hold.",
+      "files": [
+        {
+          "path": "ContextMenu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+---
+title: Menubar
+description: All commands of an app, in a bar of menus.
+---
+
+<Example name="menubar-basic" />
+
+## Install
+
+<Install name="menubar" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Menubar](https://base-ui.com/react/components/menubar) and [Menu](https://base-ui.com/react/components/menu).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Menubar` | The bar | `aria-label` |
+| `MenubarMenu` | One menu, with its trigger and content |  |
+| `MenubarTrigger` | Opens the menu | `disabled` |
+| `MenubarContent` | The menu | `side`, `align`, `sideOffset` |
+| `MenubarGroup` | Items that belong together |  |
+| `MenubarLabel` | Names the group it is in |  |
+| `MenubarItem` | One action | `onClick`, `variant`: `default` or `destructive`, `disabled`, `closeOnClick` |
+| `MenubarCheckboxItem` | Turns something on or off | `checked` with `onCheckedChange`, or `defaultChecked` |
+| `MenubarRadioGroup` | Items of which one is chosen | `value` with `onValueChange`, or `defaultValue` |
+| `MenubarRadioItem` | One choice | `value` |
+| `MenubarSeparator` | A line between groups |  |
+| `MenubarShortcut` | The keys that do the same, such as `Ctrl D` |  |
+| `MenubarSub` | A menu inside a menu |  |
+| `MenubarSubTrigger` | The item that opens it |  |
+| `MenubarSubContent` | The menu it opens | `backLabel` |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Menubar" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the bar, and out of it |
+| Left and Right | Move between the menus, also when one is open |
+| Enter, Space or Down | Opens the menu |
+| Up and Down | Move between the items |
+| Home and End | Move to the first and the last item |
+| A letter | Moves to the next item that starts with it |
+| Enter or Space | Runs the action |
+| Escape | Closes the menu |
+
+## Accessibility
+
+- Name the bar with `aria-label`.
+- It is for apps that people work in for hours, such as an editor. For the pages of a website, use a [NavigationMenu](/docs/components/navigation-menu).
+- Once one menu is open, pointing at the next opens that one.
+- A shortcut in the menu only shows the keys. Your app has to listen for them.
+- A label needs a group around it, so that screen readers say it with the items.
+- On small screens the menu is a sheet at the bottom, and a sub-menu takes its place, with a way back on top.

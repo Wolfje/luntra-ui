@@ -1,0 +1,492 @@
+'use client'
+
+import { mergeProps } from '@base-ui/react/merge-props'
+import { useRender } from '@base-ui/react/use-render'
+import { ChevronRight, Menu, PanelLeft } from 'lucide-react'
+import {
+  type ComponentProps,
+  createContext,
+  type MouseEvent,
+  type ReactElement,
+  type ReactNode,
+  use,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+} from 'react'
+import { cn } from '../../lib/cn.js'
+import { useSmallScreen } from '../../lib/use-small-screen.js'
+import { Button, type ButtonProps } from '../Button/Button.js'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../Collapsible/Collapsible.js'
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../Popover/Popover.js'
+import { Sheet, SheetClose, SheetContent } from '../Sheet/Sheet.js'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../Tooltip/Tooltip.js'
+
+interface SidebarState {
+  /** Whether the names show beside the icons. Small screens use the drawer instead. */
+  open: boolean
+  setOpen: (open: boolean) => void
+  isMobile: boolean
+  openMobile: boolean
+  setOpenMobile: (open: boolean) => void
+  /** Collapses or opens the sidebar, or the drawer on a small screen. */
+  toggleSidebar: () => void
+  sidebarId: string
+}
+
+const SidebarContext = createContext<SidebarState | undefined>(undefined)
+
+/** Reads and changes the sidebar from anywhere inside `SidebarProvider`. */
+export const useSidebar = () => {
+  const state = use(SidebarContext)
+  if (!state) throw new Error('Sidebar parts need a SidebarProvider around them.')
+  return state
+}
+
+/** Whether these parts are inside a sidebar that is collapsed to icons. */
+const IconsOnlyContext = createContext(false)
+
+export interface SidebarProviderProps extends ComponentProps<'div'> {
+  /** Whether it starts with the names showing. */
+  defaultOpen?: boolean
+  /** Whether the names show. Use with `onOpenChange` to keep the state yourself. */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+}
+
+/** Holds the sidebar and the page beside it. */
+export const SidebarProvider = ({
+  defaultOpen = true,
+  open: controlledOpen,
+  onOpenChange,
+  className,
+  ...props
+}: SidebarProviderProps) => {
+  const [ownOpen, setOwnOpen] = useState(defaultOpen)
+  const [drawerOpen, setOpenMobile] = useState(false)
+  const isMobile = useSmallScreen()
+  const sidebarId = useId()
+  const open = controlledOpen ?? ownOpen
+  const openMobile = isMobile && drawerOpen
+
+  const setOpen = useCallback(
+    (next: boolean) => {
+      setOwnOpen(next)
+      onOpenChange?.(next)
+    },
+    [onOpenChange],
+  )
+  const toggleSidebar = useCallback(() => {
+    if (isMobile) setOpenMobile(!openMobile)
+    else setOpen(!open)
+  }, [isMobile, open, openMobile, setOpen])
+
+  const state = useMemo(
+    () => ({ open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar, sidebarId }),
+    [open, setOpen, isMobile, openMobile, toggleSidebar, sidebarId],
+  )
+  return (
+    <SidebarContext value={state}>
+      <div {...props} className={cn('flex min-h-svh w-full', className)} />
+    </SidebarContext>
+  )
+}
+
+export interface SidebarProps extends ComponentProps<'nav'> {
+  /** `icon` collapses to icons. `none` always shows the names. Both are a drawer on small screens. */
+  collapsible?: 'icon' | 'none'
+}
+
+/**
+ * The app's navigation: beside the page, or a drawer on small screens.
+ * Control or Command with B toggles it.
+ */
+export const Sidebar = ({
+  collapsible = 'icon',
+  'aria-label': label = 'Main',
+  className,
+  children,
+  ...props
+}: SidebarProps) => {
+  const { open, isMobile, openMobile, setOpenMobile, toggleSidebar, sidebarId } = useSidebar()
+
+  // Not when there is nothing to toggle, because browsers use these keys too.
+  const canToggle = isMobile || collapsible === 'icon'
+  useEffect(() => {
+    if (!canToggle) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== 'b' || !(event.ctrlKey || event.metaKey)) return
+      if (event.shiftKey || event.altKey || event.defaultPrevented) return
+      // Text editors use the same keys for bold.
+      if (event.target instanceof HTMLElement && event.target.isContentEditable) return
+      event.preventDefault()
+      toggleSidebar()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [canToggle, toggleSidebar])
+
+  if (isMobile) {
+    return (
+      <Sheet side="left" open={openMobile} onOpenChange={setOpenMobile}>
+        <SheetContent
+          id={sidebarId}
+          aria-label={label}
+          className="w-drawer max-w-[calc(100vw-3rem)] rounded-none max-md:w-drawer"
+        >
+          <nav
+            {...props}
+            aria-label={label}
+            className={cn(
+              'flex flex-col bg-sidebar text-sidebar-ink inset-shadow-sidebar',
+              className,
+              'h-full w-full',
+            )}
+          >
+            {children}
+          </nav>
+          <SheetClose className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:right-2 focus-visible:rounded-control focus-visible:bg-overlay focus-visible:px-3 focus-visible:py-2 focus-visible:text-ink focus-visible:text-ui focus-visible:outline-2 focus-visible:outline-focus">
+            Close
+          </SheetClose>
+        </SheetContent>
+      </Sheet>
+    )
+  }
+
+  const iconsOnly = collapsible === 'icon' && !open
+  return (
+    <IconsOnlyContext value={iconsOnly}>
+      <nav
+        {...props}
+        id={sidebarId}
+        aria-label={label}
+        data-collapsed={iconsOnly ? '' : undefined}
+        className={cn(
+          // Hidden until the browser knows that the screen is small and uses the drawer.
+          'group/sidebar sticky top-0 flex h-svh w-sidebar shrink-0 flex-col bg-sidebar text-sidebar-ink inset-shadow-sidebar transition-[width] duration-200 ease-settle data-collapsed:w-rail motion-reduce:transition-none max-md:hidden',
+          className,
+        )}
+      >
+        {/* No delay, because the names are all there is to go by. */}
+        <TooltipProvider delay={0}>{children}</TooltipProvider>
+      </nav>
+    </IconsOnlyContext>
+  )
+}
+
+export type SidebarTriggerProps = ButtonProps
+
+/** Collapses or opens the sidebar, or the drawer on a small screen. */
+export const SidebarTrigger = ({ onClick, ...props }: SidebarTriggerProps) => {
+  const { open, isMobile, openMobile, toggleSidebar, sidebarId } = useSidebar()
+  const isExpanded = isMobile ? openMobile : open
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      aria-label="Toggle sidebar"
+      {...props}
+      aria-expanded={isExpanded}
+      aria-controls={!isMobile || openMobile ? sidebarId : undefined}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) toggleSidebar()
+      }}
+    >
+      <PanelLeft aria-hidden="true" className="size-5 max-md:hidden" />
+      <Menu aria-hidden="true" className="size-5 md:hidden" />
+    </Button>
+  )
+}
+
+export type SidebarInsetProps = ComponentProps<'div'>
+
+/** The page beside the sidebar. */
+export const SidebarInset = ({ className, ...props }: SidebarInsetProps) => (
+  <div {...props} className={cn('flex min-w-0 flex-1 flex-col bg-canvas text-ink', className)} />
+)
+
+export type SidebarHeaderProps = ComponentProps<'div'>
+
+/** Stays at the top, for the app's name. */
+export const SidebarHeader = ({ className, ...props }: SidebarHeaderProps) => (
+  <div {...props} className={cn('p-3 pb-0', className)} />
+)
+
+export type SidebarContentProps = ComponentProps<'div'>
+
+/** Holds the groups, and scrolls when they don't fit. */
+export const SidebarContent = ({ className, ...props }: SidebarContentProps) => (
+  <div
+    {...props}
+    className={cn(
+      'grid min-h-0 flex-1 grid-cols-1 content-start gap-3 overflow-y-auto p-3',
+      className,
+    )}
+  />
+)
+
+export type SidebarFooterProps = ComponentProps<'div'>
+
+/** Stays at the bottom, for the person who is signed in. */
+export const SidebarFooter = ({ className, ...props }: SidebarFooterProps) => (
+  <div {...props} className={cn('border-sidebar-line border-t p-3 pt-2', className)} />
+)
+
+const GroupLabelContext = createContext<((id: string | undefined) => void) | undefined>(undefined)
+
+export type SidebarGroupProps = ComponentProps<'div'>
+
+/** Pages that belong together. */
+export const SidebarGroup = (props: SidebarGroupProps) => {
+  const [labelId, setLabelId] = useState<string>()
+  return (
+    <GroupLabelContext value={setLabelId}>
+      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls, not for links */}
+      <div role="group" aria-labelledby={labelId} {...props} />
+    </GroupLabelContext>
+  )
+}
+
+export type SidebarGroupLabelProps = ComponentProps<'div'>
+
+/** Names a group. It becomes a line when the sidebar is collapsed to icons. */
+export const SidebarGroupLabel = ({ id, className, ...props }: SidebarGroupLabelProps) => {
+  const ownId = useId()
+  const labelId = id ?? ownId
+  const setLabelId = use(GroupLabelContext)
+  useEffect(() => {
+    setLabelId?.(labelId)
+    return () => setLabelId?.(undefined)
+  }, [labelId, setLabelId])
+  return (
+    <div
+      {...props}
+      id={labelId}
+      className={cn(
+        'flex h-8 items-center whitespace-nowrap px-3 font-medium text-caption',
+        'group-data-collapsed/sidebar:mx-1 group-data-collapsed/sidebar:mb-3 group-data-collapsed/sidebar:h-px group-data-collapsed/sidebar:overflow-hidden group-data-collapsed/sidebar:bg-sidebar-line group-data-collapsed/sidebar:p-0 group-data-collapsed/sidebar:text-transparent',
+        className,
+      )}
+    />
+  )
+}
+
+export type SidebarMenuProps = ComponentProps<'ul'>
+
+/** A list of pages. */
+export const SidebarMenu = ({ className, ...props }: SidebarMenuProps) => (
+  <ul {...props} className={cn('grid grid-cols-1 gap-0.5', className)} />
+)
+
+export type SidebarMenuItemProps = ComponentProps<'li'>
+
+/** Holds one page. */
+export const SidebarMenuItem = (props: SidebarMenuItemProps) => <li {...props} />
+
+const itemClasses = cn(
+  'relative flex h-10 w-full cursor-pointer items-center gap-3 rounded-control px-3 text-start text-ui hover:bg-sidebar-hover max-md:h-12 max-md:text-base',
+  'aria-[current=page]:bg-sidebar-active aria-[current=page]:font-semibold aria-[current=page]:text-sidebar-on-active',
+  // The current page is one of the pages below this item.
+  'aria-[current=true]:font-semibold aria-[current=true]:text-sidebar-on-active group-data-collapsed/sidebar:aria-[current=true]:bg-sidebar-active',
+  'focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2',
+  "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+)
+
+/** Shows the name beside an icon while the names are hidden. */
+const NameOnHover = ({
+  name,
+  disabled,
+  children,
+}: {
+  name: ReactNode
+  disabled: boolean
+  children: ReactElement
+}) => (
+  <Tooltip disabled={disabled}>
+    <TooltipTrigger render={children} />
+    <TooltipContent side="right" sideOffset={12}>
+      {name}
+    </TooltipContent>
+  </Tooltip>
+)
+
+/** The icon, the name and the badge. Collapsed to icons, the name stays for screen readers. */
+const ItemContent = ({
+  icon,
+  badge,
+  children,
+}: {
+  icon?: ReactNode
+  badge?: ReactNode
+  children?: ReactNode
+}) => (
+  <>
+    {icon}
+    <span className="min-w-0 flex-1 truncate group-data-collapsed/sidebar:sr-only">{children}</span>
+    {badge !== undefined && (
+      <>
+        {' '}
+        <span className="font-normal text-caption tabular-nums group-data-collapsed/sidebar:sr-only">
+          {badge}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute top-1.5 right-1.5 hidden size-2 rounded-full bg-primary-edge group-data-collapsed/sidebar:block"
+        />
+      </>
+    )}
+  </>
+)
+
+const PopupContext = createContext<(() => void) | undefined>(undefined)
+
+/** Closes what covers the page once someone picks a link in it. */
+const useCloseOnPick = () => {
+  const { setOpenMobile } = useSidebar()
+  const closePopup = use(PopupContext)
+  return (event: MouseEvent<HTMLElement>) => {
+    if (!(event.currentTarget instanceof HTMLAnchorElement)) return
+    setOpenMobile(false)
+    closePopup?.()
+  }
+}
+
+export interface SidebarMenuButtonProps extends useRender.ComponentProps<'button'> {
+  /** Shows on its own when the sidebar is collapsed to icons. */
+  icon?: ReactNode
+  /** A short count or word after the name. It becomes a dot when collapsed to icons. */
+  badge?: ReactNode
+  /** Marks the current page, by colour and for screen readers. */
+  isActive?: boolean
+  /** `lg` is for the app's name and the signed-in person, with an icon of up to 32 pixels. */
+  size?: 'default' | 'lg'
+}
+
+/** One page. Pass your router's link to `render`. */
+export const SidebarMenuButton = ({
+  icon,
+  badge,
+  isActive,
+  size = 'default',
+  render,
+  className,
+  children,
+  ...props
+}: SidebarMenuButtonProps) => {
+  const iconsOnly = use(IconsOnlyContext)
+  const closeOnPick = useCloseOnPick()
+  const button = useRender({
+    defaultTagName: 'button',
+    render,
+    props: mergeProps<'button'>(
+      {
+        type: render ? undefined : 'button',
+        // Left out when unset, so that a router's link can mark itself.
+        ...(isActive === undefined ? {} : { 'aria-current': isActive ? 'page' : undefined }),
+        onClick: closeOnPick,
+        className: cn(itemClasses, size === 'lg' && 'h-12 px-1 text-ink', className),
+        children: (
+          <ItemContent icon={icon} badge={badge}>
+            {children}
+          </ItemContent>
+        ),
+      },
+      props,
+    ),
+  })
+  return (
+    <NameOnHover name={children} disabled={!iconsOnly}>
+      {button}
+    </NameOnHover>
+  )
+}
+
+export interface SidebarMenuSubProps extends Omit<ComponentProps<'li'>, 'children'> {
+  /** The name of the item that opens the pages. */
+  label: ReactNode
+  icon?: ReactNode
+  /** Whether the pages show at first. */
+  defaultOpen?: boolean
+  /** Marks that the current page is one of these. */
+  isActive?: boolean
+  /** The pages, each in a `SidebarMenuSubItem`. */
+  children: ReactNode
+}
+
+/** An item with pages below it. Collapsed to icons, the pages open in a popup beside it. */
+export const SidebarMenuSub = ({
+  label,
+  icon,
+  defaultOpen = false,
+  isActive = false,
+  children,
+  ...props
+}: SidebarMenuSubProps) => {
+  const iconsOnly = use(IconsOnlyContext)
+  const [open, setOpen] = useState(defaultOpen)
+  const [popupOpen, setPopupOpen] = useState(false)
+  const closePopup = useCallback(() => setPopupOpen(false), [])
+  const marks = { className: itemClasses, 'aria-current': isActive ? true : undefined }
+
+  if (iconsOnly) {
+    return (
+      <li {...props}>
+        <Popover open={popupOpen} onOpenChange={setPopupOpen}>
+          <NameOnHover name={label} disabled={popupOpen}>
+            <PopoverTrigger {...marks}>
+              <ItemContent icon={icon}>{label}</ItemContent>
+            </PopoverTrigger>
+          </NameOnHover>
+          <PopoverContent side="right" align="start" sideOffset={12} className="w-48 p-1.5">
+            <PopoverTitle
+              render={<div />}
+              className="px-3 py-1.5 font-normal text-caption text-ink-muted"
+            >
+              {label}
+            </PopoverTitle>
+            <PopupContext value={closePopup}>
+              <ul className="grid gap-0.5">{children}</ul>
+            </PopupContext>
+          </PopoverContent>
+        </Popover>
+      </li>
+    )
+  }
+
+  return (
+    <Collapsible open={open} onOpenChange={setOpen} render={<li {...props} />}>
+      <CollapsibleTrigger
+        {...marks}
+        icon={
+          <ChevronRight
+            aria-hidden="true"
+            className="transition-transform duration-200 ease-settle group-data-panel-open/collapsible:rotate-90 motion-reduce:transition-none"
+          />
+        }
+      >
+        <ItemContent icon={icon}>{label}</ItemContent>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <ul className="my-1 ml-5 grid gap-0.5 border-sidebar-line border-l pl-3">{children}</ul>
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
+
+export type SidebarMenuSubItemProps = ComponentProps<'li'>
+
+/** Holds one page inside `SidebarMenuSub`. */
+export const SidebarMenuSubItem = (props: SidebarMenuSubItemProps) => <li {...props} />
+
+export type SidebarMenuSubButtonProps = Omit<SidebarMenuButtonProps, 'icon' | 'size'>
+
+/** One page inside `SidebarMenuSub`. Pass your router's link to `render`. */
+export const SidebarMenuSubButton = ({ className, ...props }: SidebarMenuSubButtonProps) => (
+  // The names always show here, also in the popup beside the icons.
+  <IconsOnlyContext value={false}>
+    <SidebarMenuButton {...props} className={cn('h-9 max-md:h-11', className)} />
+  </IconsOnlyContext>
+)

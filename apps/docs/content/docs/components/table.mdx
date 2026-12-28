@@ -1,0 +1,51 @@
+---
+title: Table
+description: Rows of the same kind of thing.
+---
+
+<Example name="table-basic" />
+
+## Install
+
+<Install name="table" />
+
+## Examples
+
+### Scrolling sideways
+
+On small screens each row becomes an item of two lines. To compare numbers across columns, use `mobile="scroll"`, which keeps the columns.
+
+<Example name="table-scroll" />
+
+## Parts and props
+
+Every part also takes the props of the element it renders.
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Table` | Holds everything. `className` goes to the box around it | `mobile`: `stack` or `scroll`, `aria-label` |
+| `TableHeader` | Holds the row with the names of the columns |  |
+| `TableBody` | Holds the rows |  |
+| `TableFooter` | Holds the totals |  |
+| `TableRow` | One row | `selected` |
+| `TableHead` | Names a column, or a row with `scope="row"` | `scope`, `numeric` |
+| `TableCell` | One value | `numeric` |
+| `TableCaption` | Names the table, below it |  |
+
+### Data attributes
+
+Table has no data attributes. A selected row has `aria-selected="true"`.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the table, but only when it scrolls |
+| Left and Right | Scroll it |
+
+## Accessibility
+
+- Name the table with a `TableCaption` or an `aria-label`.
+- Use `<TableHead scope="row">` for the cell that names a row. Screen readers then say it with every value.
+- Use `numeric` for numbers and dates. It aligns them to the right.
+- In a stacked row, the cells fill two columns from left to right, so put the most important ones first. Screen readers still hear a table with column names.

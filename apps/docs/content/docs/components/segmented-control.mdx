@@ -1,0 +1,41 @@
+---
+title: SegmentedControl
+description: Switches between two to four views of the same content.
+---
+
+<Example name="segmented-control-basic" />
+
+## Install
+
+<Install name="segmented-control" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Radio Group](https://base-ui.com/react/components/radio-group).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `SegmentedControl` | Holds the options | `value` with `onValueChange`, or `defaultValue`, `aria-label` |
+| `SegmentedControlItem` | One option | `value`, `disabled` |
+
+One option is always chosen, so it needs a `value` or a `defaultValue`.
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="SegmentedControl" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the chosen option, and out of the control |
+| Arrow keys | Choose the next or previous option |
+
+## Accessibility
+
+- Name it with `aria-label`. Screen readers hear a group of radio buttons.
+- An arrow key switches at once, so the view should be quick to show.
+- Its width follows the options. On small screens it fills the width it is given.
+- If people can also choose nothing, use a [ToggleGroup](/docs/components/toggle-group). For parts of a page with their own content, use [Tabs](/docs/components/tabs).

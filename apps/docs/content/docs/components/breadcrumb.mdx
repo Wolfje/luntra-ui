@@ -1,0 +1,55 @@
+---
+title: Breadcrumb
+description: The path to this page, with links to the pages above it.
+---
+
+<Example name="breadcrumb-basic" />
+
+## Install
+
+<Install name="breadcrumb" />
+
+## Examples
+
+### A long path
+
+Hide the middle and keep the first and the last levels.
+
+<Example name="breadcrumb-long" />
+
+### With a router
+
+```tsx
+<BreadcrumbLink render={<RouterLink to="/projects" />}>Projects</BreadcrumbLink>
+```
+
+## Parts and props
+
+Every part also takes the props of the element it renders.
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Breadcrumb` | The whole path, a `<nav>` | `aria-label` |
+| `BreadcrumbList` | Holds the parts in order |  |
+| `BreadcrumbItem` | One level |  |
+| `BreadcrumbLink` | A page above this one | `href`, or `render` for your router's link |
+| `BreadcrumbPage` | This page |  |
+| `BreadcrumbSeparator` | Goes between two items | `children`: another icon |
+| `BreadcrumbEllipsis` | Stands for hidden levels | `label` |
+
+### Data attributes
+
+Breadcrumb has no data attributes.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves between the links |
+| Enter | Follows the link |
+
+## Accessibility
+
+- Screen readers hear that the last part is the current page.
+- On small screens only the link to the page above shows, with an arrow back. Every path needs at least one `BreadcrumbLink`.
+- Leave it out when there is only one level.

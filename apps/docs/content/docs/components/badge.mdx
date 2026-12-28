@@ -1,0 +1,31 @@
+---
+title: Badge
+description: A short status, such as Live or Draft.
+---
+
+<Example name="badge-basic" />
+
+## Install
+
+<Install name="badge" />
+
+## Parts and props
+
+Badge takes every prop of a `<span>`, and this one:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `default`, `info`, `success`, `warning` or `destructive` | `default` | Its colour. `default` is grey |
+
+### Data attributes
+
+Badge has no data attributes.
+
+## Keyboard
+
+A badge does nothing itself, so it takes no focus.
+
+## Accessibility
+
+- Never rely on colour alone. The word carries the meaning, because not everyone sees the colour.
+- Set `aria-hidden` on an icon in a badge. The word already says it.

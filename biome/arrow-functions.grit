@@ -1,0 +1,10 @@
+language js(typescript, jsx)
+
+// Components, and the helpers beside them, are arrow functions.
+or {
+  JsFunctionDeclaration(),
+  JsFunctionExportDefaultDeclaration()
+} as $function where {
+  $filename <: r".*\.tsx$",
+  register_diagnostic(span=$function, message="Write this as an arrow function: const Name = () => …", severity="error")
+}

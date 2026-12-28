@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "stat-tile",
+      "type": "registry:ui",
+      "title": "StatTile",
+      "description": "One number with its change and trend.",
+      "files": [
+        {
+          "path": "StatTile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

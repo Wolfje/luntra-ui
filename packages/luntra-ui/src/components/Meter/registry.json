@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "How full something is.",
+      "files": [
+        {
+          "path": "Meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

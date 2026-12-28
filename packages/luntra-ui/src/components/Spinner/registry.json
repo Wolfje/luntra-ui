@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Something is busy, and you do not know for how long.",
+      "files": [
+        {
+          "path": "Spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

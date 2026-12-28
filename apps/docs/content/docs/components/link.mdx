@@ -1,0 +1,56 @@
+---
+title: Link
+description: A link to another page or site.
+---
+
+<Example name="link-basic" />
+
+## Install
+
+<Install name="link" />
+
+## Examples
+
+### To another site
+
+`external` tells screen readers that the link leaves this site. Set the words with `externalLabel` when your app isn't in English.
+
+<Example name="link-external" />
+
+### With a router
+
+Pass your router's link to `render`.
+
+```tsx
+import { Link } from '@wolfje/luntra-ui'
+import { Link as RouterLink } from '@tanstack/react-router'
+
+<Link render={<RouterLink to="/docs" />}>Guide</Link>
+```
+
+## Parts and props
+
+Link takes every prop of an `<a>`, and these:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `external` | `boolean` | `false` | Tells screen readers that the link goes to another site |
+| `externalLabel` | `string` | `another site` | What they hear after the text of the link |
+| `render` | element | `<a>` | Your router's link |
+
+### Data attributes
+
+Link has no data attributes.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the link |
+| Enter | Follows it |
+
+## Accessibility
+
+- A link goes somewhere. For something that happens on the page, use a [Button](/docs/components/button).
+- Name the place it goes to. “Click here” says nothing to people who move from link to link.
+- The underline stays, because colour alone doesn't show that text is a link.

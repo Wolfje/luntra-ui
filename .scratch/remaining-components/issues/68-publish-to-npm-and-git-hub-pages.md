@@ -1,0 +1,11 @@
+# 68: Publish to npm and GitHub Pages
+
+**What to build:** Anyone can install Luntra UI and read its docs.
+
+**Blocked by:** 66 (Remaining docs pages), 67 (Check the whole library before the release)
+
+**Status:** ready-for-agent
+
+- [ ] Lex has the `wolfje` name on npm, and has turned on GitHub Pages
+- [ ] Changesets and GitHub Actions publish the package, the docs and the registry
+- [ ] The commands on the Installation page work from the public addresses

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTPField",
+      "description": "A short code from an email, a text or an app.",
+      "files": [
+        {
+          "path": "OTPField.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

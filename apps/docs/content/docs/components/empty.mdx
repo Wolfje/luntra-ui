@@ -1,0 +1,45 @@
+---
+title: Empty
+description: Says what will be here and offers the first step.
+---
+
+<Example name="empty-basic" />
+
+## Install
+
+<Install name="empty" />
+
+## Examples
+
+### Nothing found
+
+
+
+<Example name="empty-search" />
+
+## Parts and props
+
+Every part also takes the props of the element it renders.
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Empty` | The frame |  |
+| `EmptyHeader` | Holds the icon, the title and the description |  |
+| `EmptyMedia` | An icon or a picture |  |
+| `EmptyTitle` | What isn't here yet | `level`: the heading level, from 1 to 6 (3) |
+| `EmptyDescription` | What people can do about it |  |
+| `EmptyContent` | The buttons for the first step |  |
+
+### Data attributes
+
+This component has none.
+
+## Keyboard
+
+The frame takes no focus. Tab moves to the buttons in it.
+
+## Accessibility
+
+- Set `level` so that the title fits the headings of the page around it.
+- Set `aria-hidden` on the icon. The title already says it.
+- When it appears after a search, say so in an element with `role="status"`.

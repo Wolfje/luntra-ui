@@ -1,0 +1,54 @@
+---
+title: Switch
+description: A setting that applies at once, without a Save button.
+---
+
+<Example name="switch-basic" />
+
+## Install
+
+<Install name="switch" />
+
+## Examples
+
+### Disabled
+
+<Example name="switch-disabled" />
+
+## Parts and props
+
+Switch takes every prop of [Base UI's Switch](https://base-ui.com/react/components/switch), such as these:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `checked` | `boolean` |  | Whether it is on. Use with `onCheckedChange` |
+| `defaultChecked` | `boolean` | `false` | Whether it starts on |
+| `name` | `string` |  | Its name in a form. A Field sets it too |
+| `disabled` | `boolean` | `false` | Ignores presses |
+
+### Switch, Checkbox or Toggle
+
+| Use | For |
+| --- | --- |
+| Switch | A setting that applies at once, such as Email alerts |
+| [Checkbox](/docs/components/checkbox) | A choice that is sent later with a form, or several choices from a list |
+| [Toggle](/docs/components/toggle) | A tool or a view option, such as Bold or Pin |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Switch" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the switch |
+| Space or Enter | Turns it on or off |
+
+## Accessibility
+
+- Inside a [Field](/docs/components/field), the label, help text and error are linked to it. On its own, give it a [Label](/docs/components/label) or an `aria-label`.
+- The label says what is on, and stays the same. Screen readers already say “on” or “off”.
+- The handle moves as well as changing colour.

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Parts of a page that open when people need them.",
+      "files": [
+        {
+          "path": "Accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "One choice from a few options that are all in view.",
+      "files": [
+        {
+          "path": "RadioGroup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

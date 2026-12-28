@@ -1,0 +1,52 @@
+---
+title: Kbd
+description: A key on the keyboard, alone or as part of a shortcut.
+---
+
+<Example name="kbd-basic" />
+
+## Install
+
+<Install name="kbd" />
+
+## Examples
+
+### Pressed together
+
+Put the keys in a `KbdGroup`. Show the keys of the reader's own system: ⌘ on a Mac, and Ctrl elsewhere.
+
+<Example name="kbd-combination" />
+
+### In a button
+
+`inverse` takes the colour of the text around it. Phones have no keyboard, so hide shortcuts there.
+
+<Example name="kbd-button" />
+
+### In a menu
+
+Use `plain`, which has no border.
+
+```tsx
+<Kbd variant="plain">F2</Kbd>
+```
+
+## Parts and props
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Kbd` | One key. Takes every prop of a `<kbd>` | `variant`: `default`, `plain` or `inverse` |
+| `KbdGroup` | Keys pressed together. Takes every prop of a `<span>` |  |
+
+### Data attributes
+
+Kbd has no data attributes.
+
+## Keyboard
+
+Kbd only shows a shortcut. The app has to listen for the keys itself.
+
+## Accessibility
+
+- Screen readers hear the name of a symbol, such as “Command” for ⌘.
+- A shortcut inside a button becomes part of the button's name. To keep the name short, set `aria-hidden` on it and `aria-keyshortcuts` on the button.

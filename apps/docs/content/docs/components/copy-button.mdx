@@ -1,0 +1,60 @@
+---
+title: CopyButton
+description: Copies a link, a key or a piece of code, and says that it did.
+---
+
+<Example name="copy-button-basic" />
+
+## Install
+
+<Install name="copy-button" />
+
+## Examples
+
+### Small
+
+<Example name="copy-button-small" />
+
+### On a block of code
+
+<Example name="copy-button-code" />
+
+### Text that is found later
+
+Pass a function, and it runs when someone presses the button.
+
+```tsx
+<CopyButton value={() => editor.getText()} aria-label="Copy text" />
+```
+
+## Props
+
+CopyButton also takes the props of [Button](/docs/components/button), except `loading`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | The text to copy, or a function that returns it |  |
+| `children` | Words beside the icon. Without them, `aria-label` is required |  |
+| `variant` | `default`, `outline`, `ghost` or `destructive` | `ghost` |
+| `size` | `sm`, `default` or `lg` | `default` |
+| `copiedLabel` | Shown and read out once it is copied | `Copied` |
+| `failedLabel` | Read out when the browser doesn't allow it | `Could not copy. Select the text and copy it yourself.` |
+
+### Data attributes
+
+Use them to style a state, such as `data-disabled:opacity-60` in `className`.
+
+<DataAttributes name="CopyButton" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the button |
+| Enter or Space | Copies the text |
+
+## Accessibility
+
+- Screen readers hear “Copied”, or that copying failed.
+- The icon turns into a tick for two seconds, or into a cross when copying failed.
+- Say what is copied, such as `Copy link`, when a page has more than one.

@@ -1,0 +1,62 @@
+---
+title: Tooltip
+description: Names a control that only has an icon, and can show its shortcut.
+---
+
+<Example name="tooltip-basic" />
+
+## Install
+
+<Install name="tooltip" />
+
+## Examples
+
+### Set up once
+
+Put one `TooltipProvider` around your app. Tooltips then open after half a second, and the ones next to an open tooltip open at once.
+
+```tsx
+<TooltipProvider>
+  <App />
+</TooltipProvider>
+```
+
+### With a shortcut
+
+<Example name="tooltip-shortcut" />
+
+### Sides
+
+The top is the default. A tooltip moves to the other side when there is no room.
+
+<Example name="tooltip-sides" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Tooltip](https://base-ui.com/react/components/tooltip).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `TooltipProvider` | Shares the delay between tooltips | `delay` (500 milliseconds) |
+| `Tooltip` | Holds the trigger and the content | `disabled`, `open` with `onOpenChange` |
+| `TooltipTrigger` | The control to name | `render`, `delay` |
+| `TooltipContent` | A few words beside it | `side`, `align`, `sideOffset` |
+
+### Data attributes
+
+Use them to style a state, such as `data-instant:transition-none` in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Tooltip" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Opens the tooltip when focus reaches the control |
+| Escape | Closes the tooltip |
+
+## Accessibility
+
+- Give the control its own `aria-label`. The tooltip is only for people who see it.
+- Tooltips don't open on touch. An icon that needs explaining there gets a text label.
+- Never put anything in it that people need, or anything to press. Use a [Popover](/docs/components/popover) for that.

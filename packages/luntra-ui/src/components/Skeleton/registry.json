@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Holds the place of content that is loading.",
+      "files": [
+        {
+          "path": "Skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

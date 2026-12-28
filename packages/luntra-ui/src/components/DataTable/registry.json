@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "DataTable",
+      "description": "Rows that people can search, sort, filter and select.",
+      "files": [
+        {
+          "path": "DataTable.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "DataTableColumns.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "DataTableFilters.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

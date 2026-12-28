@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows of the same kind of thing.",
+      "files": [
+        {
+          "path": "Table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

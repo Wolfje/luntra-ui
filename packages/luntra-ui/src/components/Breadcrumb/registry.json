@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "The path to this page, with links to the pages above it.",
+      "files": [
+        {
+          "path": "Breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

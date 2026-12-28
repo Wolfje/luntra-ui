@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "PasswordField",
+      "description": "A password that people can show. A preview component.",
+      "files": [
+        {
+          "path": "PasswordField.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

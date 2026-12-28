@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-registry/
+coverage/
+*.tgz
+*.tsbuildinfo
+.env*
+.DS_Store
+.output/
+.tanstack/
+.source/

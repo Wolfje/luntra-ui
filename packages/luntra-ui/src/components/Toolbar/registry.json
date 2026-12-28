@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Tools that belong together, in one bar that takes one stop of the Tab key.",
+      "files": [
+        {
+          "path": "Toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

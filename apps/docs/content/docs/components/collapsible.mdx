@@ -1,0 +1,54 @@
+---
+title: Collapsible
+description: One part of a page that opens and closes, such as advanced settings.
+---
+
+<Example name="collapsible-basic" />
+
+## Install
+
+<Install name="collapsible" />
+
+## Examples
+
+### The rest of a list
+
+Keep `open` yourself to change the words on the button.
+
+<Example name="collapsible-more" />
+
+### Disabled
+
+<Example name="collapsible-disabled" />
+
+Leave it open when most people need what is inside.
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Collapsible](https://base-ui.com/react/components/collapsible).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Collapsible` | Holds everything | `defaultOpen`, `disabled`, or `open` with `onOpenChange` |
+| `CollapsibleTrigger` | The row that opens and closes it | `icon`, which replaces the arrow. `null` leaves it out |
+| `CollapsibleContent` | What opens and closes | `keepMounted`, `hiddenUntilFound` |
+
+### Data attributes
+
+Use them to style a state, such as `data-panel-open:font-semibold` in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Collapsible" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the button |
+| Enter or Space | Opens or closes the content |
+
+## Accessibility
+
+- Screen readers hear whether the content is open.
+- The whole row is the button, so it is easy to tap.
+- With `hiddenUntilFound`, the browser's own search finds text in closed content and opens it.
+- The height doesn't slide when the reader's system asks for less motion.

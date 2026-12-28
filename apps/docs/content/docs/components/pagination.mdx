@@ -1,0 +1,49 @@
+---
+title: Pagination
+description: The pages of a long list.
+---
+
+<Example name="pagination-basic" />
+
+## Install
+
+<Install name="pagination" />
+
+## Examples
+
+### Links
+
+When every page has its own address, use links. Then people can open a page in a new tab or share it. `renderLink` can also return your router's link.
+
+<Example name="pagination-links" />
+
+## Parts and props
+
+Pagination takes every prop of a `<nav>`, and these:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `page` | `number` |  | The page people are on, counted from 1 |
+| `total` | `number` |  | How many pages there are |
+| `onPageChange` | `(page) => void` |  | Runs when someone picks a page |
+| `renderLink` | `(page) => element` |  | Makes the pages links |
+| `previousLabel` | `string` | `Previous` | The name of the first button |
+| `nextLabel` | `string` | `Next` | The name of the last button |
+| `statusLabel` | `(page, total) => string` | `Page 2 of 9` | What small screens show between the buttons |
+
+### Data attributes
+
+The first and last button have `data-disabled` when there is nowhere to go.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves between the pages |
+| Enter or Space | Goes to the page. A link takes only Enter |
+
+## Accessibility
+
+- Screen readers hear which page is the current one. On small screens they also hear the new page after a press.
+- A page may have two of them, above and below a list. Give each its own `aria-label`.
+- The first and last button can still be reached when there is nowhere to go, so that focus isn't lost.

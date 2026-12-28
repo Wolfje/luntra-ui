@@ -1,0 +1,58 @@
+---
+title: Progress
+description: How far a task is.
+---
+
+<Example name="progress-basic" />
+
+## Install
+
+<Install name="progress" />
+
+## Examples
+
+### The value in words
+
+`valueText` replaces the percentage, on screen and for screen readers.
+
+<Example name="progress-words" />
+
+### When the end isn't known
+
+Pass `null` as the `value`.
+
+<Example name="progress-indeterminate" />
+
+### Progress, Spinner or Meter
+
+| Use | For |
+| --- | --- |
+| Progress | A task that ends, such as an upload |
+| [Spinner](/docs/components/spinner) | A short wait, or a busy button |
+| [Meter](/docs/components/meter) | How full something is, such as storage |
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Progress](https://base-ui.com/react/components/progress).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Progress` | The bar | `value`, `min`, `max`, `valueText`, `format` |
+| `ProgressLabel` | What is happening |  |
+| `ProgressValue` | The value | A function that writes it |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Progress" />
+
+## Keyboard
+
+People can't change it, so it takes no focus.
+
+## Accessibility
+
+- It needs a `ProgressLabel`, or an `aria-label`.
+- Screen readers don't say it when the value changes. Say when the task is done, such as with a [Toast](/docs/components/toast).
+- For people who prefer less motion, the bar without a known end stands still.

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status, such as Live or Draft.",
+      "files": [
+        {
+          "path": "Badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

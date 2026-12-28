@@ -1,0 +1,77 @@
+---
+title: Field
+description: One control with its label, help text and error, linked for screen readers.
+---
+
+<Example name="field-basic" />
+
+## Install
+
+<Install name="field" />
+
+Add a control as well, such as [Input](/docs/components/input).
+
+## Examples
+
+### With an error
+
+Show the error in place of the help text, and say how to fix the problem.
+
+<Example name="field-error" />
+
+### Messages for the browser's checks
+
+With `match`, an error shows when the browser finds that problem, such as `valueMissing` for an empty required field.
+
+<Example name="field-validation" />
+
+### Layouts and groups
+
+`responsive` puts the label beside the control and stacks them on small screens. `horizontal` keeps them on one line.
+
+<Example name="field-layouts" />
+
+### Cards to choose from
+
+`FieldChoice` holds a [radio](/docs/components/radio-group) or a [checkbox](/docs/components/checkbox).
+
+<Example name="radio-group-cards" />
+
+The [forms guide](/docs/forms) shows how to put a whole form together.
+
+## Parts and props
+
+`Field`, `FieldLabel`, `FieldDescription` and `FieldError` also take the props of [Base UI's Field](https://base-ui.com/react/components/field).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Field` | Holds one control | `orientation`: `vertical`, `horizontal` or `responsive`. Also `invalid`, `disabled`, `name` and `validationMode` |
+| `FieldLabel` | The control's name | |
+| `FieldOptional` | Marks a field that can stay empty, inside the label | |
+| `FieldDescription` | Help text | |
+| `FieldError` | What is wrong | `match`: the browser's check it is for. `customError` shows messages from `validate` and your server |
+| `FieldContent` | Keeps a label and help text together, beside the control | |
+| `FieldItem` | One checkbox or radio in a group, with its own label | `disabled` |
+| `FieldChoice` | A `FieldItem` as a card that can be pressed anywhere | `disabled` |
+| `FieldSet` | Fields that belong together | `disabled` |
+| `FieldLegend` | The name of a `FieldSet` | `variant`: `legend` or `label` |
+| `FieldGroup` | Even space between fields | |
+| `FieldSeparator` | A line, with or without words on it | |
+
+### Data attributes
+
+Use them to style a state, such as `data-invalid:text-danger` in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Field" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the control. The label and messages aren't stops |
+
+## Accessibility
+
+- The label, help text and error are linked to the control. You don't set any ids.
+- An invalid control is marked as invalid, and its error is read out with it.
+- The error has an icon as well as a colour.

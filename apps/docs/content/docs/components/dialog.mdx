@@ -1,0 +1,55 @@
+---
+title: Dialog
+description: Asks for a decision above the page. The title names it, and the button repeats the verb.
+---
+
+<Example name="dialog-basic" />
+
+For a decision that people must make first, such as deleting something for good, use an [AlertDialog](/docs/components/alert-dialog).
+
+## Install
+
+<Install name="dialog" />
+
+## Examples
+
+### With a form
+
+Control `open` yourself to close the dialog when the form is saved.
+
+<Example name="dialog-form" />
+
+## Parts and props
+
+Every part except `DialogHeader` and `DialogFooter` also takes the props of the matching part in [Base UI's Dialog](https://base-ui.com/react/components/dialog).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Dialog` | Holds everything | `defaultOpen`, or `open` with `onOpenChange` |
+| `DialogTrigger` | Opens the dialog | `render` |
+| `DialogContent` | The dialog, and the see-through layer behind it | `initialFocus`, `finalFocus` |
+| `DialogHeader` | Holds the title and description | |
+| `DialogTitle` | Names the decision | |
+| `DialogDescription` | Says what will happen | |
+| `DialogFooter` | Holds the buttons, the main one last | |
+| `DialogClose` | Closes the dialog | `render` |
+
+### Data attributes
+
+Use them to style a state, such as `data-ending-style:opacity-0` in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Dialog" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Enter or Space on the trigger | Opens the dialog and moves focus into it |
+| Tab and Shift+Tab | Move between the controls inside the dialog |
+| Escape | Closes the dialog and returns focus to the trigger |
+
+## Accessibility
+
+- Always include a `DialogTitle`. Screen readers use it as the dialog's name.
+- Focus stays inside while the dialog is open, and the page behind can't be reached.
+- On small screens the dialog is a sheet at the bottom, with full-width buttons and the main one on top.

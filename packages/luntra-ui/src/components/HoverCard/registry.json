@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "HoverCard",
+      "description": "More about something, for people who point at it.",
+      "files": [
+        {
+          "path": "HoverCard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

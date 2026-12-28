@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person or team, with initials when there is no photo.",
+      "files": [
+        {
+          "path": "Avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
