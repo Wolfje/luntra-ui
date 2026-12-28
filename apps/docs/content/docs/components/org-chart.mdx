@@ -1,0 +1,71 @@
+---
+title: OrgChart
+description: A tree of people, parts or steps.
+---
+
+<Example name="org-chart-basic" />
+
+## Install
+
+<Install name="org-chart" />
+
+## Examples
+
+### People
+
+A node can hold anything. Without an OrgChartCheck there is nothing to complete.
+
+<Example name="org-chart-people" />
+
+### Complete a node
+
+When someone completes a node, its branch closes and everything below it counts as complete. Your app gets only the ids of the nodes that people completed themselves. So when they undo it, each node below has its own state again.
+
+## Parts and props
+
+### OrgChart
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `aria-label` | `string` | Names the chart. Required |
+| `data` | `Node` | The node at the top. A node can be any object of yours |
+| `getChildren` | `(node) => Node[] \| undefined` | The nodes below it, any number of them |
+| `getId` | `(node) => string` | What sets a node apart from all the others |
+| `getName` | `(node) => string` | What it is called, for its buttons |
+| `renderNode` | `(node, { completed }) => ReactNode` | What it shows |
+| `nodeClassName` | `string` or `(node) => string` | Classes for the nodes |
+| `defaultDepth` | `number` | How many levels are open at the start. `3` by default |
+| `completed`, `defaultCompleted`, `onCompletedChange` | `string[]` | The ids of the completed nodes |
+| `toolbar` | `boolean` | The bar with buttons to open, close and zoom. On by default |
+| `showProgress` | `boolean` | Shows how many nodes are complete, in the toolbar |
+| `labels` | `Partial<OrgChartLabels>` | Its words in another language |
+
+### OrgChartCheck
+
+The checkbox that completes its node. Put it anywhere in `renderNode`. It takes the props of a [Checkbox](/docs/components/checkbox), except its state.
+
+### Data attributes
+
+A node has these. Use them in `nodeClassName`.
+
+| Attribute | When |
+| --- | --- |
+| `data-completed` | The node, or one above it, is complete |
+| `data-expandable` | The node has others below it |
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the toolbar, the chart, and the controls in each node, from top to bottom |
+| Arrow keys | On the chart, scroll it |
+| Enter or Space | On a round button, opens or closes the branch |
+| Space | On a checkbox, completes the node |
+
+## Accessibility
+
+- The chart is a list with lists in it, so screen readers say how many nodes there are and how deep they are.
+- The round button says how many nodes are below, such as “5 below Primary services”.
+- A mouse can drag the background to move around. The arrow keys and the scroll bars do the same.
+- On small screens the tree becomes an indented list that reads from top to bottom. There is no zoom there, because nothing is wider than the screen.
+- The chart shrinks to fit, but not below 70%, so that people can still read it. The percentage button goes further.

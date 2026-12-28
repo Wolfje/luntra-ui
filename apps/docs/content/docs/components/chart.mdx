@@ -1,0 +1,65 @@
+---
+title: Chart
+description: Numbers as lines, areas, bars, ranked bars or a donut.
+---
+
+<Example name="chart-basic" />
+
+## Install
+
+<Install name="chart" />
+
+## Examples
+
+The [Charts guide](/docs/charts) shows every type, and says when to use which.
+
+### Loading and empty
+
+`loading` shows the shape of a chart, at the same height. `empty` replaces the text for when there is no data.
+
+<Example name="chart-states" />
+
+## Parts and props
+
+It is built on [Recharts](https://recharts.org).
+
+Chart is one component for every type.
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `type` | `line`, `area`, `bar`, `stacked`, `ranked` or `donut` | How the numbers show |
+| `title` | `string` | What the chart is about. It names the chart for screen readers too |
+| `description` | `ReactNode` | The unit and the period |
+| `level` | `2` to `6` | The level of the title, to fit the headings of your page. `3` by default |
+| `data` | `object[]` | The rows. Each has its name, and a number for each series |
+| `x` | `string` | The field with the name of the row, such as `month` |
+| `xLabel` | `string` | The name of that field, above the first column of the table |
+| `series` | `{ key, label, color }[]` | The fields with numbers. `color` is `1` to `5`, or the place in the list. `ranked` and `donut` use only the first |
+| `format` | `(value) => string` | Writes a number, such as an amount of money |
+| `formatAxis` | `(value) => string` | Writes a number on the axis, where there is less room |
+| `height` | `number` | The height of the plot in pixels. `230` by default |
+| `actions` | `ReactNode` | Your own controls beside the title |
+| `loading` | `boolean` | Shows that the data is on its way |
+| `empty` | `ReactNode` | Shown when there is no data |
+| `labels` | `Partial<ChartLabels>` | Its words in another language |
+
+Rows without a number for a series leave a gap in a line, and no bar.
+
+### Data attributes
+
+Chart has no data attributes of its own.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the plot, the legend and the table button |
+| Arrow left, Arrow right | In the plot, moves to the value before or after |
+| Enter or Space | In the legend, hides a series or shows it again |
+
+## Accessibility
+
+- Screen readers read each value when people move to it with the arrow keys.
+- “Show table” gives the same numbers as a table, for people who can't read the picture or want the exact numbers.
+- Names stand beside the ends of the lines while there is room, so that people don't need the colours. The legend has them always.
+- Say what the numbers mean in the text around the chart too, such as “Mobile passed desktop in July”.

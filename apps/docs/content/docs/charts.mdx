@@ -1,0 +1,84 @@
+---
+title: Charts
+description: Choose the right chart for your numbers, and make it one that everyone can read.
+---
+
+[Chart](/docs/components/chart) draws every type from the same data and props, so you can start with one and change your mind. For one number with its change, use a [StatTile](/docs/components/stat-tile).
+
+## Choose a type
+
+| You want to show | Type |
+| --- | --- |
+| How numbers change over time | `line` |
+| How one number changes over time, with its size | `area` |
+| Numbers side by side, for a few moments | `bar` |
+| A total, and what it is made of | `stacked` |
+| Which is the highest | `ranked` |
+| The parts of a whole, up to five | `donut` |
+
+### Line
+
+The default for time. Up to five lines stay easy to follow.
+
+<Example name="chart-line" />
+
+### Area
+
+The colour below the line gives it weight. It works best for one series: areas over each other hide things.
+
+<Example name="chart-area" />
+
+### Bar
+
+For comparing two or three series at a few moments. With more than about twelve moments, use a line.
+
+<Example name="chart-bar" />
+
+### Stacked
+
+The height of a bar is the total, and the panel names it. Only the lowest part has a flat floor, so put the series that matters most first.
+
+<Example name="chart-stacked" />
+
+### Ranked
+
+Bars from the highest to the lowest, with room for long names. The chart sorts them for you.
+
+<Example name="chart-ranked" />
+
+### Donut
+
+For parts that make a whole. After the fourth part, the chart joins the others as “Other”, and the table still has them all. When the parts are nearly the same size, use `ranked`: people compare lengths better than angles.
+
+<Example name="chart-donut" />
+
+## Colours
+
+A series gets its colour from its place in the list: `--chart-1` to `--chart-5`. It keeps that colour when people hide another one.
+
+- Give the same thing the same colour on every chart. Set `color` when a chart leaves some series out, as the area chart above does for tablets.
+- Five is the most. Join the rest yourself, or make a second chart.
+- Don't use the chart colours to say good or bad. The [status colours](/docs/tokens) are for that, together with a word or an icon.
+- To change the colours, change the tokens, for light and dark. Keep neighbours far apart for people who don't see every colour, and at least 3:1 against the background.
+
+## Numbers and names
+
+`format` writes the numbers in the panel and in the table. The axis uses short numbers, such as `4k`, unless you pass `format` or `formatAxis`.
+
+```tsx
+const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' })
+
+<Chart format={money.format} … />
+```
+
+Put the unit and the period in the `description`. Every axis starts at zero, so that a small change doesn't look like a big one.
+
+## For everyone
+
+Each chart comes with:
+
+- The arrow keys, to go through the values. Screen readers read them out.
+- A button that shows the same numbers as a table.
+- A legend that says which colour is which, and hides a series.
+
+What is left for you is the title. “Visitors by device” says what the chart is about. When there is one thing to see, say it in the title or the text above it: “Mobile passed desktop in July”.

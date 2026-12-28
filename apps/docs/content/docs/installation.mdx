@@ -124,6 +124,19 @@ The files import each other with `@/`, so set up [that path](#1-set-up-the--impo
 
 Then [set up the page](#set-up-the-page).
 
+### Components with their own import
+
+A few components are built on a larger library. They have an import path of their own, and you install that library only if you use them.
+
+| Import | Components | Also install |
+| --- | --- | --- |
+| `@wolfje/luntra-ui/chart` | [Chart](/docs/components/chart) | `recharts` |
+| `@wolfje/luntra-ui/data-table` | [DataTable](/docs/components/data-table) | `@tanstack/react-table` |
+| `@wolfje/luntra-ui/date-picker` | [Calendar](/docs/components/calendar) and [DatePicker](/docs/components/date-picker) | `react-day-picker` |
+| `@wolfje/luntra-ui/markdown` | [Markdown](/docs/components/markdown) and [MarkdownEditor](/docs/components/markdown-editor) | `react-markdown` and `remark-gfm` |
+
+The page of each component has the command for it. The shadcn command installs the library by itself.
+
 ## Set up the page
 
 ### Load the fonts

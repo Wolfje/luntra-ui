@@ -14,6 +14,7 @@ import { CodeBlock } from './CodeBlock'
 import { Command } from './Command'
 import { Example } from './Example'
 import { Install } from './Install'
+import { Screen } from './Screen'
 import * as tokenParts from './Tokens'
 
 export const mdxComponents: MDXComponents = {
@@ -45,6 +46,7 @@ export const mdxComponents: MDXComponents = {
   Example,
   DataAttributes: ({ children }) => children,
   Install,
+  Screen,
   ThemeFile: ({ children }) => children,
   ThemeScript: () => <CodeBlock>{`<script>\n${themeScript}\n</script>`}</CodeBlock>,
   ...tokenParts,

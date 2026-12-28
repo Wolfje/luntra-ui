@@ -13,6 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as DocsRouteImport } from './routes/_docs'
 import { Route as SearchDotjsonRouteImport } from './routes/search[.]json'
+import { Route as ExamplesDashboardRouteImport } from './routes/examples.dashboard'
+import { Route as ExamplesProjectsRouteImport } from './routes/examples.projects'
+import { Route as ExamplesSettingsRouteImport } from './routes/examples.settings'
 import { Route as DocsDocsSplatRouteImport } from './routes/_docs/docs.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -34,6 +37,21 @@ const SearchDotjsonRoute = SearchDotjsonRouteImport.update({
   path: '/search.json',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamplesDashboardRoute = ExamplesDashboardRouteImport.update({
+  id: '/examples/dashboard',
+  path: '/examples/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamplesProjectsRoute = ExamplesProjectsRouteImport.update({
+  id: '/examples/projects',
+  path: '/examples/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamplesSettingsRoute = ExamplesSettingsRouteImport.update({
+  id: '/examples/settings',
+  path: '/examples/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsDocsSplatRoute = DocsDocsSplatRouteImport.update({
   id: '/docs/$',
   path: '/docs/$',
@@ -44,12 +62,18 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/search.json': typeof SearchDotjsonRoute
+  '/examples/dashboard': typeof ExamplesDashboardRoute
+  '/examples/projects': typeof ExamplesProjectsRoute
+  '/examples/settings': typeof ExamplesSettingsRoute
   '/docs/$': typeof DocsDocsSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/search.json': typeof SearchDotjsonRoute
+  '/examples/dashboard': typeof ExamplesDashboardRoute
+  '/examples/projects': typeof ExamplesProjectsRoute
+  '/examples/settings': typeof ExamplesSettingsRoute
   '/docs/$': typeof DocsDocsSplatRoute
 }
 export interface FileRoutesById {
@@ -58,14 +82,40 @@ export interface FileRoutesById {
   '/404': typeof R404Route
   '/_docs': typeof DocsRouteWithChildren
   '/search.json': typeof SearchDotjsonRoute
+  '/examples/dashboard': typeof ExamplesDashboardRoute
+  '/examples/projects': typeof ExamplesProjectsRoute
+  '/examples/settings': typeof ExamplesSettingsRoute
   '/_docs/docs/$': typeof DocsDocsSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/404' | '/search.json' | '/docs/$'
+  fullPaths:
+    | '/'
+    | '/404'
+    | '/search.json'
+    | '/examples/dashboard'
+    | '/examples/projects'
+    | '/examples/settings'
+    | '/docs/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/404' | '/search.json' | '/docs/$'
-  id: '__root__' | '/' | '/404' | '/_docs' | '/search.json' | '/_docs/docs/$'
+  to:
+    | '/'
+    | '/404'
+    | '/search.json'
+    | '/examples/dashboard'
+    | '/examples/projects'
+    | '/examples/settings'
+    | '/docs/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/404'
+    | '/_docs'
+    | '/search.json'
+    | '/examples/dashboard'
+    | '/examples/projects'
+    | '/examples/settings'
+    | '/_docs/docs/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -73,6 +123,9 @@ export interface RootRouteChildren {
   R404Route: typeof R404Route
   DocsRoute: typeof DocsRouteWithChildren
   SearchDotjsonRoute: typeof SearchDotjsonRoute
+  ExamplesDashboardRoute: typeof ExamplesDashboardRoute
+  ExamplesProjectsRoute: typeof ExamplesProjectsRoute
+  ExamplesSettingsRoute: typeof ExamplesSettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -105,6 +158,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/examples/dashboard': {
+      id: '/examples/dashboard'
+      path: '/examples/dashboard'
+      fullPath: '/examples/dashboard'
+      preLoaderRoute: typeof ExamplesDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/examples/projects': {
+      id: '/examples/projects'
+      path: '/examples/projects'
+      fullPath: '/examples/projects'
+      preLoaderRoute: typeof ExamplesProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/examples/settings': {
+      id: '/examples/settings'
+      path: '/examples/settings'
+      fullPath: '/examples/settings'
+      preLoaderRoute: typeof ExamplesSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_docs/docs/$': {
       id: '/_docs/docs/$'
       path: '/docs/$'
@@ -130,6 +204,9 @@ const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
   DocsRoute: DocsRouteWithChildren,
   SearchDotjsonRoute: SearchDotjsonRoute,
+  ExamplesDashboardRoute: ExamplesDashboardRoute,
+  ExamplesProjectsRoute: ExamplesProjectsRoute,
+  ExamplesSettingsRoute: ExamplesSettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

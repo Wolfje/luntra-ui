@@ -1,3 +1,13 @@
 {
-  "pages": ["installation", "tokens", "dark-mode", "forms", "...", "components"]
+  "pages": [
+    "installation",
+    "tokens",
+    "dark-mode",
+    "forms",
+    "data-table",
+    "charts",
+    "examples",
+    "...",
+    "components"
+  ]
 }

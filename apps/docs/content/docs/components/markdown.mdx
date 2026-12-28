@@ -1,0 +1,52 @@
+---
+title: Markdown
+description: Shows text that was written in Markdown.
+---
+
+<Example name="markdown-basic" />
+
+## Install
+
+<Install name="markdown" />
+
+## Examples
+
+### Everything it knows
+
+Headings, bold, italic, strikethrough, lists, task lists, tables, quotes, links and code.
+
+<Example name="markdown-everything" />
+
+### HTML in the text
+
+HTML shows as text and never runs, and a link such as `javascript:…` loses its address. So text from people you don't know is safe to show.
+
+## Parts and props
+
+It is built on [react-markdown](https://github.com/remarkjs/react-markdown), with the tables and task lists of GitHub.
+
+Markdown takes the text as its child, the props of a `<div>`, and these:
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `level` | `1` to `4` | The level of a `#` heading, to fit the headings of the page around it. The size stays the same. `1` by default |
+| `components` | `Components` | Your own component for an element, such as `a` for the link of your router |
+| `remarkPlugins`, `rehypePlugins` | `PluggableList` | More syntax, such as footnotes of your own or colours in code |
+| `labels` | `{ done, toDo }` | What screen readers say for a task |
+
+### Data attributes
+
+Markdown has no data attributes.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the links, and to code and tables that can scroll |
+| Arrow left, Arrow right | Scroll wide code and tables |
+
+## Accessibility
+
+- Set `level`, so that the headings in the text come below the heading of the page or card they are in.
+- Screen readers hear “Done” or “To do” for a task.
+- An image takes its description from the text: `![A phone with the new receipt](receipt.png)`.

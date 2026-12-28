@@ -10,11 +10,17 @@ interface InstallProps {
   name: string
   address?: string
   dependencies?: string
+  libraries?: string
   children?: ReactNode
 }
 
 /** The three install options of a component. */
-export const Install = ({ address = '', dependencies = '', children }: InstallProps) => {
+export const Install = ({
+  address = '',
+  dependencies = '',
+  libraries = '',
+  children,
+}: InstallProps) => {
   const [option, setOption] = usePreference('install-option', options, 'command')
   const code = Children.toArray(children)
   const files = code.slice(0, -1)
@@ -46,8 +52,12 @@ export const Install = ({ address = '', dependencies = '', children }: InstallPr
           {files}
         </TabsContent>
         <TabsContent value="package">
-          <p>Install the package once. It has every component.</p>
-          <Command action="add">@wolfje/luntra-ui</Command>
+          <p>
+            {libraries
+              ? 'Install the package, and what this component needs besides it.'
+              : 'Install the package once. It has every component.'}
+          </p>
+          <Command action="add">{`@wolfje/luntra-ui ${libraries}`.trim()}</Command>
           <p className="mt-6">Then import what you need.</p>
           {importLine}
         </TabsContent>

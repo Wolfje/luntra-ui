@@ -29,6 +29,7 @@ export default defineConfig({
       pages: [
         { path: '/404', prerender: { outputPath: '/404.html' } },
         { path: '/search.json' },
+        ...['dashboard', 'projects', 'settings'].map((name) => ({ path: `/examples/${name}` })),
         ...docsPages,
       ],
     }),
