@@ -14,32 +14,30 @@ import {
   DialogTrigger,
 } from './Dialog'
 
-function DeleteDialog({ onDelete }: { onDelete?: () => void }) {
-  return (
-    <>
-      <Button>Before</Button>
-      <Dialog>
-        <DialogTrigger render={<Button variant="destructive">Delete</Button>} />
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Delete “Legacy exports”?</DialogTitle>
-            <DialogDescription>This removes 14 files for everyone.</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <DialogClose render={<Button variant="outline">Keep project</Button>} />
-            <DialogClose
-              render={
-                <Button variant="destructive" onClick={onDelete}>
-                  Delete project
-                </Button>
-              }
-            />
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
-  )
-}
+const DeleteDialog = ({ onDelete }: { onDelete?: () => void }) => (
+  <>
+    <Button>Before</Button>
+    <Dialog>
+      <DialogTrigger render={<Button variant="destructive">Delete</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Delete “Legacy exports”?</DialogTitle>
+          <DialogDescription>This removes 14 files for everyone.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose render={<Button variant="outline">Keep project</Button>} />
+          <DialogClose
+            render={
+              <Button variant="destructive" onClick={onDelete}>
+                Delete project
+              </Button>
+            }
+          />
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  </>
+)
 
 test('opens from its trigger, named and described by its text', async () => {
   const user = userEvent.setup()

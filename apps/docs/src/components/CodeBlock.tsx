@@ -3,7 +3,7 @@ import { Check, Copy } from 'lucide-react'
 import { type ComponentProps, useEffect, useRef, useState } from 'react'
 
 /** Code with a copy button. Works for highlighted code from MDX and for plain text. */
-export function CodeBlock({ title, className = '', children, ...props }: ComponentProps<'pre'>) {
+export const CodeBlock = ({ title, className = '', children, ...props }: ComponentProps<'pre'>) => {
   const code = useRef<HTMLPreElement>(null)
   const [result, setResult] = useState<'Copied' | 'Copying failed'>()
 
@@ -13,7 +13,7 @@ export function CodeBlock({ title, className = '', children, ...props }: Compone
     return () => clearTimeout(timer)
   }, [result])
 
-  async function copy() {
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(code.current?.textContent ?? '')
       setResult('Copied')

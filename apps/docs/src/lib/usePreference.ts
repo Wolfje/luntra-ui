@@ -5,7 +5,7 @@ const changed = 'luntra-preference'
 /** Choices made while storage is turned off. They last until the page closes. */
 const unsaved = new Map<string, string>()
 
-function subscribe(onChange: () => void) {
+const subscribe = (onChange: () => void) => {
   window.addEventListener(changed, onChange)
   window.addEventListener('storage', onChange)
   return () => {
@@ -15,11 +15,11 @@ function subscribe(onChange: () => void) {
 }
 
 /** A choice that is remembered between pages and visits, and shared by every use on the page. */
-export function usePreference<Choice extends string>(
+export const usePreference = <Choice extends string>(
   name: string,
   choices: readonly Choice[],
   fallback: Choice,
-) {
+) => {
   const key = `luntra-${name}`
   const stored = useSyncExternalStore(
     subscribe,

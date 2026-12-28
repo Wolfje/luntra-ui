@@ -36,7 +36,7 @@ export interface ButtonProps
   loading?: boolean
 }
 
-export function Button({
+export const Button = ({
   variant,
   size,
   loading = false,
@@ -45,7 +45,7 @@ export function Button({
   className,
   children,
   ...props
-}: ButtonProps) {
+}: ButtonProps) => {
   const isBusy = loading && !disabled
   const classes = cn(buttonVariants({ variant, size }), isBusy && 'data-disabled:opacity-100')
 

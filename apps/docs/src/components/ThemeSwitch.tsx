@@ -2,7 +2,7 @@ import { Button } from '@wolfje/luntra-ui'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '@/lib/theme'
 
-export function ThemeSwitch() {
+export const ThemeSwitch = () => {
   const [isDark, setDark] = useTheme()
   return (
     <Button

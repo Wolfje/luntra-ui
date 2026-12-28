@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { NavigationGroup } from '@/lib/navigation'
 
 /** Links to the pages before and after this one, in the order of the navigation. */
-export function PageLinks({ navigation, url }: { navigation: NavigationGroup[]; url: string }) {
+export const PageLinks = ({ navigation, url }: { navigation: NavigationGroup[]; url: string }) => {
   const pages = navigation.flatMap((group) => group.pages)
   const index = pages.findIndex((page) => page.url === url)
   const previous = pages[index - 1]

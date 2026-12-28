@@ -11,17 +11,16 @@ export interface NavigationGroup {
   pages: NavigationPage[]
 }
 
-function pagesOf(nodes: Node[]): NavigationPage[] {
-  return nodes.flatMap((node) => {
+const pagesOf = (nodes: Node[]): NavigationPage[] =>
+  nodes.flatMap((node) => {
     if (node.type === 'page') return [{ title: String(node.name), url: node.url }]
     if (node.type === 'folder')
       return pagesOf(node.index ? [node.index, ...node.children] : node.children)
     return []
   })
-}
 
 /** The docs pages in groups: the loose pages first, then one group for each folder. */
-export function getNavigation(): NavigationGroup[] {
+export const getNavigation = (): NavigationGroup[] => {
   const { children } = source.getPageTree()
   const folders = children.filter((node): node is Folder => node.type === 'folder')
   return [

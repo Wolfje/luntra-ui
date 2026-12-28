@@ -13,7 +13,7 @@ interface CommandProps {
 }
 
 /** A terminal command in the reader's package manager, which the site remembers. */
-export function Command({ action, children }: CommandProps) {
+export const Command = ({ action, children }: CommandProps) => {
   const [manager, setManager] = usePreference('package-manager', managers, 'pnpm')
   return (
     <Tabs value={manager} onValueChange={setManager} className="mt-4">

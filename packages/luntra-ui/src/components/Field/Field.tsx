@@ -31,48 +31,39 @@ export type FieldGroupProps = ComponentProps<'div'>
 export type FieldSeparatorProps = ComponentProps<'div'>
 
 /** One control with its label, help text and error. It links them for screen readers. */
-export function Field({ orientation, className, ...props }: FieldProps) {
-  return (
-    <BaseField.Root
-      {...props}
-      className={withClassName(fieldVariants({ orientation }), className)}
-    />
-  )
-}
+export const Field = ({ orientation, className, ...props }: FieldProps) => (
+  <BaseField.Root {...props} className={withClassName(fieldVariants({ orientation }), className)} />
+)
 
 /** The control's visible name. */
-export function FieldLabel({ className, ...props }: FieldLabelProps) {
-  return (
-    <BaseField.Label
-      {...props}
-      className={withClassName(
-        'flex items-center gap-1.5 text-ink text-ui max-md:font-medium max-md:text-base',
-        className,
-      )}
-    />
-  )
-}
+export const FieldLabel = ({ className, ...props }: FieldLabelProps) => (
+  <BaseField.Label
+    {...props}
+    className={withClassName(
+      'flex items-center gap-1.5 text-ink text-ui max-md:font-medium max-md:text-base',
+      className,
+    )}
+  />
+)
 
 /** Marks a field that can stay empty. Put it in the label, so that it is read with the name. */
-export function FieldOptional({ className, ...props }: FieldOptionalProps) {
-  return <span {...props} className={cn('font-normal text-caption text-ink-muted', className)} />
-}
+export const FieldOptional = ({ className, ...props }: FieldOptionalProps) => (
+  <span {...props} className={cn('font-normal text-caption text-ink-muted', className)} />
+)
 
 /** Help text, read out after the label. */
-export function FieldDescription({ className, ...props }: FieldDescriptionProps) {
-  return (
-    <BaseField.Description
-      {...props}
-      className={withClassName('text-caption text-ink-muted', className)}
-    />
-  )
-}
+export const FieldDescription = ({ className, ...props }: FieldDescriptionProps) => (
+  <BaseField.Description
+    {...props}
+    className={withClassName('text-caption text-ink-muted', className)}
+  />
+)
 
 /**
  * Says what is wrong and how to fix it. It shows while it has a message or, with `match`,
  * when the browser finds that problem. Left empty, it shows the messages of Base UI's Form.
  */
-export function FieldError({ className, children, match, ...props }: FieldErrorProps) {
+export const FieldError = ({ className, children, match, ...props }: FieldErrorProps) => {
   const classes = withClassName('flex items-start gap-1.5 text-caption text-danger', className)
   if (!children) return <BaseField.Error {...props} match={match} className={classes} />
   return (
@@ -84,39 +75,35 @@ export function FieldError({ className, children, match, ...props }: FieldErrorP
 }
 
 /** Keeps a label and its help text together, beside the control. */
-export function FieldContent({ className, ...props }: FieldContentProps) {
-  return <div {...props} className={cn('grid flex-1 gap-0.5', className)} />
-}
+export const FieldContent = ({ className, ...props }: FieldContentProps) => (
+  <div {...props} className={cn('grid flex-1 gap-0.5', className)} />
+)
 
 /** Fields that belong together, named by a FieldLegend. */
-export function FieldSet({ className, ...props }: FieldSetProps) {
-  return <BaseFieldset.Root {...props} className={withClassName('grid min-w-0 gap-4', className)} />
-}
+export const FieldSet = ({ className, ...props }: FieldSetProps) => (
+  <BaseFieldset.Root {...props} className={withClassName('grid min-w-0 gap-4', className)} />
+)
 
 /** The name of a FieldSet. */
-export function FieldLegend({ className, ...props }: FieldLegendProps) {
-  return (
-    <BaseFieldset.Legend
-      {...props}
-      className={withClassName('mb-1 text-heading text-ink', className)}
-    />
-  )
-}
+export const FieldLegend = ({ className, ...props }: FieldLegendProps) => (
+  <BaseFieldset.Legend
+    {...props}
+    className={withClassName('mb-1 text-heading text-ink', className)}
+  />
+)
 
 /** Puts even space between fields. */
-export function FieldGroup({ className, ...props }: FieldGroupProps) {
-  return <div {...props} className={cn('grid gap-5', className)} />
-}
+export const FieldGroup = ({ className, ...props }: FieldGroupProps) => (
+  <div {...props} className={cn('grid gap-5', className)} />
+)
 
 /** A line between fields, with or without a few words on it. */
-export function FieldSeparator({ className, ...props }: FieldSeparatorProps) {
-  return (
-    <div
-      {...props}
-      className={cn(
-        'flex items-center gap-3 text-caption text-ink-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line empty:gap-0',
-        className,
-      )}
-    />
-  )
-}
+export const FieldSeparator = ({ className, ...props }: FieldSeparatorProps) => (
+  <div
+    {...props}
+    className={cn(
+      'flex items-center gap-3 text-caption text-ink-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line empty:gap-0',
+      className,
+    )}
+  />
+)

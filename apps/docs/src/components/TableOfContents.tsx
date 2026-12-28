@@ -1,7 +1,7 @@
 import { AnchorProvider, type TOCItemType, useActiveAnchor } from 'fumadocs-core/toc'
 
 /** The headings on this page. It marks the one that is in view. */
-export function TableOfContents({ items }: { items: TOCItemType[] }) {
+export const TableOfContents = ({ items }: { items: TOCItemType[] }) => {
   if (items.length === 0) return null
   return (
     <AnchorProvider toc={items} single>
@@ -15,7 +15,7 @@ export function TableOfContents({ items }: { items: TOCItemType[] }) {
   )
 }
 
-function Headings({ items }: { items: TOCItemType[] }) {
+const Headings = ({ items }: { items: TOCItemType[] }) => {
   const active = useActiveAnchor()
   return (
     <ul className="mt-3 grid gap-1 border-line border-l">

@@ -4,20 +4,18 @@ import { expect, test } from 'vitest'
 import { axe } from '../../../test/axe'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './Tabs'
 
-function ProjectTabs() {
-  return (
-    <Tabs defaultValue="overview">
-      <TabsList aria-label="Project">
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="activity">Activity</TabsTrigger>
-        <TabsTrigger value="settings">Settings</TabsTrigger>
-      </TabsList>
-      <TabsContent value="overview">Four people are working on this project.</TabsContent>
-      <TabsContent value="activity">Ada published version 12 yesterday.</TabsContent>
-      <TabsContent value="settings">Rename, transfer or delete the project.</TabsContent>
-    </Tabs>
-  )
-}
+const ProjectTabs = () => (
+  <Tabs defaultValue="overview">
+    <TabsList aria-label="Project">
+      <TabsTrigger value="overview">Overview</TabsTrigger>
+      <TabsTrigger value="activity">Activity</TabsTrigger>
+      <TabsTrigger value="settings">Settings</TabsTrigger>
+    </TabsList>
+    <TabsContent value="overview">Four people are working on this project.</TabsContent>
+    <TabsContent value="activity">Ada published version 12 yesterday.</TabsContent>
+    <TabsContent value="settings">Rename, transfer or delete the project.</TabsContent>
+  </Tabs>
+)
 
 test('shows the panel of the chosen tab, named by that tab', async () => {
   const user = userEvent.setup()

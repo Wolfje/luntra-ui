@@ -23,58 +23,54 @@ import {
 } from './Sidebar'
 
 /** Stands in for a router's link: it handles the click itself, without loading a page. */
-function RouterLink({ to, onClick, ...props }: ComponentProps<'a'> & { to: string }) {
-  return (
-    <a
-      {...props}
-      href={to}
-      onClick={(event) => {
-        onClick?.(event)
-        event.preventDefault()
-      }}
-    />
-  )
-}
+const RouterLink = ({ to, onClick, ...props }: ComponentProps<'a'> & { to: string }) => (
+  <a
+    {...props}
+    href={to}
+    onClick={(event) => {
+      onClick?.(event)
+      event.preventDefault()
+    }}
+  />
+)
 
-function App(props: ComponentProps<typeof SidebarProvider>) {
-  return (
-    <SidebarProvider {...props}>
-      <Sidebar>
-        <SidebarHeader>Acme</SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Workspace</SidebarGroupLabel>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton icon={<House />} isActive render={<RouterLink to="/" />}>
-                  Home
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton icon={<Inbox />} badge={4} render={<RouterLink to="/inbox" />}>
-                  Inbox
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuSub icon={<Inbox />} label="Projects">
-                <SidebarMenuSubItem>
-                  <SidebarMenuSubButton render={<RouterLink to="/drafts" />}>
-                    Drafts
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-              </SidebarMenuSub>
-            </SidebarMenu>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter>Ada Moss</SidebarFooter>
-      </Sidebar>
-      <SidebarInset>
-        <SidebarTrigger />
-      </SidebarInset>
-    </SidebarProvider>
-  )
-}
+const App = (props: ComponentProps<typeof SidebarProvider>) => (
+  <SidebarProvider {...props}>
+    <Sidebar>
+      <SidebarHeader>Acme</SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton icon={<House />} isActive render={<RouterLink to="/" />}>
+                Home
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton icon={<Inbox />} badge={4} render={<RouterLink to="/inbox" />}>
+                Inbox
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuSub icon={<Inbox />} label="Projects">
+              <SidebarMenuSubItem>
+                <SidebarMenuSubButton render={<RouterLink to="/drafts" />}>
+                  Drafts
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            </SidebarMenuSub>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>Ada Moss</SidebarFooter>
+    </Sidebar>
+    <SidebarInset>
+      <SidebarTrigger />
+    </SidebarInset>
+  </SidebarProvider>
+)
 
-function screenIs(size: 'small' | 'large') {
+const screenIs = (size: 'small' | 'large') => {
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: size === 'small' && query === '(width < 48rem)',
     media: query,

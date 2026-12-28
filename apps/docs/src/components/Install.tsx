@@ -15,7 +15,7 @@ interface InstallProps {
 }
 
 /** The three install options of a component. */
-export function Install({ address = '', dependencies = '', children }: InstallProps) {
+export const Install = ({ address = '', dependencies = '', children }: InstallProps) => {
   const [option, setOption] = usePreference('install-option', options, 'command')
   const code = Children.toArray(children)
   const files = code.slice(0, -1)

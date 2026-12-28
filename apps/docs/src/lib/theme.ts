@@ -19,14 +19,14 @@ export const themeScript = `(() => {
   addEventListener('storage', apply)
 })()`
 
-function watchTheme(onChange: () => void) {
+const watchTheme = (onChange: () => void) => {
   const observer = new MutationObserver(onChange)
   observer.observe(document.documentElement, { attributeFilter: ['class'] })
   return () => observer.disconnect()
 }
 
 /** Whether the page is dark, and a function that changes and remembers it. */
-export function useTheme() {
+export const useTheme = () => {
   const isDark = useSyncExternalStore(
     watchTheme,
     () => document.documentElement.classList.contains('dark'),

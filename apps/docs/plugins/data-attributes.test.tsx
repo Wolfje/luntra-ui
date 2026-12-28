@@ -15,7 +15,7 @@ import { expect, test } from 'vitest'
 import { dataAttributes } from './remark-data-attributes'
 
 /** The documented attributes of one part. */
-function documented(component: string, part: string) {
+const documented = (component: string, part: string) => {
   const attributes = dataAttributes(component).find((entry) => entry.part === part)?.attributes
   return attributes?.map(({ name }) => name) ?? []
 }

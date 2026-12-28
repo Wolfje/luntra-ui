@@ -17,17 +17,17 @@ import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 type Node =
   SearchResultRecord['hastContent'] | SearchResultRecord['hastContent']['children'][number]
 
-function textOf(node: Node): string {
+const textOf = (node: Node): string => {
   if (node.type === 'text') return node.value
   return 'children' in node ? node.children.map(textOf).join('') : ''
 }
 
 /** The search button. Control or Command with K opens it from anywhere. */
-export function Search() {
+export const Search = () => {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    function onKeyDown(event: globalThis.KeyboardEvent) {
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key.toLowerCase() !== 'k' || !(event.ctrlKey || event.metaKey)) return
       if (event.shiftKey || event.altKey) return
       event.preventDefault()
@@ -65,7 +65,7 @@ export function Search() {
   )
 }
 
-function SearchPanel({ onPick }: { onPick: () => void }) {
+const SearchPanel = ({ onPick }: { onPick: () => void }) => {
   const { search, onSearchChange, data, isLoading, error } = useStaticSearch({
     from: `${import.meta.env.BASE_URL}search.json`,
   })
@@ -89,7 +89,7 @@ function SearchPanel({ onPick }: { onPick: () => void }) {
             : `${results.length} results`
 
   /** Arrow keys move between the search field and the results. */
-  function onKeyDown(event: KeyboardEvent) {
+  const onKeyDown = (event: KeyboardEvent) => {
     const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
     if (!step) return
     const stops = [...(panel.current?.querySelectorAll<HTMLElement>('input, a') ?? [])]

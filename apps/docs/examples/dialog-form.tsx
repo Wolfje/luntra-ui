@@ -12,11 +12,11 @@ import {
 } from '@wolfje/luntra-ui'
 import { useState } from 'react'
 
-export default function DialogForm() {
+const DialogForm = () => {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('Aurora')
 
-  function rename(data: FormData) {
+  const rename = (data: FormData) => {
     setName(String(data.get('name')))
     setOpen(false)
   }
@@ -40,3 +40,5 @@ export default function DialogForm() {
     </Dialog>
   )
 }
+
+export default DialogForm

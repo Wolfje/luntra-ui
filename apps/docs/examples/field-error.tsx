@@ -1,7 +1,7 @@
 import { Field, FieldDescription, FieldError, FieldLabel, Input } from '@wolfje/luntra-ui'
 import { useState } from 'react'
 
-export default function FieldWithError() {
+const FieldWithError = () => {
   const [address, setAddress] = useState('acme')
   const error = address.includes('.') ? undefined : 'Add an ending, like acme.com.'
 
@@ -17,3 +17,5 @@ export default function FieldWithError() {
     </Field>
   )
 }
+
+export default FieldWithError

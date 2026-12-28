@@ -39,7 +39,7 @@ const index = createSearchAPI('advanced', {
   ],
 })
 
-async function renderAt(url: string, children: ReactNode) {
+const renderAt = async (url: string, children: ReactNode) => {
   const router = createRouter({
     routeTree: createRootRoute({ component: () => children }),
     history: createMemoryHistory({ initialEntries: [url] }),

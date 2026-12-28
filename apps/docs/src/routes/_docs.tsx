@@ -8,13 +8,7 @@ const loadNavigation = createServerFn({ method: 'GET' })
   .middleware([staticFunctionMiddleware])
   .handler(() => getNavigation())
 
-export const Route = createFileRoute('/_docs')({
-  loader: async () => ({ navigation: await loadNavigation() }),
-  staleTime: Number.POSITIVE_INFINITY,
-  component: DocsRoute,
-})
-
-function DocsRoute() {
+const DocsRoute = () => {
   const { navigation } = Route.useLoaderData()
   return (
     <DocsLayout navigation={navigation}>
@@ -22,3 +16,9 @@ function DocsRoute() {
     </DocsLayout>
   )
 }
+
+export const Route = createFileRoute('/_docs')({
+  loader: async () => ({ navigation: await loadNavigation() }),
+  staleTime: Number.POSITIVE_INFINITY,
+  component: DocsRoute,
+})

@@ -14,7 +14,7 @@ afterAll(() => rmSync(outDir, { recursive: true }))
 test('a component is copied under the name and folder shadcn users expect', () => {
   const [file] = read('button').files
   expect(file.path).toMatch(/\/ui\/button\.tsx$/)
-  expect(file.content).toContain('export function Button(')
+  expect(file.content).toContain('export const Button = (')
   expect(file.content).toContain("from '@/registry/luntra/lib/cn'")
   expect(file.content).not.toMatch(/from '\./)
 })

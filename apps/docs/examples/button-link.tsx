@@ -1,9 +1,9 @@
 import { buttonVariants } from '@wolfje/luntra-ui'
 
-export default function ButtonLink() {
-  return (
-    <a href="https://base-ui.com" className={buttonVariants({ variant: 'outline' })}>
-      Read about Base UI
-    </a>
-  )
-}
+const ButtonLink = () => (
+  <a href="https://base-ui.com" className={buttonVariants({ variant: 'outline' })}>
+    Read about Base UI
+  </a>
+)
+
+export default ButtonLink

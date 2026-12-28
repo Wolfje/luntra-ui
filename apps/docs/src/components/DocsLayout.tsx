@@ -20,13 +20,13 @@ import { SkipLink } from './SkipLink'
 import { ThemeSwitch } from './ThemeSwitch'
 
 /** The header and navigation around every docs page. */
-export function DocsLayout({
+export const DocsLayout = ({
   navigation,
   children,
 }: {
   navigation: NavigationGroup[]
   children: ReactNode
-}) {
+}) => {
   const path = useLocation({ select: (location) => location.pathname.replace(/\/$/, '') })
   return (
     <SidebarProvider>

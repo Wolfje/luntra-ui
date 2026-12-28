@@ -8,22 +8,7 @@ import {
 import { themeScript } from '@/lib/theme'
 import appCss from '@/styles/app.css?url'
 
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Luntra UI' },
-    ],
-    links: [
-      { rel: 'stylesheet', href: appCss },
-      { rel: 'icon', type: 'image/svg+xml', href: `${import.meta.env.BASE_URL}favicon.svg` },
-    ],
-  }),
-  component: RootComponent,
-})
-
-function RootComponent() {
+const RootComponent = () => {
   // 404.html is shown at other addresses, where React would expect a different page. It stays plain HTML.
   const isNotFoundFile = useRouterState({ select: (state) => state.location.pathname === '/404' })
   return (
@@ -41,3 +26,18 @@ function RootComponent() {
     </html>
   )
 }
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { title: 'Luntra UI' },
+    ],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', type: 'image/svg+xml', href: `${import.meta.env.BASE_URL}favicon.svg` },
+    ],
+  }),
+  component: RootComponent,
+})

@@ -7,5 +7,6 @@
     "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" }
   },
   "css": { "parser": { "tailwindDirectives": true } },
+  "plugins": ["./biome/arrow-functions.grit"],
   "linter": { "enabled": true }
 }

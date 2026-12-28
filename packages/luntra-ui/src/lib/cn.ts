@@ -17,9 +17,7 @@ const twMerge = extendTailwindMerge({
 })
 
 /** Joins class names. When two set the same thing, the later one wins. */
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 
 type ClassName<State> = string | ((state: State) => string | undefined) | undefined
 
@@ -27,8 +25,5 @@ type ClassName<State> = string | ((state: State) => string | undefined) | undefi
  * Adds an app's `className` to a component's own classes. Base UI also accepts a function
  * there, which is passed on only when the app uses one: Server Components can't send functions.
  */
-export function withClassName<State>(own: string, className: ClassName<State>) {
-  return typeof className === 'function'
-    ? (state: State) => cn(own, className(state))
-    : cn(own, className)
-}
+export const withClassName = <State>(own: string, className: ClassName<State>) =>
+  typeof className === 'function' ? (state: State) => cn(own, className(state)) : cn(own, className)

@@ -19,24 +19,7 @@ const findPage = createServerFn({ method: 'GET' })
 
 const docsRoute = getRouteApi('/_docs')
 
-export const Route = createFileRoute('/_docs/docs/$')({
-  loader: async ({ params }) => {
-    const page = await findPage({ data: params._splat?.split('/').filter(Boolean) ?? [] })
-    await docsClient.getPage(page.path)?.preload()
-    return page
-  },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} | Luntra UI` },
-          { name: 'description', content: loaderData.description },
-        ]
-      : [],
-  }),
-  component: DocsPage,
-})
-
-function DocsPage() {
+const DocsPage = () => {
   const { path, url, title, description } = Route.useLoaderData()
   const { navigation } = docsRoute.useLoaderData()
   const page = docsClient.getPage(path)
@@ -58,3 +41,20 @@ function DocsPage() {
     </div>
   )
 }
+
+export const Route = createFileRoute('/_docs/docs/$')({
+  loader: async ({ params }) => {
+    const page = await findPage({ data: params._splat?.split('/').filter(Boolean) ?? [] })
+    await docsClient.getPage(page.path)?.preload()
+    return page
+  },
+  head: ({ loaderData }) => ({
+    meta: loaderData
+      ? [
+          { title: `${loaderData.title} | Luntra UI` },
+          { name: 'description', content: loaderData.description },
+        ]
+      : [],
+  }),
+  component: DocsPage,
+})

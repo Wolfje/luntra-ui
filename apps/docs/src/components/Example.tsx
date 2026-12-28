@@ -8,7 +8,7 @@ interface ExampleProps {
 }
 
 /** A running example, with its code in a second tab. */
-export function Example({ children }: ExampleProps) {
+export const Example = ({ children }: ExampleProps) => {
   const [preview, code] = Children.toArray(children)
   return (
     <Tabs defaultValue="preview" className="mt-4">

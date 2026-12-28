@@ -39,7 +39,7 @@ export function dataAttributes(component: string) {
       ([, original = '', local = '', module = '']) => [local, { original, module }],
     ),
   )
-  return source.split(/^export function /m).flatMap((code) => {
+  return source.split(/^export const (?=[A-Z]\w* = \()/m).flatMap((code) => {
     const target = code.match(/<(Base\w+)(?:\.(\w+))?\s+\{\.\.\.props\}/)
     const base = modules.get(target?.[1] ?? '')
     if (!base) return []

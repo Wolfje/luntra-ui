@@ -17,7 +17,7 @@ import {
 } from './Field'
 
 /** The text a screen reader adds after a control's name. */
-function description(control: HTMLElement) {
+const description = (control: HTMLElement) => {
   const ids = control.getAttribute('aria-describedby')?.split(' ') ?? []
   return ids.map((id) => document.getElementById(id)?.textContent).join(' ')
 }
