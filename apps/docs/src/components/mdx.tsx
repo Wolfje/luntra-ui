@@ -21,6 +21,8 @@ import { Screen } from './Screen'
 import * as tokenParts from './Tokens'
 
 export const mdxComponents: MDXComponents = {
+  // Every page has its own title. The package's changelog, which the Changelog page includes, brings another.
+  h1: () => null,
   h2: (props) => <h2 {...props} className="mt-12 scroll-mt-20 text-heading" />,
   h3: (props) => <h3 {...props} className="mt-8 scroll-mt-20 font-semibold text-body" />,
   p: (props) => <p {...props} className="mt-4 text-body" />,
