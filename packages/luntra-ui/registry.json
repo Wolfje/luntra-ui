@@ -7,6 +7,7 @@
     "src/components/Dialog/registry.json",
     "src/components/Field/registry.json",
     "src/components/Input/registry.json",
+    "src/components/Sidebar/registry.json",
     "src/components/Tabs/registry.json"
   ],
   "items": [

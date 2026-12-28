@@ -1,0 +1,92 @@
+---
+title: Sidebar
+description: An app's navigation. It collapses to icons, and is a drawer on small screens.
+---
+
+<Example name="sidebar-basic" />
+
+## Install
+
+<Install name="sidebar" />
+
+## Examples
+
+### With your router's links
+
+The examples use buttons so that you stay on this page. In an app, pass your router's link to `render`, and set `isActive` on the current page.
+
+```tsx
+<SidebarMenuItem>
+  <SidebarMenuButton icon={<House />} isActive={pathname === '/'} render={<Link to="/" />}>
+    Home
+  </SidebarMenuButton>
+</SidebarMenuItem>
+```
+
+### Pages below an item
+
+`SidebarMenuSub` holds its own pages. Set `isActive` on it when one of them is the current page, so that it stays marked while its pages are hidden.
+
+```tsx
+<SidebarMenuSub icon={<Folder />} label="Projects" isActive={pathname.startsWith('/projects')}>
+  <SidebarMenuSubItem>
+    <SidebarMenuSubButton render={<Link to="/projects/drafts" />}>Drafts</SidebarMenuSubButton>
+  </SidebarMenuSubItem>
+</SidebarMenuSub>
+```
+
+### Remember whether it was collapsed
+
+Keep `open` yourself and save it where you like, such as a cookie.
+
+```tsx
+<SidebarProvider open={open} onOpenChange={setOpen}>
+```
+
+### Always open
+
+Use `collapsible="none"` when the pages have no icons. It is still a drawer on small screens.
+
+```tsx
+<Sidebar collapsible="none">
+```
+
+## Parts and props
+
+Every part also takes the props of the element it renders.
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `SidebarProvider` | Holds the sidebar and the page | `defaultOpen`, or `open` with `onOpenChange` |
+| `Sidebar` | The navigation | `aria-label` (`Main` by default) and `collapsible`: `icon` or `none` |
+| `SidebarTrigger` | Collapses the sidebar, or opens the drawer | Every prop of [Button](/docs/components/button) |
+| `SidebarInset` | The page beside the sidebar | |
+| `SidebarHeader` | Stays at the top | |
+| `SidebarContent` | Holds the groups and scrolls | |
+| `SidebarFooter` | Stays at the bottom | |
+| `SidebarGroup` | Pages that belong together | |
+| `SidebarGroupLabel` | The group's name | |
+| `SidebarMenu` | A list of pages | |
+| `SidebarMenuItem` | Holds one page | |
+| `SidebarMenuButton` | One page | `icon`, `badge`, `isActive`, `size`, `render` |
+| `SidebarMenuSub` | An item with its own pages | `label`, `icon`, `defaultOpen`, `isActive` |
+| `SidebarMenuSubItem` | Holds one of those pages | |
+| `SidebarMenuSubButton` | One of those pages | `badge`, `isActive`, `render` |
+
+`useSidebar` gives any component inside the provider the state and `toggleSidebar`.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Control+B, or Command+B | Collapses or opens the sidebar, or the drawer on small screens |
+| Tab and Shift+Tab | Move between the items |
+| Enter or Space | Opens a page, or shows the pages below an item |
+| Escape | Closes the drawer, or the popup beside the icons, and returns focus |
+
+## Accessibility
+
+- The sidebar is a navigation landmark. Give each one its own `aria-label` when a page has more than one.
+- The current page has `aria-current` as well as a colour and bolder text.
+- Collapsed to icons, every item keeps its name for screen readers and shows it on hover and focus.
+- The drawer keeps focus inside, and closes when someone picks a link.

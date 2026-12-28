@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "An app's navigation. It collapses to icons, and is a drawer on small screens.",
+      "files": [
+        {
+          "path": "Sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
