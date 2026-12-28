@@ -1,0 +1,54 @@
+---
+title: NavigationMenu
+description: The links at the top of a website.
+---
+
+<Example name="navigation-menu-basic" />
+
+## Install
+
+<Install name="navigation-menu" />
+
+## Examples
+
+### With a router
+
+Pass your router's link to `render`. A router that marks the current page itself, such as TanStack Router, needs no `active`.
+
+```tsx
+<NavigationMenuLink render={<RouterLink to="/pricing" />}>Pricing</NavigationMenuLink>
+```
+
+## Parts and props
+
+Every part also takes the props of the element it renders.
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `NavigationMenu` | Holds everything, a `<nav>` | `aria-label`, `menuLabel` |
+| `NavigationMenuList` | Holds the items |  |
+| `NavigationMenuItem` | One link, or a trigger with its content |  |
+| `NavigationMenuTrigger` | Opens a panel with links |  |
+| `NavigationMenuContent` | The panel |  |
+| `NavigationMenuLink` | A link in the bar or in a panel | `href` or `render`, `active`, and in a panel `icon` and `description` |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none. Small screens use `data-panel-open` for a group that is open, and wider ones `data-popup-open`.
+
+<DataAttributes name="NavigationMenu" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves between the links and groups, and into an open panel |
+| Enter, Space or Down on a group | Opens its panel |
+| Escape | Closes the panel |
+
+## Accessibility
+
+- Mark the current page with `active`, for screen readers and by colour.
+- A panel opens when people point at a group, and also with a click or the keyboard.
+- On small screens the links are behind a menu button. They fill the screen below the `<header>` around the menu, and groups open in place. Name the button with `menuLabel`.
+- For an app that people sign in to, use the [Sidebar](/docs/components/sidebar).

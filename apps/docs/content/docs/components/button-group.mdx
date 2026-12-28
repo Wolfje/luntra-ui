@@ -1,0 +1,55 @@
+---
+title: ButtonGroup
+description: Joins buttons, menus, inputs and short text into one control.
+---
+
+<Example name="button-group-basic" />
+
+## Install
+
+<Install name="button-group" />
+
+## Examples
+
+### Split button
+
+The first half does what people want most, and a [DropdownMenu](/docs/components/dropdown-menu) has the rest. Buttons without a border need a `ButtonGroupSeparator` between them.
+
+<Example name="button-group-split" />
+
+### With an input and text
+
+<Example name="button-group-input" />
+
+### Vertical
+
+<Example name="button-group-vertical" />
+
+## Parts and props
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `ButtonGroup` | Holds the controls | `orientation`: `horizontal` or `vertical`, `aria-label` |
+| `ButtonGroupText` | Short text, such as `https://` |  |
+| `ButtonGroupSeparator` | A line between two buttons without a border | `orientation`: `vertical` by default |
+
+`ButtonGroup` takes every prop of a `<div>`, `ButtonGroupText` those of a `<span>`, and `ButtonGroupSeparator` those of a [Separator](/docs/components/separator).
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="ButtonGroup" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves between the controls |
+| Enter or Space | Presses the button |
+
+## Accessibility
+
+- Name the group with `aria-label`.
+- Every part does something of its own. To switch between views, use a [SegmentedControl](/docs/components/segmented-control).
+- On small screens every part is 48 pixels tall, and the group stays on one line. Keep it short enough to fit.

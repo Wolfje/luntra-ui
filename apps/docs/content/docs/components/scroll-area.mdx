@@ -1,0 +1,52 @@
+---
+title: ScrollArea
+description: A box that scrolls, with the same thin bars in every browser.
+---
+
+<Example name="scroll-area-basic" />
+
+## Install
+
+<Install name="scroll-area" />
+
+## Examples
+
+### Sideways
+
+<Example name="scroll-area-sideways" />
+
+### Both ways
+
+<Example name="scroll-area-both" />
+
+## Parts and props
+
+ScrollArea takes every prop of the root of [Base UI's Scroll Area](https://base-ui.com/react/components/scroll-area), and these:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `orientation` | `vertical`, `horizontal` or `both` | `vertical` | The ways it scrolls |
+| `fade` | `boolean` | `false` | Fades the content at an edge where more follows |
+| `aria-label` | `string` |  | Names the area |
+
+Give it a height, or a width when it scrolls sideways.
+
+### Data attributes
+
+Use them to style a state in `className`.
+
+<DataAttributes name="ScrollArea" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the area, when there is something to scroll |
+| Arrow keys | Scroll it |
+| Page Up, Page Down, Home and End | Scroll further |
+
+## Accessibility
+
+- Name it with `aria-label`, so that screen readers can say what scrolls.
+- The browser does the scrolling, so touch and the keyboard work as usual.
+- The bars stay in view, so that people see that there is more. On small screens they show only while scrolling.

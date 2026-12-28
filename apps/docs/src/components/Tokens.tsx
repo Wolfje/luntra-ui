@@ -1,3 +1,4 @@
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@wolfje/luntra-ui'
 import { Children, isValidElement, type ReactNode } from 'react'
 import { stepOf, tokens } from '@/lib/tokens'
 import { contrast, pairs } from '../../../../packages/luntra-ui/test/contrast'
@@ -75,21 +76,19 @@ export const Note = ({ children }: GroupProps) => (
   </div>
 )
 
-const cell = 'px-4 py-3 align-middle max-md:p-0'
-
 /** The colour roles of one group, with their value in light and dark and what they are for. */
 export const Roles = ({ children }: GroupProps) => (
-  <table className="mt-4 w-full text-left text-ui max-md:block">
-    <thead className="text-ink-muted max-md:sr-only">
-      <tr>
-        <th className="w-44 px-4 pb-2 pl-0 font-medium">Role</th>
-        <th className="w-32 px-4 pb-2 font-medium">Light</th>
-        <th className="w-32 px-4 pb-2 font-medium">Dark</th>
-        <th className="px-4 pb-2 font-medium">Use it for</th>
-      </tr>
-    </thead>
-    <tbody className="max-md:block">{parts(children)}</tbody>
-  </table>
+  <Table className="mt-4">
+    <TableHeader>
+      <TableRow>
+        <TableHead className="w-44">Role</TableHead>
+        <TableHead className="w-32">Light</TableHead>
+        <TableHead className="w-32">Dark</TableHead>
+        <TableHead>Use it for</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>{parts(children)}</TableBody>
+  </Table>
 )
 
 const Colour = ({ mode, value }: { mode: 'Light' | 'Dark'; value: string }) => (
@@ -112,18 +111,20 @@ const Colour = ({ mode, value }: { mode: 'Light' | 'Dark'; value: string }) => (
 export const Role = ({ name, children }: TokenProps) => {
   const { light, dark } = find(tokens.roles, name)
   return (
-    <tr className="border-line border-t max-md:grid max-md:grid-cols-2 max-md:gap-2 max-md:py-4">
-      <th scope="row" className={`${cell} pl-0 max-md:col-span-2`}>
+    <TableRow className="max-md:in-data-stacked:grid-cols-2 max-md:in-data-stacked:gap-y-2 max-md:in-data-stacked:py-4">
+      <TableHead scope="row" className="max-md:col-span-2">
         <Name>{name}</Name>
-      </th>
-      <td className={cell}>
+      </TableHead>
+      <TableCell className="max-md:in-data-stacked:even:text-left">
         <Colour mode="Light" value={light} />
-      </td>
-      <td className={cell}>
+      </TableCell>
+      <TableCell>
         <Colour mode="Dark" value={dark} />
-      </td>
-      <td className={`${cell} font-normal text-ink-muted max-md:col-span-2`}>{children}</td>
-    </tr>
+      </TableCell>
+      <TableCell className="text-ink-muted max-md:in-data-stacked:even:text-left max-md:col-span-2">
+        {children}
+      </TableCell>
+    </TableRow>
   )
 }
 
@@ -131,27 +132,27 @@ export const Role = ({ name, children }: TokenProps) => {
 export const Contrast = () => {
   const modes = ['light', 'dark'] as const
   return (
-    <table className="mt-4 w-full text-left text-ui">
-      <thead className="text-ink-muted">
-        <tr>
-          <th className="pb-2 font-medium">Pair</th>
-          <th className="w-28 pb-2 font-medium max-md:w-20">Light</th>
-          <th className="w-28 pb-2 font-medium max-md:w-20">Dark</th>
-        </tr>
-      </thead>
-      <tbody>
+    <Table mobile="scroll" className="mt-4">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Pair</TableHead>
+          <TableHead className="w-28 max-md:w-20 max-md:px-2">Light</TableHead>
+          <TableHead className="w-28 max-md:w-20 max-md:px-2">Dark</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
         {pairs.map(({ front, back, minimum }) => (
-          <tr key={`${front} ${back}`} className="border-line border-t">
-            <th scope="row" className="py-2 pr-3 font-normal">
+          <TableRow key={`${front} ${back}`}>
+            <TableHead scope="row" className="font-normal">
               <Name>{front}</Name> on <Name>{back}</Name>
-            </th>
+            </TableHead>
             {modes.map((mode) => {
               const color = find(tokens.roles, front)[mode]
               const backgroundColor = find(tokens.roles, back)[mode]
               // Rounded down, so that it never looks better than it is.
               const ratio = Math.floor(contrast(color, backgroundColor) * 10) / 10
               return (
-                <td key={mode} className="py-1.5 pr-2">
+                <TableCell key={mode} className="max-md:px-2">
                   <span
                     className="flex h-9 items-center justify-center gap-2 rounded-control border border-line font-semibold"
                     style={{
@@ -171,13 +172,13 @@ export const Contrast = () => {
                     </span>
                     {ratio.toFixed(1)}
                   </span>
-                </td>
+                </TableCell>
               )
             })}
-          </tr>
+          </TableRow>
         ))}
-      </tbody>
-    </table>
+      </TableBody>
+    </Table>
   )
 }
 

@@ -1,6 +1,5 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@wolfje/luntra-ui'
+import { Link, Tabs, TabsContent, TabsList, TabsTrigger } from '@wolfje/luntra-ui'
 import { Children, type ReactNode } from 'react'
-import { linkClasses } from '@/lib/linkClasses'
 import { usePreference } from '@/lib/usePreference'
 import { Command } from './Command'
 
@@ -25,9 +24,7 @@ export const Install = ({ address = '', dependencies = '', children }: InstallPr
     <>
       <p className="mt-4">
         For your first component,{' '}
-        <a href={`${import.meta.env.BASE_URL}docs/installation#${option}`} className={linkClasses}>
-          set up your app
-        </a>{' '}
+        <Link href={`${import.meta.env.BASE_URL}docs/installation#${option}`}>set up your app</Link>{' '}
         before you add it.
       </p>
       <Tabs value={option} onValueChange={setOption} className="mt-4">

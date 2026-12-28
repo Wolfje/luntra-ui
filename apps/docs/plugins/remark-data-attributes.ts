@@ -16,7 +16,8 @@ interface DataAttribute {
 
 /** What Base UI's own docs, which come with the package, say about one of its parts. */
 function baseAttributes(component: string, part: string): DataAttribute[] {
-  const docs = read(`node_modules/@base-ui/react/docs/react/components/${component}.md`)
+  const file = component === 'radio' ? 'radio-group' : component
+  const docs = read(`node_modules/@base-ui/react/docs/react/components/${file}.md`)
   const [, section = ''] = docs.split(`**${part} Data Attributes:**\n`)
   const [table = ''] = section.trimStart().split('\n\n')
   return [...table.matchAll(/^\| (data-[\w-]+) +\| (.*?) +\| (.*?) +\|$/gm)].map(
@@ -39,19 +40,35 @@ export function dataAttributes(component: string): { part: string; attributes: D
       ([, original = '', local = '', module = '']) => [local, { original, module }],
     ),
   )
-  return source.split(/^export const (?=[A-Z]\w* = \()/m).flatMap((code) => {
-    const target = code.match(/<(\w+)(?:\.(\w+))?\s+\{\.\.\.props\}/)
-    const base = modules.get(target?.[1] ?? '')
-    const part = code.match(/^\w+/)?.[0] ?? ''
-    if (!base) {
-      // Some parts are made of another component's part, such as AlertDialogTitle of DialogTitle.
-      const other = [...source.matchAll(/import \{([^}]*)\} from '\.\.\/(\w+)\//g)].find(
-        ([, names]) => names?.split(/[\s,]+/).includes(target?.[1] ?? ''),
-      )?.[2]
-      const inherited = other && dataAttributes(other).find((entry) => entry.part === target?.[1])
-      return inherited ? [{ ...inherited, part }] : []
-    }
-    return [{ part, attributes: baseAttributes(base.module, target?.[2] ?? base.original) }]
+  const others = [...source.matchAll(/import \{([^}]*)\} from '\.\.\/(\w+)\//g)].map(
+    ([, names = '', other = '']) => ({ names: names.split(/[\s,]+/), other }),
+  )
+  const parts = source.split(/^(?=(?:export )?const [A-Z]\w* = \()/m).flatMap((code) => {
+    const [, exported, part] = code.match(/^(export )?const (\w+)/) ?? []
+    return part ? [{ part, isExported: exported !== undefined, code }] : []
+  })
+
+  /** Follows a part to the Base UI parts it renders. It can be another on small screens. */
+  const attributesOf = (code: string): DataAttribute[] | undefined => {
+    const rendered = [...code.matchAll(/<(\w+)(?:\.(\w+))?\s+\{\.\.\.props\}/g)].flatMap(
+      ([, name = '', member]) => {
+        const base = modules.get(name)
+        if (base) return [baseAttributes(base.module, member ?? base.original)]
+        const local = parts.find(({ part }) => part === name)
+        // Some parts are made of another component's part, such as AlertDialogTitle of DialogTitle.
+        const other = others.find(({ names }) => names.includes(name))?.other
+        const found = local
+          ? attributesOf(local.code)
+          : other && dataAttributes(other).find(({ part }) => part === name)?.attributes
+        return found ? [found] : []
+      },
+    )
+    if (rendered.length === 0) return undefined
+    return [...new Map(rendered.flat().map((attribute) => [attribute.name, attribute])).values()]
+  }
+  return parts.flatMap(({ part, isExported, code }) => {
+    const attributes = isExported && attributesOf(code)
+    return attributes ? [{ part, attributes }] : []
   })
 }
 

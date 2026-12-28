@@ -1,0 +1,41 @@
+---
+title: Alert
+description: A message that stays on the page, next to what it is about.
+---
+
+<Example name="alert-basic" />
+
+## Install
+
+<Install name="alert" />
+
+## Examples
+
+### A message that appears later
+
+Set `role="alert"`, so that screen readers say it when it appears. Leave it out for a message that is there from the start.
+
+<Example name="alert-later" />
+
+## Parts and props
+
+Every part also takes the props of the element it renders.
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Alert` | The message, with its icon | `variant`: `info`, `success`, `warning` or `destructive`, `role` |
+| `AlertTitle` | What happened, in a few words |  |
+| `AlertDescription` | What it means, or what to do |  |
+
+### Data attributes
+
+Alert has no data attributes.
+
+## Keyboard
+
+An alert takes no focus. Links and buttons in it work as usual.
+
+## Accessibility
+
+- Say in words what is wrong. The icon and colour only support it, and screen readers skip them.
+- `role="alert"` interrupts what a screen reader is saying. For news that can wait, use `role="status"` on an element that is always on the page, and put the alert in it.

@@ -1,0 +1,66 @@
+---
+title: DropdownMenu
+description: The actions for one thing, behind a button.
+---
+
+<Example name="dropdown-menu-basic" />
+
+## Install
+
+<Install name="dropdown-menu" />
+
+## Examples
+
+### Choices
+
+Ticks turn something on or off, and of the items in a radio group one is chosen. The menu stays open, so that people can change more than one.
+
+<Example name="dropdown-menu-choices" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Menu](https://base-ui.com/react/components/menu).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `DropdownMenu` | Holds everything | `open` with `onOpenChange` |
+| `DropdownMenuTrigger` | Opens the menu | `render` |
+| `DropdownMenuContent` | The menu | `title`, `side`, `align`, `sideOffset` |
+| `DropdownMenuGroup` | Items that belong together |  |
+| `DropdownMenuLabel` | Names the group it is in |  |
+| `DropdownMenuItem` | One action | `onClick`, `variant`: `default` or `destructive`, `disabled`, `closeOnClick` |
+| `DropdownMenuCheckboxItem` | Turns something on or off | `checked` with `onCheckedChange`, or `defaultChecked` |
+| `DropdownMenuRadioGroup` | Items of which one is chosen | `value` with `onValueChange`, or `defaultValue` |
+| `DropdownMenuRadioItem` | One choice | `value` |
+| `DropdownMenuSeparator` | A line between groups |  |
+| `DropdownMenuShortcut` | The keys that do the same, such as `Ctrl D` |  |
+| `DropdownMenuSub` | A menu inside a menu |  |
+| `DropdownMenuSubTrigger` | The item that opens it |  |
+| `DropdownMenuSubContent` | The menu it opens | `backLabel` |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="DropdownMenu" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Enter, Space or Down on the button | Opens the menu |
+| Up and Down | Move between the items |
+| Home and End | Move to the first and the last item |
+| A letter | Moves to the next item that starts with it |
+| Enter or Space | Runs the action |
+| Right and Left | Open and close a sub-menu |
+| Escape | Closes the menu and returns focus to the button |
+
+## Accessibility
+
+- A button with only an icon needs an `aria-label`. It also names the menu.
+- Put what people use most on top, and what removes something last.
+- A shortcut in the menu only shows the keys. Your app has to listen for them.
+- A label needs a group around it, so that screen readers say it with the items.
+- On small screens the menu is a sheet at the bottom, and a sub-menu takes its place, with a way back on top.
+- With `title`, small screens show what the menu is about, because there it isn't beside its button.

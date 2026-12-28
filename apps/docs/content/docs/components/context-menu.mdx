@@ -1,0 +1,58 @@
+---
+title: ContextMenu
+description: The actions for the thing that people right-click, or press and hold.
+---
+
+<Example name="context-menu-basic" />
+
+## Install
+
+<Install name="context-menu" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Context Menu](https://base-ui.com/react/components/context-menu).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `ContextMenu` | Holds everything | `onOpenChange` |
+| `ContextMenuTrigger` | What the menu belongs to. It stays marked while the menu is open | `render` |
+| `ContextMenuContent` | The menu | `title`: the name of what it belongs to |
+| `ContextMenuGroup` | Items that belong together |  |
+| `ContextMenuLabel` | Names the group it is in |  |
+| `ContextMenuItem` | One action | `onClick`, `variant`: `default` or `destructive`, `disabled`, `closeOnClick` |
+| `ContextMenuCheckboxItem` | Turns something on or off | `checked` with `onCheckedChange`, or `defaultChecked` |
+| `ContextMenuRadioGroup` | Items of which one is chosen | `value` with `onValueChange`, or `defaultValue` |
+| `ContextMenuRadioItem` | One choice | `value` |
+| `ContextMenuSeparator` | A line between groups |  |
+| `ContextMenuShortcut` | The keys that do the same, such as `Ctrl D` |  |
+| `ContextMenuSub` | A menu inside a menu |  |
+| `ContextMenuSubTrigger` | The item that opens it |  |
+| `ContextMenuSubContent` | The menu it opens | `backLabel` |
+
+### Data attributes
+
+Use them to style a state in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="ContextMenu" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Shift+F10 or the menu key | Opens the menu of what has focus |
+| Up and Down | Move between the items |
+| Home and End | Move to the first and the last item |
+| A letter | Moves to the next item that starts with it |
+| Enter or Space | Runs the action |
+| Right and Left | Open and close a sub-menu |
+| Escape | Closes the menu |
+
+## Accessibility
+
+- Not everyone finds a context menu. Offer the same actions in a visible place too, such as a [DropdownMenu](/docs/components/dropdown-menu).
+- To open it with the keyboard, the trigger has to take focus. Render it as a button or a link.
+- `title` names the menu for screen readers. Small screens show it above the items.
+- A shortcut in the menu only shows the keys. Your app has to listen for them.
+- A label needs a group around it, so that screen readers say it with the items.
+- On small screens the menu is a sheet at the bottom, and a sub-menu takes its place, with a way back on top.

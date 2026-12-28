@@ -1,12 +1,19 @@
-import { Link } from '@tanstack/react-router'
+import { Link as RouterLink } from '@tanstack/react-router'
+import {
+  Link,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@wolfje/luntra-ui'
 import type { MDXComponents } from 'mdx/types'
-import { linkClasses } from '@/lib/linkClasses'
 import { themeScript } from '@/lib/theme'
 import { CodeBlock } from './CodeBlock'
 import { Command } from './Command'
 import { Example } from './Example'
 import { Install } from './Install'
-import { Cell, HeaderCell, Table } from './Table'
 import * as tokenParts from './Tokens'
 
 export const mdxComponents: MDXComponents = {
@@ -15,22 +22,24 @@ export const mdxComponents: MDXComponents = {
   p: (props) => <p {...props} className="mt-4 text-body" />,
   ul: (props) => <ul {...props} className="mt-4 grid list-disc gap-2 pl-5 text-body" />,
   ol: (props) => <ol {...props} className="mt-4 grid list-decimal gap-2 pl-5 text-body" />,
-  a: ({ href = '', ...props }) => {
-    return href.startsWith('/') ? (
-      <Link {...props} to={href} className={linkClasses} />
+  a: ({ href = '', ...props }) =>
+    href.startsWith('/') ? (
+      <Link {...props} render={<RouterLink to={href} />} />
     ) : (
-      <a {...props} href={href} className={linkClasses} />
-    )
-  },
+      <Link {...props} href={href} external={!href.startsWith('#')} />
+    ),
   code: (props) => (
     <code
       {...props}
       className="rounded-tag bg-sunken px-1 py-0.5 font-mono text-[0.9em] in-[pre]:bg-transparent in-[pre]:p-0 in-[pre]:text-[1em]"
     />
   ),
-  table: Table,
-  th: HeaderCell,
-  td: Cell,
+  table: (props) => <Table {...props} mobile="scroll" className="mt-4" />,
+  thead: TableHeader,
+  tbody: TableBody,
+  tr: TableRow,
+  th: TableHead,
+  td: (props) => <TableCell {...props} className="align-top" />,
   pre: CodeBlock,
   Command,
   Example,

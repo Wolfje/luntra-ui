@@ -1,0 +1,57 @@
+---
+title: Toggle
+description: A button that stays on or off.
+---
+
+<Example name="toggle-basic" />
+
+## Install
+
+<Install name="toggle" />
+
+## Examples
+
+### Outline
+
+Use it when the toggle stands alone. The plain one is for toolbars.
+
+<Example name="toggle-outline" />
+
+### Sizes
+
+<Example name="toggle-sizes" />
+
+### Disabled
+
+<Example name="toggle-disabled" />
+
+## Parts and props
+
+Toggle takes every prop of [Base UI's Toggle](https://base-ui.com/react/components/toggle), and these:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `default` or `outline` | `default` | Its look |
+| `size` | `sm`, `default` or `lg` | `default` | Its height |
+| `pressed` | `boolean` |  | Whether it is on. Use with `onPressedChange` |
+| `defaultPressed` | `boolean` | `false` | Whether it starts on |
+| `disabled` | `boolean` | `false` | Ignores presses |
+
+### Data attributes
+
+Use them to style a state in `className`.
+
+<DataAttributes name="Toggle" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus to the toggle |
+| Enter or Space | Turns it on or off |
+
+## Accessibility
+
+- A toggle is for a tool or a view option, such as Bold or Pin. For a setting in a form, use a switch.
+- Keep the label the same in both states. Screen readers already say whether it is pressed.
+- A toggle with only an icon needs an `aria-label`.
