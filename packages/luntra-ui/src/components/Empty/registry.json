@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Says what will be here and offers the first step.",
+      "files": [
+        {
+          "path": "Empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

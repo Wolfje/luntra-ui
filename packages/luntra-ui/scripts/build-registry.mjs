@@ -32,7 +32,14 @@ function themeFields() {
       light: declarations(css, ':root'),
       dark: declarations(css, '.dark'),
     },
-    css: { ':root': { 'color-scheme': 'light' }, '.dark': { 'color-scheme': 'dark' } },
+    css: {
+      ':root': { 'color-scheme': 'light' },
+      '.dark': { 'color-scheme': 'dark' },
+      '@keyframes indeterminate': {
+        from: { 'inset-inline-start': '-40%' },
+        to: { 'inset-inline-start': '100%' },
+      },
+    },
   }
 }
 

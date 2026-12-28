@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short message that confirms an action and leaves.",
+      "files": [
+        {
+          "path": "Toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "One person, file or setting in a row.",
+      "files": [
+        {
+          "path": "Item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ const twMerge = extendTailwindMerge({
       text: ['display', 'title', 'heading', 'body', 'ui', 'caption'],
       radius: ['tag', 'control', 'card', 'dialog'],
       ease: ['settle'],
+      animate: ['indeterminate'],
       spacing: ['sidebar', 'rail', 'drawer'],
       blur: ['scrim'],
       shadow: ['raised', 'overlay'],

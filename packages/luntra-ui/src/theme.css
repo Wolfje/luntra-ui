@@ -71,6 +71,17 @@
   --blur-scrim: 2px;
 
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-indeterminate: indeterminate 1.5s ease-in-out infinite;
+}
+
+@keyframes indeterminate {
+  from {
+    inset-inline-start: -40%;
+  }
+  to {
+    inset-inline-start: 100%;
+  }
 }
 
 /* Roles */

@@ -42,6 +42,7 @@ const mergeable = [
   { prefix: '--text-', utility: 'text', builtIn: 'text-base' },
   { prefix: '--radius-', utility: 'rounded', builtIn: 'rounded-full' },
   { prefix: '--ease-', utility: 'ease', builtIn: 'ease-in' },
+  { prefix: '--animate-', utility: 'animate', builtIn: 'animate-spin' },
   { prefix: '--spacing-', utility: 'w', builtIn: 'w-4' },
   { prefix: '--blur-', utility: 'backdrop-blur', builtIn: 'backdrop-blur-sm' },
   { prefix: '--shadow-', utility: 'shadow', builtIn: 'shadow-lg' },
