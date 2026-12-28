@@ -1,0 +1,51 @@
+---
+title: Popover
+description: A small panel beside a button, for a few settings or a short explanation.
+---
+
+<Example name="popover-basic" />
+
+## Install
+
+<Install name="popover" />
+
+## Examples
+
+### Side and alignment
+
+It opens below its button by default. It moves to the other side when there is no room.
+
+<Example name="popover-side" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Popover](https://base-ui.com/react/components/popover).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Popover` | Holds everything | `defaultOpen`, or `open` with `onOpenChange` |
+| `PopoverTrigger` | Opens the popover | `render` |
+| `PopoverContent` | The panel | `side`, `align`, `sideOffset`, `initialFocus` |
+| `PopoverTitle` | Names the popover |  |
+| `PopoverDescription` | A short explanation |  |
+| `PopoverClose` | Closes the popover | `render` |
+
+### Data attributes
+
+Use them to style a state, such as `data-[side=top]:shadow-none` in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Popover" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Enter or Space on the button | Opens the popover and moves focus into it |
+| Tab and Shift+Tab | Move between the controls inside |
+| Escape | Closes the popover and returns focus to the button |
+
+## Accessibility
+
+- Include a `PopoverTitle`, or an `aria-label` on `PopoverContent`, so that screen readers can name it.
+- A click outside closes it, so don't use it for work that people could lose.
+- On small screens it is as wide as the screen allows. For more than a few settings, use a [Sheet](/docs/components/sheet).

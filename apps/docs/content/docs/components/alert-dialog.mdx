@@ -1,0 +1,68 @@
+---
+title: AlertDialog
+description: A decision people have to make before they go on, such as deleting something for good.
+---
+
+<Example name="alert-dialog-basic" />
+
+## Install
+
+<Install name="alert-dialog" />
+
+## Examples
+
+### When to use it
+
+Use an AlertDialog when people must answer first. It closes only with its buttons or Escape. For a short task, such as a new name, use a [Dialog](/docs/components/dialog), which a click outside also closes. When people can undo the action, skip the question.
+
+### Another decision
+
+Not every decision is dangerous. Leave out `variant` for the default button.
+
+<Example name="alert-dialog-leave" />
+
+### While it is busy
+
+`AlertDialogAction` closes the dialog at once. To wait for an answer first, keep `open` yourself and use a Button.
+
+```tsx
+<Button variant="destructive" loading={isDeleting} onClick={deleteProject}>
+  Delete project
+</Button>
+```
+
+## Parts and props
+
+The parts look the same as those of [Dialog](/docs/components/dialog), and take the props of [Base UI's Alert Dialog](https://base-ui.com/react/components/alert-dialog).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `AlertDialog` | Holds everything | `defaultOpen`, or `open` with `onOpenChange` |
+| `AlertDialogTrigger` | Opens the dialog | `render` |
+| `AlertDialogContent` | The dialog, and the see-through layer behind it | `initialFocus`, `finalFocus` |
+| `AlertDialogHeader` | Holds the title and description |  |
+| `AlertDialogTitle` | Asks the question |  |
+| `AlertDialogDescription` | Says what will happen |  |
+| `AlertDialogFooter` | Holds the buttons, the safe one first |  |
+| `AlertDialogCancel` | The safe choice | Every prop of [Button](/docs/components/button) |
+| `AlertDialogAction` | Does it, and closes the dialog | Every prop of [Button](/docs/components/button) |
+
+### Data attributes
+
+Use them to style a state, such as `data-ending-style:opacity-0` in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="AlertDialog" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Enter or Space on the trigger | Opens the dialog and moves focus to the safe choice |
+| Tab and Shift+Tab | Move between the buttons |
+| Escape | Closes the dialog without doing anything, and returns focus |
+
+## Accessibility
+
+- Always include a title and a description. Screen readers read both when it opens.
+- Name the action on the button, such as “Delete project”, instead of “OK”.
+- On small screens it is a sheet at the bottom, with the main button on top.

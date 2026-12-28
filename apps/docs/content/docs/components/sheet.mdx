@@ -1,0 +1,54 @@
+---
+title: Sheet
+description: "A panel from the side of the screen, for work that belongs to the page: filters, details or a short form."
+---
+
+<Example name="sheet-basic" />
+
+## Install
+
+<Install name="sheet" />
+
+## Examples
+
+### Sides
+
+The right is the default. The bottom suits a phone best, because the buttons are close to the thumb.
+
+<Example name="sheet-sides" />
+
+## Parts and props
+
+Every part except `SheetHeader`, `SheetBody` and `SheetFooter` also takes the props of the matching part in [Base UI's Drawer](https://base-ui.com/react/components/drawer).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Sheet` | Holds everything | `side`: `right`, `left`, `top` or `bottom`. `defaultOpen`, or `open` with `onOpenChange` |
+| `SheetTrigger` | Opens the sheet | `render` |
+| `SheetContent` | The panel, and the see-through layer behind it | `initialFocus`, `finalFocus` |
+| `SheetHeader` | Holds the title and description, with a close button | `closeLabel` (`Close`) |
+| `SheetTitle` | Names the sheet |  |
+| `SheetDescription` | Says what it is for |  |
+| `SheetBody` | The content, which scrolls |  |
+| `SheetFooter` | Holds the buttons, the main one last |  |
+| `SheetClose` | Closes the sheet | `render` |
+
+### Data attributes
+
+Use them to style a state, such as `data-swiping:shadow-none` in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Sheet" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Enter or Space on the trigger | Opens the sheet and moves focus into it |
+| Tab and Shift+Tab | Move between the controls inside the sheet |
+| Escape | Closes the sheet and returns focus to the trigger |
+
+## Accessibility
+
+- Always include a `SheetTitle`. Screen readers use it as the sheet's name.
+- A swipe is never the only way to close it. The close button, Escape and a click outside work too.
+- For a decision, use an [AlertDialog](/docs/components/alert-dialog).

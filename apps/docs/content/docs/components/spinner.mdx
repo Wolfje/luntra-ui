@@ -1,0 +1,56 @@
+---
+title: Spinner
+description: Something is busy, and you do not know for how long.
+---
+
+<Example name="spinner-sizes" />
+
+## Install
+
+<Install name="spinner" />
+
+## Examples
+
+### Beside text
+
+It takes the colour of the text around it. Set `aria-hidden` when the text already says what is happening.
+
+<Example name="spinner-text" />
+
+### In place of content
+
+<Example name="spinner-content" />
+
+### In a button
+
+Set `loading` on a [Button](/docs/components/button). It then shows a spinner and ignores presses.
+
+```tsx
+<Button loading>Publish</Button>
+```
+
+Wait a third of a second before you show a spinner, so that quick answers don't make it flash.
+
+## Props
+
+Spinner also takes every prop of a `<span>`.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `sm`, `default` or `lg`, which is 16, 24 or 32 pixels | `default` |
+| `label` | What screen readers hear | `Loading` |
+| `aria-hidden` | Keeps it silent, for when text beside it says the same | `false` |
+
+### Data attributes
+
+Spinner has no data attributes.
+
+## Keyboard
+
+A spinner can't be focused.
+
+## Accessibility
+
+- On its own it is a `status`, so screen readers say its `label` when it appears.
+- Say what is loading, such as `Loading projects`.
+- It fades instead of turning when the reader's system asks for less motion.

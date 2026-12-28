@@ -1,15 +1,25 @@
 import { render, screen } from '@testing-library/react'
 import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogTitle,
   Button,
+  Collapsible,
+  CollapsibleTrigger,
   Dialog,
   DialogContent,
   DialogTitle,
   Field,
   FieldLabel,
   Input,
+  Sheet,
+  SheetContent,
+  SheetTitle,
   Tabs,
   TabsList,
   TabsTrigger,
+  Toolbar,
+  ToolbarButton,
 } from '@wolfje/luntra-ui'
 import { expect, test } from 'vitest'
 import { dataAttributes } from './remark-data-attributes'
@@ -76,6 +86,46 @@ test.each([
     </Dialog>,
     () => screen.getByRole('dialog'),
     'data-open',
+  ],
+  [
+    'AlertDialog',
+    'AlertDialogContent',
+    <AlertDialog key="x" open>
+      <AlertDialogContent>
+        <AlertDialogTitle>x</AlertDialogTitle>
+      </AlertDialogContent>
+    </AlertDialog>,
+    () => screen.getByRole('alertdialog'),
+    'data-open',
+  ],
+  [
+    'Sheet',
+    'SheetContent',
+    <Sheet key="x" open>
+      <SheetContent>
+        <SheetTitle>x</SheetTitle>
+      </SheetContent>
+    </Sheet>,
+    () => screen.getByRole('dialog'),
+    'data-swipe-direction',
+  ],
+  [
+    'Collapsible',
+    'CollapsibleTrigger',
+    <Collapsible key="x" defaultOpen>
+      <CollapsibleTrigger>x</CollapsibleTrigger>
+    </Collapsible>,
+    () => screen.getByRole('button'),
+    'data-panel-open',
+  ],
+  [
+    'Toolbar',
+    'ToolbarButton',
+    <Toolbar key="x">
+      <ToolbarButton disabled>x</ToolbarButton>
+    </Toolbar>,
+    () => screen.getByRole('button'),
+    'data-disabled',
   ],
 ])('%s: the docs have the attributes of %s', (component, part, element, find, expected) => {
   render(element)

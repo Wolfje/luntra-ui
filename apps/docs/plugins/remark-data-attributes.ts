@@ -32,7 +32,7 @@ function baseAttributes(component: string, part: string): DataAttribute[] {
 }
 
 /** Each part of a component whose props go to a Base UI part, with that part's attributes. */
-export function dataAttributes(component: string) {
+export function dataAttributes(component: string): { part: string; attributes: DataAttribute[] }[] {
   const source = read(`src/components/${component}/${component}.tsx`)
   const modules = new Map(
     [...source.matchAll(/import \{ (\w+) as (\w+) \} from '@base-ui\/react\/([\w-]+)'/g)].map(
@@ -40,10 +40,17 @@ export function dataAttributes(component: string) {
     ),
   )
   return source.split(/^export const (?=[A-Z]\w* = \()/m).flatMap((code) => {
-    const target = code.match(/<(Base\w+)(?:\.(\w+))?\s+\{\.\.\.props\}/)
+    const target = code.match(/<(\w+)(?:\.(\w+))?\s+\{\.\.\.props\}/)
     const base = modules.get(target?.[1] ?? '')
-    if (!base) return []
     const part = code.match(/^\w+/)?.[0] ?? ''
+    if (!base) {
+      // Some parts are made of another component's part, such as AlertDialogTitle of DialogTitle.
+      const other = [...source.matchAll(/import \{([^}]*)\} from '\.\.\/(\w+)\//g)].find(
+        ([, names]) => names?.split(/[\s,]+/).includes(target?.[1] ?? ''),
+      )?.[2]
+      const inherited = other && dataAttributes(other).find((entry) => entry.part === target?.[1])
+      return inherited ? [{ ...inherited, part }] : []
+    }
     return [{ part, attributes: baseAttributes(base.module, target?.[2] ?? base.original) }]
   })
 }

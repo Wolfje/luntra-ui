@@ -9,10 +9,12 @@ import {
   Field,
   FieldLabel,
   Input,
+  Kbd,
+  KbdGroup,
 } from '@wolfje/luntra-ui'
 import { type SearchResultRecord, useStaticSearch } from 'fumadocs-core/search/client'
 import { SearchIcon, X } from 'lucide-react'
-import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { type KeyboardEvent, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 type Node =
   SearchResultRecord['hastContent'] | SearchResultRecord['hastContent']['children'][number]
@@ -22,9 +24,20 @@ const textOf = (node: Node): string => {
   return 'children' in node ? node.children.map(textOf).join('') : ''
 }
 
+const noChanges = () => () => {}
+
+/** The page is built without knowing the reader's computer, so it starts with Ctrl. */
+const useIsMac = () =>
+  useSyncExternalStore(
+    noChanges,
+    () => /Mac|iPhone|iPad/.test(navigator.platform),
+    () => false,
+  )
+
 /** The search button. Control or Command with K opens it from anywhere. */
 export const Search = () => {
   const [open, setOpen] = useState(false)
+  const isMac = useIsMac()
 
   useEffect(() => {
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -50,6 +63,11 @@ export const Search = () => {
       >
         <SearchIcon aria-hidden="true" />
         <span className="max-md:sr-only">Search docs</span>
+        {/* The button's aria-keyshortcuts tells screen readers. */}
+        <KbdGroup aria-hidden="true" className="max-md:hidden">
+          <Kbd>{isMac ? '⌘' : 'Ctrl'}</Kbd>
+          <Kbd>K</Kbd>
+        </KbdGroup>
       </DialogTrigger>
       <DialogContent className="relative flex max-w-xl flex-col overflow-hidden md:h-120">
         <DialogTitle>Search docs</DialogTitle>

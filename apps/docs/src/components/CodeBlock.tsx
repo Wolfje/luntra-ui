@@ -1,26 +1,9 @@
-import { Button } from '@wolfje/luntra-ui'
-import { Check, Copy } from 'lucide-react'
-import { type ComponentProps, useEffect, useRef, useState } from 'react'
+import { CopyButton } from '@wolfje/luntra-ui'
+import { type ComponentProps, useRef } from 'react'
 
 /** Code with a copy button. Works for highlighted code from MDX and for plain text. */
 export const CodeBlock = ({ title, className = '', children, ...props }: ComponentProps<'pre'>) => {
   const code = useRef<HTMLPreElement>(null)
-  const [result, setResult] = useState<'Copied' | 'Copying failed'>()
-
-  useEffect(() => {
-    if (!result) return
-    const timer = setTimeout(() => setResult(undefined), 2000)
-    return () => clearTimeout(timer)
-  }, [result])
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code.current?.textContent ?? '')
-      setResult('Copied')
-    } catch {
-      setResult('Copying failed')
-    }
-  }
 
   return (
     <figure className="relative mt-4 overflow-hidden rounded-card border border-line bg-sunken">
@@ -38,18 +21,12 @@ export const CodeBlock = ({ title, className = '', children, ...props }: Compone
       >
         {children}
       </pre>
-      <Button
-        variant="ghost"
-        size="icon"
+      <CopyButton
+        value={() => code.current?.textContent ?? ''}
+        size="sm"
         aria-label={title ? `Copy ${title}` : 'Copy code'}
-        onClick={copy}
-        className="absolute top-1 right-1 size-9 bg-sunken max-md:size-11"
-      >
-        {result === 'Copied' ? <Check aria-hidden /> : <Copy aria-hidden />}
-      </Button>
-      <span role="status" className="sr-only">
-        {result}
-      </span>
+        className="absolute top-1.5 right-0.5 bg-sunken"
+      />
     </figure>
   )
 }

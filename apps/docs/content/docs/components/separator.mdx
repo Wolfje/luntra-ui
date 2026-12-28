@@ -1,0 +1,48 @@
+---
+title: Separator
+description: A thin line between two parts. Try space first, and add a line only when space is not enough.
+---
+
+<Example name="separator-basic" />
+
+## Install
+
+<Install name="separator" />
+
+## Examples
+
+### Vertical
+
+Between short facts on one line. The row around it sets its height.
+
+<Example name="separator-vertical" />
+
+### With a word in the middle
+
+Between fields, use `FieldSeparator` from [Field](/docs/components/field).
+
+```tsx
+<FieldSeparator>or</FieldSeparator>
+```
+
+## Props
+
+Separator also takes every prop of [Base UI's Separator](https://base-ui.com/react/components/separator).
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `orientation` | `horizontal` or `vertical` | `horizontal` |
+
+### Data attributes
+
+Use them to style a state, such as `data-[orientation=vertical]:h-4` in `className`.
+
+<DataAttributes name="Separator" />
+
+## Keyboard
+
+A separator can't be focused.
+
+## Accessibility
+
+- Screen readers announce it as a separator. Set `aria-hidden` when it is only there for looks.

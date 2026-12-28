@@ -1,0 +1,45 @@
+---
+title: Label
+description: Names a control. A click on it moves to the control.
+---
+
+<Example name="label-basic" />
+
+## Install
+
+<Install name="label" />
+
+## Examples
+
+### Optional fields
+
+Mark the optional fields, not the required ones.
+
+<Example name="label-optional" />
+
+### Around a control
+
+A label that wraps its control needs no `htmlFor`.
+
+<Example name="label-wrapping" />
+
+## Props
+
+Label takes every prop of a `<label>`. `labelClasses` gives another element the same look.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `htmlFor` | The `id` of the control it names |  |
+
+### Data attributes
+
+Label has no data attributes.
+
+## Keyboard
+
+A label can't be focused. Tab goes straight to its control.
+
+## Accessibility
+
+- Every control needs a name. In a [Field](/docs/components/field), `FieldLabel` links itself, and looks the same.
+- Use Label on its own only when there is no help text or error.

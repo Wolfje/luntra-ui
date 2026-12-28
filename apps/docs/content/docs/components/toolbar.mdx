@@ -1,0 +1,56 @@
+---
+title: Toolbar
+description: Tools that belong together, in one bar that takes one stop of the Tab key.
+---
+
+<Example name="toolbar-basic" />
+
+## Install
+
+<Install name="toolbar" />
+
+## Examples
+
+### Vertical
+
+<Example name="toolbar-vertical" />
+
+### With an input and a Button
+
+`ToolbarItem` makes a control with its own look part of the bar.
+
+<Example name="toolbar-controls" />
+
+## Parts and props
+
+Every part also takes the props of the matching part in [Base UI's Toolbar](https://base-ui.com/react/components/toolbar).
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| `Toolbar` | The bar | `orientation`: `horizontal` or `vertical`, `aria-label` |
+| `ToolbarGroup` | Tools that belong together | `aria-label`, `disabled` |
+| `ToolbarButton` | One tool | `aria-pressed`, `disabled`, `render` |
+| `ToolbarItem` | A control with its own look, such as a Button | `render` |
+| `ToolbarInput` | An [Input](/docs/components/input) in the bar | `defaultValue`, or `value` with `onChange` |
+| `ToolbarSeparator` | A line between groups |  |
+
+### Data attributes
+
+Use them to style a state, such as `data-disabled:opacity-60` in `className`. Parts that aren't in this table have none.
+
+<DataAttributes name="Toolbar" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves focus into the bar, to the tool that was used last, and out of it |
+| Arrow keys | Move between the tools: left and right, or up and down in a vertical bar |
+| Home and End | Move to the start or end of the text in an input |
+| Enter or Space | Uses the tool |
+
+## Accessibility
+
+- Name the bar and its groups with `aria-label`.
+- A tool that can't be used now can still be reached, so that screen readers find it.
+- When the bar doesn't fit on a small screen, it scrolls sideways.
