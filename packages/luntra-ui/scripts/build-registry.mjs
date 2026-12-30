@@ -20,6 +20,11 @@ const versions = {
   ),
 }
 
+/** The libraries that Setup brings, so that components don't list them again. */
+const setupLibraries = new Set(['class-variance-authority', 'clsx', 'tailwind-merge'])
+
+const withVersion = (name) => (versions[name] ? `${name}@${versions[name]}` : name)
+
 /** `DropdownMenu` becomes `dropdown-menu`, the file name shadcn users expect. */
 const kebab = (name) =>
   name
@@ -37,6 +42,7 @@ function declarations(css, selector) {
   )
 }
 
+/** What Setup adds to the CSS of an app: the fonts, the tokens and the colours of the page. */
 function themeFields() {
   const css = readFileSync(join(packageRoot, 'src/theme.css'), 'utf8')
   return {
@@ -46,12 +52,15 @@ function themeFields() {
       dark: declarations(css, '.dark'),
     },
     css: {
+      '@import "@fontsource-variable/instrument-sans"': {},
+      '@import "@fontsource-variable/jetbrains-mono"': {},
       ':root': { 'color-scheme': 'light' },
       '.dark': { 'color-scheme': 'dark' },
       '@keyframes indeterminate': {
         from: { 'inset-inline-start': '-40%' },
         to: { 'inset-inline-start': '100%' },
       },
+      '@layer base': { body: { '@apply bg-canvas text-ink': {} } },
     },
   }
 }
@@ -94,24 +103,26 @@ export function buildRegistry({ outDir, baseUrl }) {
   const staging = mkdtempSync(join(tmpdir(), 'luntra-registry-'))
   try {
     const built = items.map((item) => {
-      if (item.name === 'theme') return { ...item, ...themeFields() }
-
-      const dependencies = new Set()
-      const registryDependencies = new Set([address('theme')])
+      const isSetup = item.name === 'setup'
+      const dependencies = new Set(item.dependencies?.map(withVersion))
+      const registryDependencies = new Set()
       const files = item.files.map(({ path, type }) => {
         const source = readFileSync(path, 'utf8').replace(
           /(\bfrom |^import )'([^']+)'/gm,
           (_, keyword, specifier) => {
             if (!specifier.startsWith('.')) {
               const name = specifier.split('/', specifier.startsWith('@') ? 2 : 1).join('/')
-              if (versions[name]) dependencies.add(`${name}@${versions[name]}`)
-              else if (name !== 'react')
+              if (!versions[name] && name !== 'react')
                 throw new Error(`${path} imports ${name}, which is not a dependency`)
+              if (versions[name] && (isSetup || !setupLibraries.has(name)))
+                dependencies.add(withVersion(name))
               return `${keyword}'${specifier}'`
             }
             const target = destinations.get(resolve(dirname(path), specifier).replace(/\.js$/, ''))
             if (!target) throw new Error(`${path} imports ${specifier}, which no registry item has`)
-            if (target.item !== item.name) registryDependencies.add(address(target.item))
+            // People add Setup themselves, once. See ADR-0008.
+            if (target.item !== item.name && target.item !== 'setup')
+              registryDependencies.add(address(target.item))
             return `${keyword}'${target.alias}'`
           },
         )
@@ -122,9 +133,9 @@ export function buildRegistry({ outDir, baseUrl }) {
       })
       return {
         ...item,
-        // shadcn keeps an app's own `primary` and the like unless the theme itself is added.
+        ...(isSetup && themeFields()),
         ...(item.type === 'registry:ui' && {
-          docs: `Already have a shadcn theme? Its colours are still in place. Switch to Luntra's with: shadcn add ${address('theme')}`,
+          docs: `Luntra components need Setup, which you add once. Not done yet? Run: shadcn add ${address('setup')}`,
         }),
         dependencies: [...dependencies],
         registryDependencies: [...registryDependencies],
@@ -135,6 +146,8 @@ export function buildRegistry({ outDir, baseUrl }) {
     const { include, ...rest } = root
     writeFileSync(join(staging, 'registry.json'), JSON.stringify({ ...rest, items: built }))
     const shadcn = createRequire(import.meta.url).resolve('shadcn')
+    // An item that no longer exists would stay behind.
+    rmSync(outDir, { recursive: true, force: true })
     execFileSync(process.execPath, [shadcn, 'build', '--output', resolve(outDir)], {
       cwd: staging,
       stdio: ['ignore', 'ignore', 'inherit'],

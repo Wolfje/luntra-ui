@@ -7,6 +7,7 @@ import { Search } from '@/components/Search'
 import { SkipLink } from '@/components/SkipLink'
 import { ThemeSwitch } from '@/components/ThemeSwitch'
 import { loadComponents } from '@/lib/load-components'
+import { pageMeta } from '@/lib/page-meta'
 
 const reasons = [
   {
@@ -78,13 +79,13 @@ const Home = () => {
               <TextLink render={<Link to="/docs/$" params={{ _splat: 'installation/registry' }} />}>
                 Set up your app
               </TextLink>{' '}
-              once, and this copies Button and the theme into it. There is a{' '}
+              once, and this adds Setup and Button to it. There is a{' '}
               <TextLink render={<Link to="/docs/$" params={{ _splat: 'installation/package' }} />}>
                 package
               </TextLink>{' '}
               too.
             </p>
-            <Command action="run">shadcn@latest add @luntra-ui/button</Command>
+            <Command action="run">shadcn@latest add @luntra-ui/setup @luntra-ui/button</Command>
           </section>
           <section aria-labelledby="components" className="mt-20">
             <h2 id="components" className="text-title">
@@ -119,5 +120,13 @@ const Home = () => {
 export const Route = createFileRoute('/')({
   loader: () => loadComponents(),
   staleTime: Number.POSITIVE_INFINITY,
+  head: () => ({
+    meta: pageMeta({
+      title: 'Luntra UI',
+      description:
+        'Accessible React components for Tailwind CSS v4, built on Base UI. Copy them into your project or install them from npm.',
+      path: '/',
+    }),
+  }),
   component: Home,
 })

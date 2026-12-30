@@ -60,6 +60,14 @@ test('stacks its rows on small screens, unless it scrolls', () => {
   expect(container.querySelector('[data-stacked]')).toBeNull()
 })
 
+test('is striped only when asked', async () => {
+  const { container, rerender } = render(<Projects />)
+  expect(container.querySelector('[data-striped]')).toBeNull()
+  rerender(<Projects striped />)
+  expect(container.querySelector('[data-striped] > table > tbody > tr')).toBeTruthy()
+  expect(await axe(container)).toHaveNoViolations()
+})
+
 test('takes focus only when there is something to scroll', () => {
   let measure = () => {}
   vi.stubGlobal(

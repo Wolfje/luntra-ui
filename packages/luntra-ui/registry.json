@@ -72,16 +72,15 @@
   ],
   "items": [
     {
-      "name": "theme",
+      "name": "setup",
       "type": "registry:theme",
-      "title": "Theme",
-      "description": "Luntra's tokens in light and dark. The values come from theme.css when the registry is built."
-    },
-    {
-      "name": "cn",
-      "type": "registry:lib",
-      "title": "cn",
-      "description": "Joins class names and knows the names in the Luntra theme.",
+      "title": "Setup",
+      "description": "Prepares an app for Luntra components. The colours come from theme.css when the registry is built.",
+      "dependencies": [
+        "class-variance-authority",
+        "@fontsource-variable/instrument-sans",
+        "@fontsource-variable/jetbrains-mono"
+      ],
       "files": [
         {
           "path": "src/lib/cn.ts",

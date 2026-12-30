@@ -8,6 +8,8 @@ import { cn } from '../../lib/cn.js'
 export interface TableProps extends ComponentProps<'table'> {
   /** On small screens, `stack` turns each row into a two-line item and `scroll` moves sideways. */
   mobile?: 'stack' | 'scroll'
+  /** Gives every second row a light background. */
+  striped?: boolean
 }
 export type TableHeaderProps = ComponentProps<'thead'>
 export type TableBodyProps = ComponentProps<'tbody'>
@@ -27,7 +29,7 @@ export interface TableCellProps extends ComponentProps<'td'> {
 export type TableCaptionProps = ComponentProps<'caption'>
 
 /** Rows of the same kind of thing. */
-export const Table = ({ mobile = 'stack', className, ...props }: TableProps) => {
+export const Table = ({ mobile = 'stack', striped = false, className, ...props }: TableProps) => {
   const boxRef = useRef<HTMLDivElement>(null)
   const [scrolls, setScrolls] = useState(false)
 
@@ -45,6 +47,7 @@ export const Table = ({ mobile = 'stack', className, ...props }: TableProps) => 
     <div
       ref={boxRef}
       data-stacked={mobile === 'stack' ? '' : undefined}
+      data-striped={striped ? '' : undefined}
       // Reachable with the keyboard, but only when there is something to scroll.
       tabIndex={scrolls ? 0 : undefined}
       className={cn(
@@ -80,6 +83,9 @@ export const TableFooter = ({ className, ...props }: TableFooterProps) => (
   />
 )
 
+// `:where` keeps it weak, so that hover, selection and a row's own background all win.
+const stripeClasses = '[:where([data-striped]>table>tbody>&:nth-child(even))]:bg-stripe'
+
 /** One row. */
 export const TableRow = ({ selected, className, ...props }: TableRowProps) => (
   <tr
@@ -87,6 +93,7 @@ export const TableRow = ({ selected, className, ...props }: TableRowProps) => (
     role="row"
     aria-selected={selected}
     className={cn(
+      stripeClasses,
       'group/row transition-colors hover:bg-hover aria-selected:bg-primary-subtle max-md:in-data-stacked:grid max-md:in-data-stacked:grid-cols-[1fr_auto] max-md:in-data-stacked:items-center max-md:in-data-stacked:gap-x-3 max-md:in-data-stacked:border-line max-md:in-data-stacked:not-first:border-t max-md:in-data-stacked:px-4 max-md:in-data-stacked:py-3',
       className,
     )}

@@ -5,6 +5,7 @@ import { use } from 'react'
 import { mdxComponents } from '@/components/mdx'
 import { PageLinks } from '@/components/PageLinks'
 import { TableOfContents } from '@/components/TableOfContents'
+import { pageMeta } from '@/lib/page-meta'
 import { docsClient, source } from '@/lib/source'
 
 const findPage = createServerFn({ method: 'GET' })
@@ -51,10 +52,11 @@ export const Route = createFileRoute('/_docs/docs/$')({
   },
   head: ({ loaderData }) => ({
     meta: loaderData
-      ? [
-          { title: `${loaderData.title} | Luntra UI` },
-          { name: 'description', content: loaderData.description },
-        ]
+      ? pageMeta({
+          title: loaderData.title,
+          description: loaderData.description ?? '',
+          path: loaderData.url,
+        })
       : [],
   }),
   component: DocsPage,

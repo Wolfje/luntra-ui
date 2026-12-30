@@ -8,7 +8,12 @@ import { Install } from './Install'
 beforeEach(() => localStorage.clear())
 
 const button = (
-  <Install name="button" address="@luntra-ui/button" dependencies="@base-ui/react clsx">
+  <Install
+    name="button"
+    address="@luntra-ui/button"
+    components='[{"name":"spinner","title":"Spinner"}]'
+    dependencies="@base-ui/react clsx"
+  >
     <CodeBlock title="components/ui/button.tsx">the source</CodeBlock>
     <CodeBlock>the import line</CodeBlock>
   </Install>
@@ -29,6 +34,11 @@ test('remembers the install option and package manager on the next page', async 
   await user.click(screen.getByRole('tab', { name: 'npm' }))
   expect(screen.getByText('npm install @base-ui/react clsx')).toBeDefined()
   expect(screen.getByText('the source')).toBeDefined()
+  const first = screen.getAllByRole('listitem').map(({ textContent }) => textContent)
+  expect(first).toEqual(['Setup', 'Spinner'])
+  expect(screen.getByRole('link', { name: 'Spinner' }).getAttribute('href')).toBe(
+    '/docs/components/spinner',
+  )
   unmount()
 
   render(button)
@@ -37,6 +47,18 @@ test('remembers the install option and package manager on the next page', async 
 
   expect(screen.getByText('npm install luntra-ui')).toBeDefined()
   expect(screen.getByText('the import line')).toBeDefined()
+})
+
+test('leaves the libraries out when there is nothing to add', async () => {
+  localStorage.setItem('install-option', 'manual')
+  render(
+    <Install name="table" address="@luntra-ui/table">
+      <CodeBlock title="components/ui/table.tsx">the source</CodeBlock>
+      <CodeBlock>the import line</CodeBlock>
+    </Install>,
+  )
+  expect(await screen.findByText('Setup')).toBeDefined()
+  expect(screen.queryByText('Add the libraries it uses.')).toBeNull()
 })
 
 test('copies the command by keyboard and announces it', async () => {

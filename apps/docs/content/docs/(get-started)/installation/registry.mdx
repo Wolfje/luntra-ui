@@ -64,17 +64,24 @@ This file tells the shadcn command where your files go, and where to find `@lunt
 }
 ```
 
-## 3. Add a component
+## 3. Run Setup
 
-The first component also adds the theme to your CSS file.
+Setup prepares your app for every component. You do this once.
+
+<Command action="run">{'shadcn@latest add @luntra-ui/setup'}</Command>
+
+The command asks if it may replace existing CSS variables. Answer `y`. It then adds:
+
+- The theme, with the colours for light and dark
+- The fonts, Instrument Sans for text and JetBrains Mono for code
+- The background and text colour of the page
+- `cn`, which joins class names, and the libraries that components share
+
+## 4. Add a component
 
 <Command action="run">{'shadcn@latest add @luntra-ui/button'}</Command>
 
 Every component page has the command for that component. You can add several at once, such as `@luntra-ui/dialog @luntra-ui/select`.
-
-## 4. Set up the page
-
-<include>../../../shared/page.mdx</include>
 
 ## 5. Use it
 
@@ -94,36 +101,50 @@ Keep your own `components.json`, and add `@luntra-ui` to its registries.
 
 <Command action="run">{'shadcn@latest registry add "@luntra-ui=https://wolfje.github.io/luntra-ui/r/{name}.json"'}</Command>
 
-Then add the theme on its own before the first component. Without this step, your app keeps its own `primary` next to Luntra's other colours.
+Commit your work, and go on with [step 3](#3-run-setup). Two things in your app change:
 
-<Command action="run">{'shadcn@latest add @luntra-ui/theme'}</Command>
-
-Commit your work before you start, because two things in your app change:
-
-- The theme replaces your `primary`, `sidebar` and chart colours, and your fonts.
+- Setup replaces your `primary`, `sidebar` and chart colours, your fonts, and the background and text colour of the page.
 - Button is saved as `button.tsx`. If you have that file, shadcn asks before it replaces it.
 
 ## Get a newer version
 
-Copied files don't change by themselves. The [changelog](/docs/changelog) says what is new. To get it, commit your work and run the command for the component again. shadcn asks before it replaces a file, and Git then shows what changed, so that you can put your own changes back.
+Copied files don't change by themselves. The [changelog](/docs/changelog) says what is new. To get it, commit your work and run the command for the component again. shadcn asks before it replaces a file, and Git then shows what changed, so that you can put your own changes back. If a version has new colours, run [Setup](#3-run-setup) again too.
 
 ## Copy the files by hand
 
-Without the shadcn command, you can copy the same files yourself. This takes the place of steps 2 and 3.
+Without the shadcn command, you can copy the same files yourself. The files import each other with `@/`, so do [step 1](#1-set-up-the--import-path) first. The rest takes the place of steps 2 to 4.
+
+### Install the fonts and libraries
+
+<SetupLibraries />
 
 ### Save the theme
 
-Save this as `src/luntra.css`.
-
-<ThemeFile />
+<SetupTheme />
 
 ### Import it after Tailwind
 
+Import the fonts too, and give the page its colours.
+
 ```css title="src/index.css"
 @import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/jetbrains-mono";
 @import "./luntra.css";
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink;
+  }
+}
 ```
+
+### Save `cn`
+
+Every component uses it to join class names.
+
+<SetupFiles />
 
 ### Copy a component
 
-The files import each other with `@/`, so do [step 1](#1-set-up-the--import-path) first. Then follow the Manual option on the component's page, such as [Button](/docs/components/button), and go on with [step 4](#4-set-up-the-page).
+Follow the Manual option on the component's page, such as [Button](/docs/components/button). It says which components to copy first.

@@ -25,6 +25,12 @@ The first time, `loading` shows grey rows. After that the rows stay in view, so 
 
 <Example name="data-table-states" />
 
+### Striped
+
+`striped` gives every second row a light background. The stripes follow the rows on the screen, also after sorting or on another page.
+
+<Example name="data-table-striped" />
+
 ### Rows from a server
 
 With `rowCount`, the table leaves the work to your server, and says in `onStateChange` which rows it needs.
@@ -46,6 +52,7 @@ It is built on [TanStack Table](https://tanstack.com/table).
 | `rowCount` | `number` | How many rows match on the server. With it, the table no longer sorts, filters or pages by itself |
 | `state`, `defaultState` | `Partial<DataTableState>` | `search`, `sort`, `filters`, `page` and `pageSize`. In `state`, pass only what you control yourself |
 | `onStateChange` | `(state) => void` | Runs with the whole state when any of it changes |
+| `striped` | `boolean` | Gives every second row a light background |
 | `loading` | `boolean` | Shows that rows are on their way |
 | `empty` | `ReactNode` | Shown when there are no rows, without a search or filter |
 | `search` | `boolean` | The search field. On by default |

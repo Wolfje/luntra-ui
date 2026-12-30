@@ -102,6 +102,7 @@
   --surface: #ffffff;
   --overlay: #ffffff;
   --scrim: #7179892e;
+  --stripe: #f7f8fb;
   --hover: #eff1f6;
   --line: #dee2e9;
   --line-strong: #717989;
@@ -148,6 +149,7 @@
   --surface: #0f1623;
   --overlay: #181f2e;
   --scrim: #080d1866;
+  --stripe: #141c2b;
   --hover: #222a3a;
   --line: #222a3a;
   --line-strong: #6c7585;
@@ -194,6 +196,7 @@
   --color-surface: var(--surface);
   --color-overlay: var(--overlay);
   --color-scrim: var(--scrim);
+  --color-stripe: var(--stripe);
   --color-hover: var(--hover);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
