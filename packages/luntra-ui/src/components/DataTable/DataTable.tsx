@@ -160,6 +160,8 @@ export interface DataTableProps<Row extends RowData>
   defaultState?: Partial<DataTableState>
   /** Runs with the whole state when any part of it changes. */
   onStateChange?: (state: DataTableState) => void
+  /** Gives every second row a light background. */
+  striped?: boolean
   /** Shows that rows are on their way. The rows that are there stay in view. */
   loading?: boolean
   /** Shown when there are no rows at all, without a search or filter. */
@@ -237,6 +239,7 @@ export const DataTable = <Row extends RowData>({
   state: ownState,
   defaultState,
   onStateChange,
+  striped = false,
   loading = false,
   empty,
   search: hasSearch = true,
@@ -652,6 +655,7 @@ export const DataTable = <Row extends RowData>({
         <div className="min-w-0">
           <Table
             aria-label={label}
+            striped={striped}
             aria-busy={loading}
             className={cn(isEmpty && 'rounded-b-none border-b-0')}
           >

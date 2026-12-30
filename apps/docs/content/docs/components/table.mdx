@@ -17,13 +17,19 @@ On small screens each row becomes an item of two lines. To compare numbers acros
 
 <Example name="table-scroll" />
 
+### Striped
+
+In a wide table, `striped` helps the eye stay on the same row. Leave it off for a short one.
+
+<Example name="table-striped" />
+
 ## Parts and props
 
 Every part also takes the props of the element it renders.
 
 | Part | What it is | Main props |
 | --- | --- | --- |
-| `Table` | Holds everything. `className` goes to the box around it | `mobile`: `stack` or `scroll`, `aria-label` |
+| `Table` | Holds everything. `className` goes to the box around it | `mobile`: `stack` or `scroll`, `striped`, `aria-label` |
 | `TableHeader` | Holds the row with the names of the columns |  |
 | `TableBody` | Holds the rows |  |
 | `TableFooter` | Holds the totals |  |
@@ -34,7 +40,7 @@ Every part also takes the props of the element it renders.
 
 ### Data attributes
 
-Table has no data attributes. A selected row has `aria-selected="true"`.
+The box around the table has `data-striped` when it is striped. A selected row has `aria-selected="true"`.
 
 ## Keyboard
 

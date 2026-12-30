@@ -345,3 +345,8 @@ test('has no accessibility violations', async () => {
   await user.click(button('Filter by status'))
   expect(await axe(document.body, { rules: { region: { enabled: false } } })).toHaveNoViolations()
 })
+
+test('passes its stripes on to the table', () => {
+  const { container } = render(<Projects striped />)
+  expect(container.querySelector('[data-striped] > table')).toBe(screen.getByRole('table'))
+})
