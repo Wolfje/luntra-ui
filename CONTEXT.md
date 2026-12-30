@@ -28,6 +28,10 @@ _Avoid_: Catalogue, package registry (say "npm" for that)
 One of the three ways to get a component, shown on its docs page: Command (the shadcn command, shown first), Manual (copy the code by hand) and Package (install from npm).
 _Avoid_: Install method, install mode
 
+**Setup**:
+The registry item that prepares an app for Luntra components: the theme, the fonts, the page colours, and the helper for class names with its libraries. People add it once, before their first component.
+_Avoid_: Init, base, setup script
+
 **Example**:
 A small working use of a component that a docs page both runs and shows as code.
 _Avoid_: Demo, story, snippet

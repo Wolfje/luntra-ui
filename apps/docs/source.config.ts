@@ -1,7 +1,7 @@
 import { defineConfig } from 'fumadocs-mdx/config'
 import { remarkDataAttributes } from './plugins/remark-data-attributes'
 import { remarkExample } from './plugins/remark-example'
-import { remarkInstall, remarkThemeFile } from './plugins/remark-install'
+import { remarkInstall, remarkSetup } from './plugins/remark-install'
 import { remarkSearchText } from './plugins/remark-search-text'
 
 export default defineConfig({
@@ -9,7 +9,7 @@ export default defineConfig({
     remarkPlugins: (plugins) => [
       remarkExample,
       remarkInstall,
-      remarkThemeFile,
+      remarkSetup,
       remarkDataAttributes,
       remarkSearchText,
       ...plugins,

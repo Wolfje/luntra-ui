@@ -59,7 +59,9 @@ export const mdxComponents: MDXComponents = {
   InstallChoices,
   Rule,
   Screen,
-  ThemeFile: ({ children }) => children,
+  SetupFiles: ({ children }) => children,
+  SetupLibraries: ({ libraries }) => <Command action="add">{libraries}</Command>,
+  SetupTheme: ({ children }) => children,
   ThemeScript: () => <CodeBlock>{`<script>\n${themeScript}\n</script>`}</CodeBlock>,
   ...tokenParts,
 }
