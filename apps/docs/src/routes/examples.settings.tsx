@@ -1,6 +1,7 @@
 import ScreenSettings from '@examples/screen-settings'
 import { createFileRoute } from '@tanstack/react-router'
 import { ScreenLayout } from '@/components/ScreenLayout'
+import { pageMeta } from '@/lib/page-meta'
 
 const SettingsRoute = () => (
   <ScreenLayout>
@@ -9,6 +10,12 @@ const SettingsRoute = () => (
 )
 
 export const Route = createFileRoute('/examples/settings')({
-  head: () => ({ meta: [{ title: 'Settings example | Luntra UI' }] }),
+  head: () => ({
+    meta: pageMeta({
+      title: 'Settings example',
+      description: 'Forms, choices and switches on one settings screen, built with Luntra UI.',
+      path: '/examples/settings',
+    }),
+  }),
   component: SettingsRoute,
 })
